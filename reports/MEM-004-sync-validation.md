@@ -18,8 +18,9 @@
 ## Verification evidence
 
 - GitHub Actions run: [Validate MEMORY — run 50559075584](https://github.com/johnthecool280/Memory-/actions/runs/50559075584) — successful.
-- GitHub Actions run: [Validate MEMORY — run 50559078193](https://github.com/johnthecool280/Memory-/actions/runs/50559078193) — validation step completed successfully.
-- The validator reported success on the current task and board data.
+- GitHub Actions run: [Validate MEMORY — run 50559078193](https://github.com/johnthecool280/Memory-/actions/runs/50559078193) — successful.
+- Final synchronized-state check: [Validate MEMORY — run 50559136669](https://github.com/johnthecool280/Memory-/actions/runs/50559136669) — successful after both `tasks.json` and `KANBAN.md` were updated.
+- The validator reported success on the current task and board data. An earlier run checked an intermediate commit between the two sequential file updates and correctly flagged the temporary mismatch; the final run above passed after both files were synchronized.
 - The live dashboard implementation was inspected in `index.html`; it fetches `tasks.json` directly.
 
 ## Changed files
