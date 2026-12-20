@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+- Added a LIVE WORKSHOP section to the MEMORY dashboard with interactive previews for the three published DUN GLB models, an embedded live DUN website preview, and recent commit activity from both repositories.
+- Clarified that repository activity is not a live screen recording or proof of active specialist work.
+
 Meaningful project-memory, workflow, and coordination changes are recorded here. Newest entries go first.
 
 ## 2026-12-19
