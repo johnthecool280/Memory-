@@ -10,6 +10,9 @@
 Meaningful project-memory, workflow, and coordination changes are recorded here. Newest entries go first.
 
 ## 2026-12-19
+- Fixed the dashboard showing raw CSS text at the top of the page. A merge-conflict fix had left a stray style closing tag in `index.html`, so the new panel styles printed as text.
+
+## 2026-12-19
 - Logged MEM-008, the TikTok-mode vinyl and title tweak, with its Mp3 pull request. Status is Review: it was checked in a headless browser only.
 - New working rule: every change to the DUN app is logged on this board as a task linked to its pull request.
 
