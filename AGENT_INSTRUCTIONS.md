@@ -5,11 +5,15 @@ This file is the entry point for any AI assistant, coding tool, or person contri
 ## Required reading order
 1. `README.md`
 2. `PROJECT_MEMORY.md`
-3. `SPECIALISTS.md`
-4. `KANBAN.md` and `tasks.json`
-5. The assigned task's linked files, reports, and dependencies
+3. `OVERDRIVE.md` when the owner activates OVERDRIVE; otherwise use it as the high-rigor reference for substantial changes
+4. `AGENT_INSTRUCTIONS.md` (this file) and `SPECIALISTS.md`
+5. `KANBAN.md` and `tasks.json`
+6. The assigned task's linked files, reports, and dependencies
 
 ## Before doing work
+- Define the requested outcome, scope, out-of-scope areas, constraints, and acceptance criteria before editing.
+- For OVERDRIVE, follow every applicable phase in `OVERDRIVE.md`; mark irrelevant specialist lanes not applicable rather than pretending they ran.
+- Split work into independent packages only when files/interfaces do not conflict. Never claim separate agents ran unless they actually did.
 - Confirm the task exists in `tasks.json`.
 - Confirm its status, owner, priority, dependencies, and acceptance criteria.
 - Do not start a task owned by another role without Project Manager authorization.
@@ -21,7 +25,7 @@ This file is the entry point for any AI assistant, coding tool, or person contri
 - Each active task should have a matching GitHub Issue linked from `tasks.json`.
 - Before starting, comment on the task Issue with the role/tool, intended scope, and what you are claiming. Do not silently take over another active claim.
 - Keep the Issue updated with progress, blockers, report links, and the final outcome.
-- Submit repository changes through a pull request when practical. Use `.github/pull_request_template.md` and include the task ID, linked Issue, changed paths, verification evidence, and handoff report.
+- Use a task-specific branch and submit repository changes through a pull request when the repository/tooling supports it. If direct-to-main is the only available path, state that limitation and keep the diff narrowly scoped. Use `.github/pull_request_template.md` and include the task ID, linked Issue, changed paths, verification evidence, and handoff report.
 - A pull request is proposed work, not proof that the task passed Final Testing. Review and test it before marking the task done.
 
 ## Claiming and updating a task
@@ -48,6 +52,9 @@ Every task must have:
 - Never mark a task requiring Final Testing as `done` without a recorded PASS report.
 
 ## Reporting honestly
+- Record the exact commit tested, commands/methods, environment, and results. Separate static checks, automated tests, browser checks, and real-device checks.
+- Record unavailable checks as `NOT RUN`; never describe a headless test as a real-iPhone test.
+- Do not merge or deploy unless the owner authorized that action and the required checks pass.
 - Distinguish code review, automated checks, manual testing, and actual device testing.
 - Record environment and commit where available.
 - Say `not tested` when a check was not performed.
@@ -58,6 +65,11 @@ Every task must have:
 Never commit passwords, API keys, access tokens, private user data, or secrets. Use GitHub's supported secret storage for automation credentials; never put credentials in source files.
 
 ## Finish checklist
+- [ ] Scope and acceptance criteria are explicit
+- [ ] Relevant specialist review passes completed or marked not applicable
+- [ ] Diff adversarially reviewed for regressions, security, privacy, performance, and mobile behavior
+- [ ] Merge/deploy authorization confirmed where applicable
+- [ ] Deployment revision verified or clearly marked unverified
 - [ ] Acceptance criteria addressed
 - [ ] Changed paths listed
 - [ ] Checks and results recorded truthfully
