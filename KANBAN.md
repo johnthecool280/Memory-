@@ -1,22 +1,14 @@
 # DUN Kanban Board
 
-This board tracks work in the shared MEMORY repository. Update task status only when the work actually changes.
+This board is the human-readable view. The machine-readable source is [tasks.json](tasks.json). Keep both in sync whenever a task changes.
 
 ## Backlog
-- [ ] **MEM-004 — Add a structured task data file**  
-  Owner: Project Manager · Priority: Medium  
-  Acceptance: A machine-readable task file exists and matches this board.
+- [ ] **MEM-004 — Add a structured task data file** — Project Manager · Medium
 
 ## To Do
-- [ ] **MEM-001 — Confirm the MEMORY repository structure**  
-  Owner: Project Manager · Priority: High  
-  Acceptance: Core documentation files and folders are present and linked from the README.
-- [ ] **MEM-002 — Establish the specialist handoff template**  
-  Owner: Project Manager · Priority: High  
-  Acceptance: A reusable report template exists under `reports/templates/`.
-- [ ] **MEM-003 — Record the first verified DUN project status**  
-  Owner: Testing Specialist + Project Manager · Priority: High  
-  Acceptance: Current app state is checked against the actual DUN repository and a dated report records verified facts only.
+- [ ] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High
+- [ ] **MEM-002 — Establish the specialist handoff template** — Project Manager · High
+- [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist + Project Manager · High
 
 ## In Progress
 _No tasks currently marked in progress._
@@ -24,23 +16,22 @@ _No tasks currently marked in progress._
 ## Review
 _No tasks currently awaiting review._
 
+## Integration
+_No tasks currently awaiting integration._
+
+## Final Testing
+_No tasks currently awaiting final testing._
+
+## Failed — Return to Project Manager
+_No failed tasks currently recorded._
+
+> **Mandatory rule:** A failed Final Testing task returns to the Project Manager first. The Project Manager diagnoses and reassigns it to the appropriate specialist. It must go through the required review/integration and Final Testing again. No failed task can be marked Done or packaged as a DUN ZIP.
+
 ## Blocked
 _No blocked tasks currently recorded._
 
 ## Done
-- [x] **MEM-000 — Create the MEMORY repository foundation**  
-  Owner: Project Manager · Priority: High  
-  Acceptance: Repository is accessible and the initial project-memory workflow is documented.
+- [x] **MEM-000 — Create the MEMORY repository foundation** — Project Manager · High
 
 ## Task rules
-Every new task must include:
-- Unique ID (for example, DUN-001 or MEM-005)
-- Clear title and description
-- Owner role
-- Status and priority
-- Dependencies, if any
-- Acceptance criteria
-- Relevant files/links
-- Handoff or test report when completed
-
-Move tasks between columns as work progresses. Do not mark tasks Done just because a file was created; check the task's acceptance criteria.
+Every task needs a unique ID, title, description, owner role, status, priority, dependencies, acceptance criteria, relevant paths/links, and evidence/handoff when complete. Do not mark work Done merely because files were created; verify the acceptance criteria.
