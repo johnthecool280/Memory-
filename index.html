@@ -18,8 +18,9 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}.column{padding:12px;min-height:115px}.colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}.task{background:#151515;border:1px solid #353535;border-radius:11px;padding:11px;margin:8px 0;transition:transform .18s,border-color .18s}.task:hover{transform:translateY(-2px);border-color:#777}.tasktitle{font-size:13px;font-weight:650;margin-bottom:8px}.meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#303030}.p-high{color:var(--yellow)}.links{margin-top:9px;display:flex;gap:12px;font-size:12px}.empty{color:#71829d;font-size:12px;padding:12px 2px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.side{padding:14px}.item{padding:9px 0;border-bottom:1px solid #263650;font-size:13px}.item:last-child{border:0}.foot{color:var(--muted);font-size:11px;padding:18px 2px}.error{color:var(--red)}.loading{color:var(--muted);padding:20px}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:18px}}
 @media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
-</style>
-</head>
+
+.workshop{margin:18px 0}.workhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.workhead h2{font-size:19px;letter-spacing:.04em;margin:2px 0 4px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workpanel{min-width:0;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.models{grid-column:1/-1}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.paneltop h3{font-size:13px;margin:0;letter-spacing:.04em}.paneltop button{padding:6px 9px}.modelgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.modelcard{min-width:0;background:#111;border:1px solid #383838;border-radius:11px;padding:9px}.modelname{font-size:12px;font-weight:650;margin-bottom:7px}.modelcard model-viewer{display:block;width:100%;height:190px;background:radial-gradient(circle,#303030,#101010);border-radius:8px;--poster-color:transparent}.modelcard a{display:block;font-size:11px;margin-top:8px}.hint{font-size:11px;color:var(--muted);margin:10px 0 0}.previewframe{height:390px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#090909}.previewframe iframe{width:100%;height:100%;border:0;background:#090909}.activitylist{max-height:390px;overflow:auto}.activityitem{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.activityitem:last-child{border:0}.activityitem strong{display:block;font-weight:600}.activityitem small{color:var(--muted)}@media(max-width:760px){.workgrid{grid-template-columns:1fr}.models{grid-column:auto}.modelgrid{grid-template-columns:1fr}.modelcard model-viewer{height:220px}.workhead{align-items:flex-start;flex-direction:column}.previewframe{height:340px}}\n</style>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
 <body>
 <header>
  <div class="top"><div><h1>MEMORY <span style="color:#d0d0d0">/ DUN</span></h1><div class="sub">Shared project brain · task board · activity monitor</div></div><button id="refresh">↻ Refresh</button></div>
@@ -27,7 +28,23 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 </header>
 <main>
  <section class="stats" id="stats"><div class="stat"><strong>—</strong><span>Tasks</span></div><div class="stat"><strong>—</strong><span>In progress</span></div><div class="stat"><strong>—</strong><span>Open issues</span></div><div class="stat"><strong>—</strong><span>Open PRs</span></div></section>
- <section class="board" id="board"><div class="loading">Loading project board…</div></section>
+ <section class="workshop">
+ <div class="workhead"><div><div class="eyebrow">VISUAL DEVELOPMENT</div><h2>LIVE WORKSHOP</h2><div class="sub">Inspect the current 3D assets and the latest DUN interface.</div></div><span class="live"><i class="dot"></i> REPOSITORY PREVIEWS</span></div>
+ <div class="workgrid">
+  <section class="workpanel models">
+   <div class="paneltop"><h3>3D MODEL WORKSHOP</h3><span class="sub">Latest files on DUN · main</span></div>
+   <div class="modelgrid">
+    <article class="modelcard"><div class="modelname">Intro Room · v01</div><model-viewer src="https://raw.githubusercontent.com/johnthecool280/Mp3/main/DUN_Intro_Room_v01.glb" loading="lazy" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1" environment-image="neutral" alt="DUN intro room model"></model-viewer><a href="https://github.com/johnthecool280/Mp3/blob/main/DUN_Intro_Room_v01.glb">Open model file ↗</a></article>
+    <article class="modelcard"><div class="modelname">Full Intro Scene</div><model-viewer src="https://raw.githubusercontent.com/johnthecool280/Mp3/main/Dun_Intro_Full_Scene.glb" loading="lazy" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="1" exposure="1" environment-image="neutral" alt="DUN full intro scene model"></model-viewer><a href="https://github.com/johnthecool280/Mp3/blob/main/Dun_Intro_Full_Scene.glb">Open model file ↗</a></article>
+    <article class="modelcard"><div class="modelname">DUN Scene</div><model-viewer src="https://raw.githubusercontent.com/johnthecool280/Mp3/main/dun-scene.glb" loading="lazy" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="1" exposure="1" environment-image="neutral" alt="DUN scene model"></model-viewer><a href="https://github.com/johnthecool280/Mp3/blob/main/dun-scene.glb">Open model file ↗</a></article>
+   </div>
+   <p class="hint">Drag to rotate, pinch to zoom. Models load from the DUN repository; large scenes may take a moment on mobile.</p>
+  </section>
+  <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN application preview" loading="lazy"></iframe></div><p class="hint">This shows the currently published DUN website. It updates after the DUN site is redeployed.</p></section>
+  <section class="workpanel"><div class="paneltop"><h3>RECENT DEVELOPMENT ACTIVITY</h3><button id="activityRefresh" type="button">↻ Refresh activity</button></div><div id="activity" class="activitylist">Loading recent commits…</div><p class="hint">GitHub commit activity is shown here. This is not a live screen recording or an indicator that an AI specialist is actively working.</p></section>
+ </div>
+</section>
+\n <section class="board" id="board"><div class="loading">Loading project board…</div></section>
  <section class="bottom">
   <div class="side"><h2>GitHub Issues</h2><div id="issues" class="sub">Loading issues…</div><p><a href="https://github.com/johnthecool280/Memory-/issues">Open all issues ↗</a></p></div>
   <div class="side"><h2>Pull Requests</h2><div id="prs" class="sub">Loading pull requests…</div><p><a href="https://github.com/johnthecool280/Memory-/pulls">Open all pull requests ↗</a></p></div>
@@ -61,8 +78,20 @@ async function load(){
   document.getElementById("updated").textContent="Updated "+new Date().toLocaleTimeString();
  }catch(e){error.textContent="Could not refresh live data: "+e.message;document.getElementById("updated").textContent="Refresh failed"}
 }
-document.getElementById("refresh").addEventListener("click",load);
-load();setInterval(load,60000);
+
+async function loadActivity(){
+ const box=document.getElementById("activity");
+ try{
+  const [memory,dun]=await Promise.all([
+   get("https://api.github.com/repos/johnthecool280/Memory-/commits?per_page=5"),
+   get("https://api.github.com/repos/johnthecool280/Mp3/commits?per_page=5")
+  ]);
+  const rows=[...memory.map(x=>({...x,project:"MEMORY"})),...dun.map(x=>({...x,project:"DUN"}))].sort((a,b)=>new Date(b.commit.author.date)-new Date(a.commit.author.date)).slice(0,8);
+  box.innerHTML=rows.map(x=>'<div class="activityitem"><strong>'+esc(x.commit.message.split("\\n")[0])+'</strong><small>'+esc(x.project)+' · '+esc(x.commit.author.name)+' · '+new Date(x.commit.author.date).toLocaleString()+'</small><div><a href="'+esc(x.html_url)+'">View commit ↗</a></div></div>').join("")||'<div class="empty">No recent commits found.</div>';
+ }catch(e){box.textContent="Could not load GitHub activity: "+e.message}
+}
+\ndocument.getElementById("activityRefresh").addEventListener("click",loadActivity);\ndocument.getElementById("refresh").addEventListener("click",load);
+load();loadActivity();setInterval(load,60000);setInterval(loadActivity,60000);
 </script>
 </body>
 </html>
