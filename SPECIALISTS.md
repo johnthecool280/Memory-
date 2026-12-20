@@ -1,5 +1,7 @@
 # DUN Specialist Workflow
 
+For high-rigor work activated by the owner with the word **OVERDRIVE**, follow [`OVERDRIVE.md`](OVERDRIVE.md). The protocol adds structured decomposition, independent role-based challenge passes, safe parallelism, a verification ladder, adversarial review, and evidence-based closeout. Specialist roles remain a coordination model; do not claim separate agents are running unless they actually are.
+
 ## Mandatory pipeline
 
 ```text
@@ -117,6 +119,10 @@ Gate rules:
 - If a check was not performed, record it as not tested; never infer a pass.
 
 ## Rules for all specialists and tools
+- Work packages may run in parallel only when they are independent and do not edit the same files; otherwise sequence them or agree interfaces first.
+- Every handoff names the exact commit/build, changed paths, checks actually run, known risks, and the receiving role's next action.
+- Integration reviews the complete combined diff, not just individual handoffs.
+- Final Testing distinguishes automated, browser, and real-device evidence and records untested areas plainly.
 - Read `PROJECT_MEMORY.md`, this file, and the assigned task before starting.
 - These roles define a workflow; they do not prove independent AI agents are running. Do not claim an agent performed work unless an available tool/person actually did it.
 - Never claim work or tests are complete without evidence.
