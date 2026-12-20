@@ -61,7 +61,9 @@
       "acceptance_criteria": [
         "Core documentation files and folders are present and linked from README.md."
       ],
-      "evidence": []
+      "evidence": [],
+      "issue_number": 1,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/1"
     },
     {
       "id": "MEM-002",
@@ -91,7 +93,9 @@
       "evidence": [],
       "dependencies": [
         "MEM-001"
-      ]
+      ],
+      "issue_number": 2,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/2"
     },
     {
       "id": "MEM-004",
@@ -107,7 +111,9 @@
       "evidence": [
         "tasks.json",
         "KANBAN.md"
-      ]
+      ],
+      "issue_number": 3,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/3"
     },
     {
       "id": "MEM-005",
@@ -124,7 +130,9 @@
       "evidence": [],
       "dependencies": [
         "MEM-004"
-      ]
+      ],
+      "issue_number": 4,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/4"
     }
   ]
 }
