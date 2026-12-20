@@ -241,7 +241,7 @@
       "id": "MEM-010",
       "title": "Add OVERDRIVE development status and handoff visibility to dashboard",
       "owner": "Project Manager",
-      "status": "done",
+      "status": "review",
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
@@ -254,7 +254,7 @@
         "index.html",
         "reports/MEM-010-dashboard-operations-panel.md"
       ],
-      "work_note": "Added a live operations panel derived from tasks.json. Ownership, stage, dependency waits, final-test requirements and handoff links are visible without implying active AI execution."
+      "work_note": "Dashboard panel implemented and source re-fetched for inspection. Automated validator and Pages deployment are pending; real iPhone layout check has not been run."
     }
   ]
 }
