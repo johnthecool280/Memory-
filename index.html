@@ -69,11 +69,11 @@ const columns=[
  ["failed","Failed · Return to PM"],["blocked","Blocked"],["done","Done"]
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function get(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub request "+r.status+" for "+url);return r.json()}
+async function get(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{cache:"no-store",signal:controller.signal,headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub request "+r.status+" for "+url);return await r.json()}catch(e){if(e.name==="AbortError")throw new Error("GitHub did not respond within 12 seconds. Check connection or API access.");throw e}finally{clearTimeout(timer)}}
 function card(t){const num=t.issue_number;return '<article class="task"><div class="tasktitle">'+esc(t.id)+" — "+esc(t.title)+'</div><div class="meta"><span class="pill">'+esc(t.owner)+'</span><span class="pill p-high">'+esc(t.priority)+'</span></div><div class="links">'+(num?'<a href="https://github.com/'+OWNER+'/'+REPO+'/issues/'+num+'">Issue #'+num+' ↗</a>':'')+(t.pull_request_url?'<a href="'+esc(t.pull_request_url)+'">Pull request ↗</a>':'')+'</div></article>'}
 function stat(n,label){return '<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>'}
 async function load(){
- const error=document.getElementById("error");error.textContent="";
+ const error=document.getElementById("error");error.textContent="";document.getElementById("updated").textContent="Connecting…";
  try{
   const [data,issues,prs]=await Promise.all([
    get("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/tasks.json?cache="+Date.now()),
