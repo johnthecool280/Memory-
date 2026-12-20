@@ -266,6 +266,7 @@
       "acceptance_criteria": [
         "In TikTok mode the vinyl and its name/title sit in the middle of the screen and move together.",
         "Nothing is added or removed; only positions change.",
+        "The lyric lines are hidden for now; all lyric code and elements are kept so they can be shown again.",
         "Playback, lyrics and the 3D room view behave as before.",
         "Checked on a real iPhone, including the notch and a short screen."
       ],
@@ -277,7 +278,7 @@
         "MEM-006"
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/2",
-      "work_note": "Mp3 pull request #2 is open and not merged. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone. On tall phones the faded previous lyric line passes behind the title."
+      "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone."
     }
   ]
 }

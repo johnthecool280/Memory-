@@ -2,6 +2,7 @@
 
 ## 2026-12-20
 - Started MEM-006 (DUN makeover). Scope agreed with the owner: TikTok mode layout only, move things and do not add or delete anything.
+- MEM-011 now also hides the TikTok-mode lyric lines for now (owner request); the lyric code is kept.
 - Logged MEM-011: move the vinyl, name and title to the middle of the screen (Mp3 pull request #2, in Review, headless checks only).
 
 ## 2026-12-19

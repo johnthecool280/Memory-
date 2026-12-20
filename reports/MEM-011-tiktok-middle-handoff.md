@@ -9,6 +9,7 @@
 ## Work completed
 - Scope agreed with the owner under MEM-006: layout only, move things, do not add or delete anything.
 - In the TikTok-mode simple view the sleeve and record group and its title are now in the vertical middle of the screen (`--tkTop` on `.tk`). The title moves with it. On screens 700px tall or less the group sits higher so it stays clear of the lyrics.
+- Lyric lines hidden for now at the owner's request (2026-12-20): one CSS rule, `.tk .tkin{display:none!important}`. All lyric code and elements are kept. With lyrics hidden the group is exactly centred on every screen size; the short-screen lift rule is kept as a comment.
 - Service worker cache name bumped from `vtm-v63` to `vtm-v64`.
 
 ## Files and paths
@@ -19,7 +20,7 @@
 
 ## Known issues or risks
 - NOT RUN: real iPhone (notch / safe area), real audio, very long names.
-- On tall phones the faded previous lyric line passes behind the title, because the lyrics block was not moved.
+- When lyrics are shown again, the faded previous line passes behind the title on tall phones, and the short-screen rule must be restored.
 - The wider makeover under MEM-006 is not approved yet.
 
 ## Next action
