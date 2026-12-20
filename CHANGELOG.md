@@ -10,6 +10,10 @@
 Meaningful project-memory, workflow, and coordination changes are recorded here. Newest entries go first.
 
 ## 2026-12-19
+- Logged MEM-008, the TikTok-mode vinyl and title tweak, with its Mp3 pull request. Status is Review: it was checked in a headless browser only.
+- New working rule: every change to the DUN app is logged on this board as a task linked to its pull request.
+
+## 2026-12-19
 - Added MEM-007 for the DUN content-mode 3D room intro (walk to table, shelf search, record placed on the turntable, needle drop, zoom-out with lyrics) and its handoff report. Status is Review: it passed headless browser checks only and has not been tested on a real iPhone.
 - The dashboard task cards now show each task's work note.
 - The dashboard now slides a notification in from the right side when a new pull request is opened. It checks every 2 minutes (every 30 seconds when a token is saved) while the page is open and visible. The first visit only records the existing pull requests, so it does not flood old ones.
