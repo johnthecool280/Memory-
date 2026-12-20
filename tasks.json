@@ -86,7 +86,7 @@
       "id": "MEM-003",
       "title": "Record the first verified DUN project status",
       "owner": "Testing Specialist",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -98,7 +98,8 @@
         "MEM-001"
       ],
       "issue_number": 2,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/2"
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/2",
+      "work_note": "Read-only static audit of current DUN main branch started. Main index.html does not reference the standalone intro preview or three_intro.js; sw.js cache is vtm-v61. Live device behavior remains unverified."
     },
     {
       "id": "MEM-004",
