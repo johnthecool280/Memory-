@@ -4,10 +4,11 @@ A shared project brain and Kanban workspace for DUN. It helps the user and autho
 
 ## Start here
 1. Read [Project Memory](PROJECT_MEMORY.md) for project context and rules.
-2. Read [Specialist Workflow](SPECIALISTS.md) before taking a task.
-3. Check the [Kanban Board](KANBAN.md) and coordinate work through the Project Manager.
-4. Use the templates in [reports/templates](reports/templates/) for handoffs and test reports.
-5. Record meaningful decisions and changes in the [Changelog](CHANGELOG.md).
+2. Read [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or doing work.
+3. Read [Specialist Workflow](SPECIALISTS.md) for roles and the mandatory failure loop.
+4. Check the [Kanban Board](KANBAN.md) and [machine-readable tasks](tasks.json).
+5. Use the templates in [reports/templates](reports/templates/) for handoffs and test reports.
+6. Record meaningful decisions and changes in the [Changelog](CHANGELOG.md).
 
 ## Specialist pipeline
 
@@ -22,7 +23,8 @@ Project Manager
                                                → reassign and repeat
 ```
 
-Final Testing sends a failed result back to the Project Manager, including the exact problem and reproducible evidence. The Project Manager routes the fix to the appropriate specialist.
+## Automated checks
+GitHub Actions runs [the task validator](scripts/validate_tasks.py) when task data or the validator changes. It checks required task fields, unique IDs, allowed statuses, failure routing, and Final Testing evidence gates.
 
 ## Repositories
 - **MEMORY (this repository):** project context, tasks, decisions, workflow, reports.
@@ -31,4 +33,4 @@ Final Testing sends a failed result back to the Project Manager, including the e
 Keep these repositories separate. Do not put secrets, passwords, API keys, or access tokens in MEMORY.
 
 ## Important
-The specialist roles are a coordination process, not proof that separate AI agents are running. Each role's work must be performed and documented by an actually available person or tool. Never claim work or tests are complete without evidence.
+The specialist roles are a coordination process, not proof that separate AI agents are running. GitHub Actions validates repository data; it does not launch specialist agents or automatically fix DUN code. Never claim work or tests are complete without evidence.
