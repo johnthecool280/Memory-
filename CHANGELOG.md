@@ -16,3 +16,8 @@ Meaningful project-memory, workflow, and coordination changes are recorded here.
 - Added a GitHub Actions workflow to run task validation when relevant files change.
 - Expanded the task schema with explicit final-test requirements and added MEM-005 to verify the automation.
 - Updated the Kanban board and README to document the new workflow.
+
+## 2026-12-20
+- Strengthened the task validator to check `KANBAN.md` against `tasks.json`, including missing, duplicate, unknown, and incorrectly placed task entries.
+- Updated GitHub Actions to run synchronization validation whenever either task data or the Kanban board changes.
+- Clarified MEM-004 acceptance criteria and evidence links.
