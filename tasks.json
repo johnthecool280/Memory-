@@ -1,9 +1,11 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "DUN",
   "board_repository": "johnthecool280/Memory-",
   "app_repository": "johnthecool280/Mp3",
   "workflow_reference": "SPECIALISTS.md",
+  "agent_instructions": "AGENT_INSTRUCTIONS.md",
+  "validator": "scripts/validate_tasks.py",
   "statuses": [
     "backlog",
     "todo",
@@ -38,6 +40,7 @@
       "owner": "Project Manager",
       "status": "done",
       "priority": "high",
+      "requires_final_test": false,
       "acceptance_criteria": [
         "Core repository documentation and workflow exist."
       ],
@@ -54,9 +57,11 @@
       "owner": "Project Manager",
       "status": "todo",
       "priority": "high",
+      "requires_final_test": false,
       "acceptance_criteria": [
         "Core documentation files and folders are present and linked from README.md."
-      ]
+      ],
+      "evidence": []
     },
     {
       "id": "MEM-002",
@@ -64,8 +69,12 @@
       "owner": "Project Manager",
       "status": "todo",
       "priority": "high",
+      "requires_final_test": false,
       "acceptance_criteria": [
         "Reusable handoff template exists under reports/templates/."
+      ],
+      "evidence": [
+        "reports/templates/HANDOFF.md"
       ]
     },
     {
@@ -74,10 +83,12 @@
       "owner": "Testing Specialist",
       "status": "todo",
       "priority": "high",
+      "requires_final_test": true,
       "acceptance_criteria": [
         "Current app state is checked against the DUN app repository.",
         "A dated report records verified facts only."
       ],
+      "evidence": [],
       "dependencies": [
         "MEM-001"
       ]
@@ -88,9 +99,31 @@
       "owner": "Project Manager",
       "status": "in_progress",
       "priority": "high",
+      "requires_final_test": false,
       "acceptance_criteria": [
         "tasks.json is the machine-readable task source.",
         "KANBAN.md matches tasks.json after task changes."
+      ],
+      "evidence": [
+        "tasks.json",
+        "KANBAN.md"
+      ]
+    },
+    {
+      "id": "MEM-005",
+      "title": "Verify automated task validation in GitHub Actions",
+      "owner": "Testing Specialist",
+      "status": "todo",
+      "priority": "high",
+      "requires_final_test": false,
+      "acceptance_criteria": [
+        "The GitHub Actions workflow runs on a task-data change.",
+        "The validation script completes successfully on valid task data.",
+        "A test confirms invalid task data causes a failing check."
+      ],
+      "evidence": [],
+      "dependencies": [
+        "MEM-004"
       ]
     }
   ]
