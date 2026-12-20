@@ -11,7 +11,6 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 
 
 ## In Progress
-- [x] **MEM-006 — Make over for DUN MP3** — Project Manager · Medium · Scope approved; implementation tracked in MEM-008 and MEM-011
 
 ## Review
 - [ ] **MEM-010 — Add OVERDRIVE development status and handoff visibility to dashboard** — Project Manager · High · [Dashboard](index.html) · [Implementation report](reports/MEM-010-dashboard-operations-panel.md)
@@ -35,6 +34,7 @@ _No failed tasks currently recorded._
 _No tasks currently blocked._
 
 ## Done
+- [x] **MEM-006 — Make over for DUN MP3** — Project Manager · Medium · Scope approved; implementation tracked in MEM-008 and MEM-011
 - [x] **MEM-009 — Upgrade shared development workflow with OVERDRIVE protocol** — Project Manager · High · [Workflow protocol](OVERDRIVE.md) · [Upgrade report](reports/MEM-009-overdrive-workflow.md)
 - [x] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Verification report](reports/MEM-003-dun-status-verification.md) · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2) · [Final Testing PASS](https://github.com/johnthecool280/Memory-/actions/runs/50568360400)
 - [x] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High · [Audit report](reports/MEM-001-structure-audit.md) · [Issue #1](https://github.com/johnthecool280/Memory-/issues/1)
