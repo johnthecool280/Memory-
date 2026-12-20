@@ -298,6 +298,28 @@
         "MEM-011"
       ],
       "work_note": "Project created by the owner on 2026-12-20. Activates when MEM-011 is Done. Individual bug reports are handled one at a time as the owner sends them, and the owner decides what is logged on this board."
+    },
+    {
+      "id": "MEM-013",
+      "title": "Bug fix: content-mode pager overlaps Library mode",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "While the Library is open, swipes do not move the content-mode pager and the TikTok page and Lyrics settings never slide over the Library list.",
+        "After the Library closes, swiping into content mode works again.",
+        "Playback, lyrics, Library and Convert page behave as before.",
+        "Checked on iPhone-sized layouts; any browser-only check is labelled as such."
+      ],
+      "evidence": [
+        "Headless Chromium 414x896: bug reproduced on main, fixed on the branch, no page errors. Real iPhone, real audio from Library and the full stress list: NOT RUN."
+      ],
+      "dependencies": [
+        "MEM-012"
+      ],
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/3",
+      "work_note": "First Bug Hunt fix (owner-reported, screen recording 2026-12-20). Cause: the pager gate ignored the open Library. Part two of the report (song started from Library shown in content mode) is not changed; waiting for the owner to say which behaviour they want."
     }
   ]
 }
