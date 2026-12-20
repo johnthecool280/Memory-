@@ -150,6 +150,25 @@
       ],
       "issue_number": 4,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/4"
+    },
+    {
+      "id": "MEM-006",
+      "title": "Make over for DUN MP3",
+      "owner": "Project Manager",
+      "status": "todo",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Review the current DUN app before proposing visual changes.",
+        "Agree the makeover scope and visual direction with the user before implementation.",
+        "Apply the approved visual refresh without unintentionally changing existing playback behavior.",
+        "Check the updated interface on a mobile-sized layout and record findings."
+      ],
+      "evidence": [],
+      "dependencies": [
+        "MEM-003"
+      ],
+      "work_note": "New project requested by the user on 2026-12-20. Scope and visual direction are not yet defined; begin with a review and user-approved plan."
     }
   ]
 }
