@@ -102,13 +102,29 @@ async function load(){
 }
 async function loadActivity(){
  const box=document.getElementById("activity");
+ box.innerHTML='<div class="sub">Checking recent commits, changed files and automated checks…</div>';
  try{
-  const [memory,dun]=await Promise.all([
-   get("https://api.github.com/repos/johnthecool280/Memory-/commits?per_page=5"),
-   get("https://api.github.com/repos/johnthecool280/Mp3/commits?per_page=5")
+  const projects=[{name:"MEMORY",url:"https://api.github.com/repos/johnthecool280/Memory-"},{name:"DUN",url:"https://api.github.com/repos/johnthecool280/Mp3"}];
+  const [commitLists,workflowLists]=await Promise.all([
+   Promise.all(projects.map(p=>get(p.url+"/commits?per_page=4"))),
+   Promise.all(projects.map(p=>get(p.url+"/actions/runs?per_page=5")))
   ]);
-  const rows=[...memory.map(x=>({...x,project:"MEMORY"})),...dun.map(x=>({...x,project:"DUN"}))].sort((a,b)=>new Date(b.commit.author.date)-new Date(a.commit.author.date)).slice(0,8);
-  box.innerHTML=rows.map(x=>'<div class="activityitem"><strong>'+esc(x.commit.message.split("\n")[0])+'</strong><small>'+esc(x.project)+' · '+esc(x.commit.author.name)+' · '+new Date(x.commit.author.date).toLocaleString()+'</small><div><a href="'+esc(x.html_url)+'">View commit ↗</a></div></div>').join("")||'<div class="empty">No recent commits found.</div>';
+  const commits=projects.flatMap((p,i)=>commitLists[i].map(x=>({...x,project:p.name,api:p.url}))).sort((a,b)=>new Date(b.commit.author.date)-new Date(a.commit.author.date)).slice(0,6);
+  const details=await Promise.all(commits.map(async x=>{try{return await get(x.api+"/commits/"+x.sha)}catch(e){return null}}));
+  const commitHtml=commits.map((x,i)=>{
+   const d=details[i],files=d&&Array.isArray(d.files)?d.files:[];
+   const names=files.slice(0,5).map(z=>esc(z.filename)).join(" · ");
+   const more=files.length>5?" · +"+(files.length-5)+" more":"";
+   const sha=esc(x.sha.slice(0,7));
+   return '<div class="activityitem"><strong>'+esc(x.commit.message.split("\n")[0])+'</strong><small>'+esc(x.project)+' · '+esc(x.commit.author.name)+' · '+new Date(x.commit.author.date).toLocaleString()+'</small><div class="sub">Commit '+sha+(d?' · '+files.length+' file(s) changed':' · file details unavailable')+'</div>'+(names?'<div class="sub">Files: '+names+more+'</div>':'')+'<div><a href="'+esc(x.html_url)+'">Inspect code change ↗</a></div></div>'
+  }).join("");
+  const runs=projects.flatMap((p,i)=>(workflowLists[i].workflow_runs||[]).slice(0,4).map(r=>({...r,project:p.name}))).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);
+  const runHtml=runs.map(r=>{
+   const result=r.status==="completed"?(r.conclusion||"completed"):r.status;
+   const tone=result==="success"?"ok":(result==="failure"||result==="cancelled"?"bad":"");
+   return '<div class="activityitem"><strong>'+esc(r.name||r.display_title||"GitHub Actions run")+'</strong><small>'+esc(r.project)+' · '+esc(r.event||"workflow")+' · '+new Date(r.created_at).toLocaleString()+'</small><div class="prmsg '+tone+'">Check: '+esc(result)+'</div><div><a href="'+esc(r.html_url)+'">View workflow run ↗</a></div></div>'
+  }).join("");
+  box.innerHTML='<div class="eyebrow">RECENT CODE CHANGES</div>'+(commitHtml||'<div class="empty">No recent commits found.</div>')+'<div class="eyebrow" style="margin-top:14px">AUTOMATED TESTS & DEPLOYMENTS</div>'+(runHtml||'<div class="empty">No workflow runs found, or Actions data is unavailable.</div>');
  }catch(e){box.textContent="Could not load GitHub activity: "+e.message}
 }
 
