@@ -10,9 +10,9 @@ _No tasks currently in backlog._
 ## To Do
 - [ ] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High · [Issue #1](https://github.com/johnthecool280/Memory-/issues/1)
 - [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
-- [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4)
 
 ## In Progress
+- [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4)
 
 ## Review
 _No tasks currently awaiting review._
