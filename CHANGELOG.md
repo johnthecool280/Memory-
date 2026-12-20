@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-20
+- Logged MEM-013, the first Bug Hunt fix: the content-mode pager no longer moves while the Library is open (Mp3 pull request 3). In Review; not tested on a real iPhone.
+
+## 2026-12-20
 - Created MEM-012, the Bug Hunt project: it fixes bugs the owner finds on any DUN page and activates when MEM-011 is Done. It is in Backlog and depends on MEM-011.
 
 ## 2026-12-20
