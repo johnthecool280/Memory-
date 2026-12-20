@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-20
+- Created MEM-012, the Bug Hunt project: it fixes bugs the owner finds on any DUN page and activates when MEM-011 is Done. It is in Backlog and depends on MEM-011.
+
+## 2026-12-20
 - Started MEM-006 (DUN makeover). Scope agreed with the owner: TikTok mode layout only, move things and do not add or delete anything.
 - MEM-011 now also hides the TikTok-mode lyric lines for now (owner request); the lyric code is kept.
 - Logged MEM-011: move the vinyl, name and title to the middle of the screen (Mp3 pull request #2, in Review, headless checks only).

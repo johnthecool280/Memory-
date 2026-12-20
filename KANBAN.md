@@ -5,7 +5,7 @@ This is the human-readable view. The machine-readable source is [tasks.json](tas
 Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or updating work.
 
 ## Backlog
-_No tasks currently in backlog._
+- [ ] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · waits for MEM-011
 
 ## To Do
 

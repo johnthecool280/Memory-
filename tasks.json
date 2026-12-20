@@ -279,6 +279,25 @@
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/2",
       "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone."
+    },
+    {
+      "id": "MEM-012",
+      "title": "Bug Hunt (project): fix the bugs the owner finds on any DUN page",
+      "owner": "Project Manager",
+      "status": "backlog",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Waits until MEM-011 is Done; then the owner activates it.",
+        "Each bug the owner reports is investigated for its real cause before any fix, and fixed without removing features or redesigning unrelated parts of DUN.",
+        "Each fix is checked on iPhone-sized layouts and for regressions, and its report says plainly which checks were browser-only and which were on a real device.",
+        "Playback, lyrics, Simple Mode and Advanced Mode keep working after every fix."
+      ],
+      "evidence": [],
+      "dependencies": [
+        "MEM-011"
+      ],
+      "work_note": "Project created by the owner on 2026-12-20. Activates when MEM-011 is Done. Individual bug reports are handled one at a time as the owner sends them, and the owner decides what is logged on this board."
     }
   ]
 }
