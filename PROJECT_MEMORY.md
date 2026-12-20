@@ -23,6 +23,7 @@ Build and maintain a reliable shared project-memory and Kanban workflow. Keep pr
 6. Keep task notes concise but sufficient for another tool or specialist to continue.
 7. Do not store passwords, API keys, tokens, private personal data, or other secrets in this repository.
 8. Treat the DUN app repository as the source for application code; this repository stores coordination and project knowledge.
+9. Every change made to the DUN app must also be logged here as a task on the board, linked to its pull request in the app repository (set `pull_request_url`), so the owner can see and control it from the dashboard. This is a standing instruction from the owner.
 
 ## Known project context
 DUN has been discussed as a music-player web app with audio playback, a library, lyrics/LRC support, album-art or vinyl presentation, and visual/3D scene work. These are historical project areas, not claims that every feature currently works. Verify the current code and behavior before reporting status.
