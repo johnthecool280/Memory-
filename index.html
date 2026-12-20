@@ -30,9 +30,9 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 <main>
  <section class="stats" id="stats"><div class="stat"><strong>—</strong><span>Tasks</span></div><div class="stat"><strong>—</strong><span>In progress</span></div><div class="stat"><strong>—</strong><span>Open issues</span></div><div class="stat"><strong>—</strong><span>Open PRs</span></div></section>
  <section class="workshop">
- <div class="workhead"><div><div class="eyebrow">VISUAL DEVELOPMENT</div><h2>LIVE WORKSHOP</h2><div class="sub">Inspect the current 3D assets and the latest DUN interface.</div></div><span class="live"><i class="dot"></i> REPOSITORY PREVIEWS</span></div>
+ <div class="workhead"><div><div class="eyebrow">VISUAL DEVELOPMENT</div><h2>LIVE WORKSHOP</h2><div class="sub">Track the DUN interface and recent project development.</div></div><span class="live"><i class="dot"></i> REPOSITORY PREVIEWS</span></div>
  <div class="workgrid">
-  <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN website preview" loading="lazy" allow="autoplay; fullscreen"></iframe></div><p class="hint">Live website preview. DUN loads inside this panel; its own app resources are separate from the three workshop model files.</p></section>
+  <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN website preview" loading="lazy" allow="autoplay; fullscreen"></iframe></div><p class="hint">Live DUN website preview.</p></section>
   <section class="workpanel"><div class="paneltop"><h3>RECENT DEVELOPMENT ACTIVITY</h3><button id="activityRefresh" type="button">↻ Refresh activity</button></div><div id="activity" class="activitylist">Loading recent commits…</div><p class="hint">GitHub commit activity is shown here. This is not a live screen recording or an indicator that an AI specialist is actively working.</p></section>
  </div>
 </section>
@@ -84,21 +84,6 @@ async function loadActivity(){
  }catch(e){box.textContent="Could not load GitHub activity: "+e.message}
 }
 
-const modelPanel=document.getElementById("modelViewerPanel");
-const activeModel=document.getElementById("activeModel");
-document.querySelectorAll(".open-model").forEach(button=>button.addEventListener("click",()=>{
- if(!customElements.get("model-viewer")){const script=document.createElement("script");script.type="module";script.src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";document.head.appendChild(script);}
- activeModel.src=button.dataset.model;
- document.getElementById("activeModelName").textContent=button.dataset.modelName;
- modelPanel.hidden=false;
- modelPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
-}));
-const modelsDisclosure=document.getElementById("modelsDisclosure");
-const toggleLabel=modelsDisclosure.querySelector(".toggle-label");modelsDisclosure.addEventListener("toggle",()=>{toggleLabel.textContent=modelsDisclosure.open?"Hide models":"Show models";if(!modelsDisclosure.open){activeModel.removeAttribute("src");modelPanel.hidden=true;}});
-document.getElementById("closeModel").addEventListener("click",()=>{
- activeModel.removeAttribute("src");
- modelPanel.hidden=true;
-});
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);
 document.getElementById("refresh").addEventListener("click",load);
 load();loadActivity();setInterval(load,300000);setInterval(loadActivity,300000);
