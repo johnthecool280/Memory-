@@ -12,6 +12,14 @@ Meaningful project-memory, workflow, and coordination changes are recorded here.
 ## 2026-12-19
 - Added MEM-007 for the DUN content-mode 3D room intro (walk to table, shelf search, record placed on the turntable, needle drop, zoom-out with lyrics) and its handoff report. Status is Review: it passed headless browser checks only and has not been tested on a real iPhone.
 - The dashboard task cards now show each task's work note.
+- The dashboard now slides a notification in from the right side when a new pull request is opened. It checks every 2 minutes (every 30 seconds when a token is saved) while the page is open and visible. The first visit only records the existing pull requests, so it does not flood old ones.
+
+## 2026-12-19
+- Added an Approve & merge button to each open pull request on the dashboard. It asks for confirmation, then squash-merges into main using a fine-grained GitHub token the owner saves in their own browser. Without a token it does nothing.
+
+## 2026-12-19
+- Added a 3D ROOM INTRO panel to the MEMORY dashboard. It plays the DUN content-mode intro in the browser (walk to the table, shelf search, record onto the turntable, needle drop, zoom-out) with Replay, Skip to needle and Fast x2 buttons. The scene file loads from the live DUN site on first play. There is no audio.
+- Added `dunscene.js`, the renderer used by the panel.
 
 ## 2026-12-19
 - Created the initial MEMORY repository documentation structure.
