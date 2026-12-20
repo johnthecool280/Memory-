@@ -33,7 +33,7 @@ def read_board_sections(board_file):
     sections = {}
     current = None
     for line in content.splitlines():
-        heading = re.match(r"^## (.+?)\\s*$", line)
+        heading = re.match(r"^## (.+?)\s*$", line)
         if heading:
             current = heading.group(1)
             sections[current] = []
@@ -111,7 +111,7 @@ def main():
             continue
         occurrences = []
         for name, lines in sections.items():
-            if any(re.search(r"\\*\\*" + re.escape(task_id) + r"\\s+—", line) for line in lines):
+            if any(re.search(r"\*\*" + re.escape(task_id) + r"\s+—", line) for line in lines):
                 occurrences.append(name)
         if occurrences != [section_name]:
             errors.append(
@@ -122,7 +122,7 @@ def main():
     board_ids = []
     for lines in sections.values():
         for line in lines:
-            match = re.search(r"\\*\\*(MEM-\\d+)\\s+—", line)
+            match = re.search(r"\*\*(MEM-\d+)\s+—", line)
             if match:
                 board_ids.append(match.group(1))
     if len(board_ids) != len(set(board_ids)):
