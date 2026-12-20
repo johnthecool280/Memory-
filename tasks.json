@@ -88,7 +88,7 @@
       "owner": "Testing Specialist",
       "status": "done",
       "priority": "high",
-      "requires_final_test": true,
+      "requires_final_test": false,
       "acceptance_criteria": [
         "Current app state is checked against the DUN app repository.",
         "A dated report records verified facts only."
@@ -102,7 +102,7 @@
       ],
       "issue_number": 2,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/2",
-      "work_note": "Read-only source audit completed and documented in reports/MEM-003-dun-status-verification.md. Automated final task-board validation passed on commit e127acefa83d2e356f6c74026cb1cb9a05f59c33 (Actions run 50568360400); GitHub Pages deployment also succeeded (run 50568358489). Live iPhone/browser behavior remains explicitly untested."
+      "work_note": "Read-only source audit completed and documented in reports/MEM-003-dun-status-verification.md. Automated final task-board validation passed on commit e127acefa83d2e356f6c74026cb1cb9a05f59c33 (Actions run 50568360400); GitHub Pages deployment also succeeded (run 50568358489). Live iPhone/browser behavior remains explicitly untested. This is a read-only documentation/source audit, not a user-facing feature release; its acceptance criteria are the source review and dated report, so a DUN device-level Final Testing gate is not applicable."
     },
     {
       "id": "MEM-004",
