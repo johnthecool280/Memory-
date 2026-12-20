@@ -111,7 +111,7 @@ document.querySelectorAll(".open-model").forEach(button=>button.addEventListener
  modelPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
 }));
 const modelsDisclosure=document.getElementById("modelsDisclosure");
-modelsDisclosure.addEventListener("toggle",()=>{if(!modelsDisclosure.open){activeModel.removeAttribute("src");modelPanel.hidden=true;}});
+const toggleLabel=modelsDisclosure.querySelector(".toggle-label");modelsDisclosure.addEventListener("toggle",()=>{toggleLabel.textContent=modelsDisclosure.open?"Hide models":"Show models";if(!modelsDisclosure.open){activeModel.removeAttribute("src");modelPanel.hidden=true;}});
 document.getElementById("closeModel").addEventListener("click",()=>{
  activeModel.removeAttribute("src");
  modelPanel.hidden=true;
