@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>MEMORY — DUN Command Center</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#111a2c;--panel2:#162238;--line:#263650;--muted:#9aabc4;--text:#edf4ff;--accent:#86b7ff;--green:#69d5a4;--yellow:#f4ca72;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;max-width:1200px;margin:auto}h1{font-size:26px;letter-spacing:.04em;margin:0 0 5px}h2{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px}.dot{width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
+button,a{color:inherit}button{border:1px solid var(--line);background:var(--panel2);padding:9px 13px;border-radius:10px;font:inherit;font-size:13px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 18px}.stat,.column,.side{background:linear-gradient(160deg,#14213a,#0f1829);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}.column{padding:12px;min-height:115px}.colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}.task{background:#0c1424;border:1px solid #253650;border-radius:11px;padding:11px;margin:8px 0;transition:transform .18s,border-color .18s}.task:hover{transform:translateY(-2px);border-color:#5579ad}.tasktitle{font-size:13px;font-weight:650;margin-bottom:8px}.meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#1c2b43}.p-high{color:var(--yellow)}.links{margin-top:9px;display:flex;gap:12px;font-size:12px}.empty{color:#71829d;font-size:12px;padding:12px 2px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.side{padding:14px}.item{padding:9px 0;border-bottom:1px solid #263650;font-size:13px}.item:last-child{border:0}.foot{color:var(--muted);font-size:11px;padding:18px 2px}.error{color:var(--red)}.loading{color:var(--muted);padding:20px}
+@media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:18px}}
+@media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><h1>MEMORY <span style="color:#86b7ff">/ DUN</span></h1><div class="sub">Shared project brain · task board · activity monitor</div></div><button id="refresh">↻ Refresh</button></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px"><span class="live"><i class="dot"></i> LIVE BOARD</span><span class="sub" id="updated">Connecting…</span></div>
+</header>
+<main>
+ <section class="stats" id="stats"><div class="stat"><strong>—</strong><span>Tasks</span></div><div class="stat"><strong>—</strong><span>In progress</span></div><div class="stat"><strong>—</strong><span>Open issues</span></div><div class="stat"><strong>—</strong><span>Open PRs</span></div></section>
+ <section class="board" id="board"><div class="loading">Loading project board…</div></section>
+ <section class="bottom">
+  <div class="side"><h2>GitHub Issues</h2><div id="issues" class="sub">Loading issues…</div><p><a href="https://github.com/johnthecool280/Memory-/issues">Open all issues ↗</a></p></div>
+  <div class="side"><h2>Pull Requests</h2><div id="prs" class="sub">Loading pull requests…</div><p><a href="https://github.com/johnthecool280/Memory-/pulls">Open all pull requests ↗</a></p></div>
+ </section>
+ <div class="foot">Auto-refreshes about once a minute. Public GitHub data only. This dashboard displays progress; it does not launch AI agents or execute tasks by itself.<br><span id="error" class="error"></span></div>
+</main>
+<script>
+const OWNER="johnthecool280",REPO="Memory-",BASE="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const columns=[
+ ["backlog","Backlog"],["todo","To Do"],["in_progress","In Progress"],
+ ["review","Review"],["integration","Integration"],["final_testing","Final Testing"],
+ ["failed","Failed · Return to PM"],["blocked","Blocked"],["done","Done"]
+];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function get(url){const r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub request "+r.status+" for "+url);return r.json()}
+function card(t){const num=t.issue_number;return '<article class="task"><div class="tasktitle">'+esc(t.id)+" — "+esc(t.title)+'</div><div class="meta"><span class="pill">'+esc(t.owner)+'</span><span class="pill p-high">'+esc(t.priority)+'</span></div><div class="links">'+(num?'<a href="https://github.com/'+OWNER+'/'+REPO+'/issues/'+num+'">Issue #'+num+' ↗</a>':'')+(t.pull_request_url?'<a href="'+esc(t.pull_request_url)+'">Pull request ↗</a>':'')+'</div></article>'}
+function stat(n,label){return '<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>'}
+async function load(){
+ const error=document.getElementById("error");error.textContent="";
+ try{
+  const [data,issues,prs]=await Promise.all([
+   get("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/tasks.json?cache="+Date.now()),
+   get(BASE+"/issues?state=open&per_page=50&sort=updated"),
+   get(BASE+"/pulls?state=open&per_page=50&sort=updated")
+  ]);
+  const tasks=Array.isArray(data.tasks)?data.tasks:[];
+  document.getElementById("stats").innerHTML=stat(tasks.length,"Tracked tasks")+stat(tasks.filter(t=>t.status==="in_progress").length,"In progress")+stat(issues.filter(x=>!x.pull_request).length,"Open issues")+stat(prs.length,"Open pull requests");
+  document.getElementById("board").innerHTML=columns.map(([key,label])=>{const items=tasks.filter(t=>t.status===key);return '<section class="column"><div class="colhead"><h2>'+label+'</h2><span class="count">'+items.length+'</span></div>'+(items.length?items.map(card).join(""):'<div class="empty">Nothing here right now</div>')+'</section>'}).join("");
+  document.getElementById("issues").innerHTML=issues.filter(x=>!x.pull_request).slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · updated '+new Date(x.updated_at).toLocaleString()+'</div></div>').join("")||'<div class="empty">No open issues</div>';
+  document.getElementById("prs").innerHTML=prs.slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · '+esc(x.head.ref)+'</div></div>').join("")||'<div class="empty">No open pull requests</div>';
+  document.getElementById("updated").textContent="Updated "+new Date().toLocaleTimeString();
+ }catch(e){error.textContent="Could not refresh live data: "+e.message;document.getElementById("updated").textContent="Refresh failed"}
+}
+document.getElementById("refresh").addEventListener("click",load);
+load();setInterval(load,60000);
+</script>
+</body>
+</html>
