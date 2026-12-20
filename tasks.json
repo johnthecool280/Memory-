@@ -158,7 +158,7 @@
       "id": "MEM-006",
       "title": "Make over for DUN MP3",
       "owner": "Project Manager",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "medium",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -171,7 +171,7 @@
       "dependencies": [
         "MEM-003"
       ],
-      "work_note": "New project requested by the user on 2026-12-20. Scope and visual direction are not yet defined; begin with a review and user-approved plan."
+      "work_note": "Scope agreed with the user on 2026-12-20: TikTok mode layout only. Move the vinyl, its name and its title to the middle of the screen; move things only, do not add or delete anything. Wider makeover (home, player, settings, colours) is not approved yet. First step is tracked as MEM-011."
     },
     {
       "id": "MEM-007",
@@ -216,7 +216,7 @@
         "MEM-007"
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
-      "work_note": "Pull request #1 in the Mp3 repo is open and not merged. Checked in a headless phone-sized browser only; not yet tested on a real iPhone."
+      "work_note": "Mp3 pull request #1 was merged by the owner. Checked in a headless phone-sized browser only; still needs a real iPhone check before Final Testing."
     },
     {
       "id": "MEM-009",
@@ -255,6 +255,30 @@
         "reports/MEM-010-dashboard-operations-panel.md"
       ],
       "work_note": "Dashboard panel implemented and source re-fetched for inspection. Automated validator and Pages deployment are pending; real iPhone layout check has not been run."
+    },
+    {
+      "id": "MEM-011",
+      "title": "TikTok mode: move the vinyl, name and title to the middle of the screen",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In TikTok mode the vinyl and its name/title sit in the middle of the screen and move together.",
+        "Nothing is added or removed; only positions change.",
+        "The lyric lines are hidden for now; all lyric code and elements are kept so they can be shown again.",
+        "Playback, lyrics and the 3D room view behave as before.",
+        "Checked on a real iPhone, including the notch and a short screen."
+      ],
+      "evidence": [
+        "reports/MEM-011-tiktok-middle-handoff.md",
+        "https://github.com/johnthecool280/Mp3/pull/2"
+      ],
+      "dependencies": [
+        "MEM-006"
+      ],
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/2",
+      "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone."
     }
   ]
 }
