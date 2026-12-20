@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "project": "DUN",
+  "board_repository": "johnthecool280/Memory-",
+  "app_repository": "johnthecool280/Mp3",
+  "workflow_reference": "SPECIALISTS.md",
+  "statuses": [
+    "backlog",
+    "todo",
+    "in_progress",
+    "review",
+    "integration",
+    "final_testing",
+    "failed",
+    "blocked",
+    "done"
+  ],
+  "failure_policy": {
+    "required_return_owner": "Project Manager",
+    "must_include_report": true,
+    "disallow_direct_reassignment_from_final_testing": true,
+    "disallow_done_without_final_testing_pass": true,
+    "disallow_zip_without_final_testing_pass": true,
+    "steps": [
+      "Final Testing records FAIL and writes a complete failure report.",
+      "Final Testing sends the report to Project Manager.",
+      "Project Manager reviews the evidence and assigns the fix to the appropriate specialist.",
+      "The specialist fixes the issue and submits a handoff report.",
+      "Project Manager coordinates review and Integration.",
+      "Final Testing retests the integrated result.",
+      "Repeat until Final Testing records PASS."
+    ]
+  },
+  "tasks": [
+    {
+      "id": "MEM-000",
+      "title": "Create the MEMORY repository foundation",
+      "owner": "Project Manager",
+      "status": "done",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Core repository documentation and workflow exist."
+      ],
+      "evidence": [
+        "README.md",
+        "PROJECT_MEMORY.md",
+        "SPECIALISTS.md",
+        "KANBAN.md"
+      ]
+    },
+    {
+      "id": "MEM-001",
+      "title": "Confirm the MEMORY repository structure",
+      "owner": "Project Manager",
+      "status": "todo",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Core documentation files and folders are present and linked from README.md."
+      ]
+    },
+    {
+      "id": "MEM-002",
+      "title": "Establish the specialist handoff template",
+      "owner": "Project Manager",
+      "status": "todo",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Reusable handoff template exists under reports/templates/."
+      ]
+    },
+    {
+      "id": "MEM-003",
+      "title": "Record the first verified DUN project status",
+      "owner": "Testing Specialist",
+      "status": "todo",
+      "priority": "high",
+      "acceptance_criteria": [
+        "Current app state is checked against the DUN app repository.",
+        "A dated report records verified facts only."
+      ],
+      "dependencies": [
+        "MEM-001"
+      ]
+    },
+    {
+      "id": "MEM-004",
+      "title": "Maintain structured task data and keep the board synchronized",
+      "owner": "Project Manager",
+      "status": "in_progress",
+      "priority": "high",
+      "acceptance_criteria": [
+        "tasks.json is the machine-readable task source.",
+        "KANBAN.md matches tasks.json after task changes."
+      ]
+    }
+  ]
+}
