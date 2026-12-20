@@ -13,7 +13,6 @@ _No tasks currently in backlog._
 - [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4)
 
 ## In Progress
-- [ ] **MEM-004 — Maintain structured task data and keep the board synchronized** — Project Manager · High · [Issue #3](https://github.com/johnthecool280/Memory-/issues/3)
 
 ## Review
 _No tasks currently awaiting review._
@@ -35,6 +34,7 @@ _No tasks currently blocked._
 ## Done
 - [x] **MEM-000 — Create the MEMORY repository foundation** — Project Manager
 - [x] **MEM-002 — Establish the specialist handoff template** — Project Manager · [Handoff template](reports/templates/HANDOFF.md)
+- [x] **MEM-004 — Maintain structured task data and keep the board synchronized** — Project Manager · High · [Verification report](reports/MEM-004-sync-validation.md) · [Issue #3](https://github.com/johnthecool280/Memory-/issues/3)
 
 ## Working rules
 - Update tasks.json and this board together.
