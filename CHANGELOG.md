@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20
+- Started MEM-006 (DUN makeover). Scope agreed with the owner: TikTok mode layout only, move things and do not add or delete anything.
+- Logged MEM-011: move the vinyl, name and title to the middle of the screen (Mp3 pull request #2, in Review, headless checks only).
+
 ## 2026-12-19
 - Added the OVERDRIVE high-rigor development protocol with scoped decomposition, safe parallel role lanes, evidence-based verification, adversarial review, release gates, and transparent closeout.
 - Updated AI operating instructions, specialist workflow, README, and pull-request template to use the same process. Recorded MEM-009 and its report.

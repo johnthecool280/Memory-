@@ -8,16 +8,16 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 _No tasks currently in backlog._
 
 ## To Do
-- [ ] **MEM-006 — Make over for DUN MP3** — Project Manager · Medium
 
 
 ## In Progress
-
+- [ ] **MEM-006 — Make over for DUN MP3** — Project Manager · Medium
 
 ## Review
 - [ ] **MEM-010 — Add OVERDRIVE development status and handoff visibility to dashboard** — Project Manager · High · [Dashboard](index.html) · [Implementation report](reports/MEM-010-dashboard-operations-panel.md)
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
 - [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
+- [ ] **MEM-011 — TikTok mode: move the vinyl, name and title to the middle of the screen** — Coding Specialist · Medium · [Handoff report](reports/MEM-011-tiktok-middle-handoff.md) · [Mp3 pull request #2](https://github.com/johnthecool280/Mp3/pull/2)
 
 ## Integration
 _No tasks currently awaiting integration._
