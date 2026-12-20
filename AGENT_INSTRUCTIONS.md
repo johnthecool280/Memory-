@@ -17,6 +17,13 @@ This file is the entry point for any AI assistant, coding tool, or person contri
 - Keep the change limited to the assigned task.
 - Never modify the DUN app repository unless the user explicitly authorizes it.
 
+## GitHub Issues and pull requests
+- Each active task should have a matching GitHub Issue linked from `tasks.json`.
+- Before starting, comment on the task Issue with the role/tool, intended scope, and what you are claiming. Do not silently take over another active claim.
+- Keep the Issue updated with progress, blockers, report links, and the final outcome.
+- Submit repository changes through a pull request when practical. Use `.github/pull_request_template.md` and include the task ID, linked Issue, changed paths, verification evidence, and handoff report.
+- A pull request is proposed work, not proof that the task passed Final Testing. Review and test it before marking the task done.
+
 ## Claiming and updating a task
 - A task is claimed by changing its status to `in_progress` and recording the responsible person/tool and a short work note.
 - Do not claim work that has not started.
