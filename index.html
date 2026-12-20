@@ -32,23 +32,6 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
  <section class="workshop">
  <div class="workhead"><div><div class="eyebrow">VISUAL DEVELOPMENT</div><h2>LIVE WORKSHOP</h2><div class="sub">Inspect the current 3D assets and the latest DUN interface.</div></div><span class="live"><i class="dot"></i> REPOSITORY PREVIEWS</span></div>
  <div class="workgrid">
-  <section class="workpanel models">
-   <details id="modelsDisclosure">
-    <summary class="models-summary"><span><strong>3D MODEL WORKSHOP</strong><small>Tap the arrow to show or hide all three models</small></span><span class="models-arrow" aria-hidden="true"><span class="toggle-label">Show models</span></span></summary>
-    <div class="models-content"><div class="sub" style="margin:10px 0 12px">Latest files on DUN · main</div>
-   <div class="modelgrid">
-    <article class="modelcard"><div class="modelname">Intro Room · v01</div><div class="model-still-poster" role="img" aria-label="Static preview placeholder for DUN intro room model"><span class="cube-mark">◇</span><span>3D MODEL</span><small>Tap below to load</small></div><button type="button" class="open-model" data-model="https://raw.githubusercontent.com/johnthecool280/Mp3/main/DUN_Intro_Room_v01.glb" data-model-name="DUN Intro Room v01">Open interactive view</button><a href="https://github.com/johnthecool280/Mp3/blob/main/DUN_Intro_Room_v01.glb">Open model file ↗</a></article>
-    <article class="modelcard"><div class="modelname">Full Intro Scene</div><div class="model-still-poster" role="img" aria-label="Static preview placeholder for DUN full intro scene model"><span class="cube-mark">◇</span><span>3D MODEL</span><small>Tap below to load</small></div><button type="button" class="open-model" data-model="https://raw.githubusercontent.com/johnthecool280/Mp3/main/Dun_Intro_Full_Scene.glb" data-model-name="Dun Intro Full Scene">Open interactive view</button><a href="https://github.com/johnthecool280/Mp3/blob/main/Dun_Intro_Full_Scene.glb">Open model file ↗</a></article>
-    <article class="modelcard"><div class="modelname">DUN Scene</div><div class="model-still-poster" role="img" aria-label="Static preview placeholder for DUN scene model"><span class="cube-mark">◇</span><span>3D MODEL</span><small>Tap below to load</small></div><button type="button" class="open-model" data-model="https://raw.githubusercontent.com/johnthecool280/Mp3/main/dun-scene.glb" data-model-name="dun scene">Open interactive view</button><a href="https://github.com/johnthecool280/Mp3/blob/main/dun-scene.glb">Open model file ↗</a></article>
-   </div>
-   <section id="modelViewerPanel" class="model-viewer-panel" hidden aria-live="polite">
-    <div class="paneltop"><h3 id="activeModelName">INTERACTIVE MODEL</h3><button type="button" id="closeModel">Close viewer</button></div>
-    <model-viewer id="activeModel" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" alt="Interactive 3D model viewer"></model-viewer>
-    <p class="hint">Drag to rotate and pinch to zoom. Use Close viewer to return to the still previews.</p>
-   </section>
-   <p class="hint">The preview tiles stay still and do not download the 3D files. A model loads only after you open its interactive viewer. Closing this section also unloads the active model.</p></div>
-   </details>
-  </section>
   <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN website preview" loading="lazy" allow="autoplay; fullscreen"></iframe></div><p class="hint">Live website preview. DUN loads inside this panel; its own app resources are separate from the three workshop model files.</p></section>
   <section class="workpanel"><div class="paneltop"><h3>RECENT DEVELOPMENT ACTIVITY</h3><button id="activityRefresh" type="button">↻ Refresh activity</button></div><div id="activity" class="activitylist">Loading recent commits…</div><p class="hint">GitHub commit activity is shown here. This is not a live screen recording or an indicator that an AI specialist is actively working.</p></section>
  </div>
