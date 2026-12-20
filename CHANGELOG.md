@@ -1,3 +1,6 @@
+## 2026-12-19
+- Completed a read-only DUN source audit for MEM-003, documenting the current inline room renderer, TikTok Room intro toggle, simple vinyl branch, scene asset path, service-worker cache version, and a stale README.txt reference. Live iPhone behavior remains explicitly untested.
+
 # Changelog
 
 ## 2026-12-20
