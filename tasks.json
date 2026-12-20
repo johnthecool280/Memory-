@@ -236,6 +236,25 @@
         "reports/MEM-009-overdrive-workflow.md"
       ],
       "work_note": "Implemented shared OVERDRIVE workflow protocol and synchronized operating instructions, specialist guidance, README, PR template, board, and changelog."
+    },
+    {
+      "id": "MEM-010",
+      "title": "Add OVERDRIVE development status and handoff visibility to dashboard",
+      "owner": "Project Manager",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": false,
+      "acceptance_criteria": [
+        "Dashboard shows active task count, handoff-stage count, and blocked or dependency-waiting count from tasks.json.",
+        "Each active task shows its owner, workflow stage, dependency state, verification requirement, and available issue, pull request, or evidence links.",
+        "Dashboard labels are derived from task metadata and do not imply live AI activity or unverified test passes.",
+        "Mobile layout remains readable and existing task board, activity monitor, and 3D preview remain intact."
+      ],
+      "evidence": [
+        "index.html",
+        "reports/MEM-010-dashboard-operations-panel.md"
+      ],
+      "work_note": "Added a live operations panel derived from tasks.json. Ownership, stage, dependency waits, final-test requirements and handoff links are visible without implying active AI execution."
     }
   ]
 }
