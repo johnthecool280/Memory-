@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081326">
+
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#111111">
 <title>MEMORY — DUN Command Center</title>
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#111a2c;--panel2:#162238;--line:#263650;--muted:#9aabc4;--text:#edf4ff;--accent:#86b7ff;--green:#69d5a4;--yellow:#f4ca72;--red:#ff8585}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--panel2:#252525;--line:#383838;--muted:#a5a5a5;--text:#f2f2f2;--accent:#d0d0d0;--green:#80c9a0;--yellow:#e5c47b;--red:#e58b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#242424 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:24px 18px 18px;max-width:1200px;margin:auto}h1{font-size:26px;letter-spacing:.04em;margin:0 0 5px}h2{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px}.dot{width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
 button,a{color:inherit}button{border:1px solid var(--line);background:var(--panel2);padding:9px 13px;border-radius:10px;font:inherit;font-size:13px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 18px}.stat,.column,.side{background:linear-gradient(160deg,#14213a,#0f1829);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}.column{padding:12px;min-height:115px}.colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}.task{background:#0c1424;border:1px solid #253650;border-radius:11px;padding:11px;margin:8px 0;transition:transform .18s,border-color .18s}.task:hover{transform:translateY(-2px);border-color:#5579ad}.tasktitle{font-size:13px;font-weight:650;margin-bottom:8px}.meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#1c2b43}.p-high{color:var(--yellow)}.links{margin-top:9px;display:flex;gap:12px;font-size:12px}.empty{color:#71829d;font-size:12px;padding:12px 2px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.side{padding:14px}.item{padding:9px 0;border-bottom:1px solid #263650;font-size:13px}.item:last-child{border:0}.foot{color:var(--muted);font-size:11px;padding:18px 2px}.error{color:var(--red)}.loading{color:var(--muted);padding:20px}
+main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 18px}.stat,.column,.side{background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}.column{padding:12px;min-height:115px}.colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}.task{background:#151515;border:1px solid #353535;border-radius:11px;padding:11px;margin:8px 0;transition:transform .18s,border-color .18s}.task:hover{transform:translateY(-2px);border-color:#777}.tasktitle{font-size:13px;font-weight:650;margin-bottom:8px}.meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#303030}.p-high{color:var(--yellow)}.links{margin-top:9px;display:flex;gap:12px;font-size:12px}.empty{color:#71829d;font-size:12px;padding:12px 2px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.side{padding:14px}.item{padding:9px 0;border-bottom:1px solid #263650;font-size:13px}.item:last-child{border:0}.foot{color:var(--muted);font-size:11px;padding:18px 2px}.error{color:var(--red)}.loading{color:var(--muted);padding:20px}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:18px}}
 @media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div><h1>MEMORY <span style="color:#86b7ff">/ DUN</span></h1><div class="sub">Shared project brain · task board · activity monitor</div></div><button id="refresh">↻ Refresh</button></div>
+ <div class="top"><div><h1>MEMORY <span style="color:#d0d0d0">/ DUN</span></h1><div class="sub">Shared project brain · task board · activity monitor</div></div><button id="refresh">↻ Refresh</button></div>
  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px"><span class="live"><i class="dot"></i> LIVE BOARD</span><span class="sub" id="updated">Connecting…</span></div>
 </header>
 <main>
