@@ -9,9 +9,10 @@ _No tasks currently in backlog._
 
 ## To Do
 
-- [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
+
 
 ## In Progress
+- [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
 _No tasks currently in progress._
 
 ## Review
