@@ -15,6 +15,7 @@ _No tasks currently in backlog._
 
 
 ## Review
+- [ ] **MEM-010 — Add OVERDRIVE development status and handoff visibility to dashboard** — Project Manager · High · [Dashboard](index.html) · [Implementation report](reports/MEM-010-dashboard-operations-panel.md)
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
 - [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
 
@@ -33,7 +34,6 @@ _No failed tasks currently recorded._
 _No tasks currently blocked._
 
 ## Done
-- [x] **MEM-010 — Add OVERDRIVE development status and handoff visibility to dashboard** — Project Manager · High · [Dashboard](index.html) · [Implementation report](reports/MEM-010-dashboard-operations-panel.md)
 - [x] **MEM-009 — Upgrade shared development workflow with OVERDRIVE protocol** — Project Manager · High · [Workflow protocol](OVERDRIVE.md) · [Upgrade report](reports/MEM-009-overdrive-workflow.md)
 - [x] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Verification report](reports/MEM-003-dun-status-verification.md) · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2) · [Final Testing PASS](https://github.com/johnthecool280/Memory-/actions/runs/50568360400)
 - [x] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High · [Audit report](reports/MEM-001-structure-audit.md) · [Issue #1](https://github.com/johnthecool280/Memory-/issues/1)
