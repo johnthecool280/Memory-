@@ -33,6 +33,7 @@ _No failed tasks currently recorded._
 _No tasks currently blocked._
 
 ## Done
+- [x] **MEM-009 — Upgrade shared development workflow with OVERDRIVE protocol** — Project Manager · High · [Workflow protocol](OVERDRIVE.md) · [Upgrade report](reports/MEM-009-overdrive-workflow.md)
 - [x] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Verification report](reports/MEM-003-dun-status-verification.md) · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2) · [Final Testing PASS](https://github.com/johnthecool280/Memory-/actions/runs/50568360400)
 - [x] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High · [Audit report](reports/MEM-001-structure-audit.md) · [Issue #1](https://github.com/johnthecool280/Memory-/issues/1)
 - [x] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Verification report](reports/MEM-005-validator-verification.md) · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4) · [Actions PASS](https://github.com/johnthecool280/Memory-/actions/runs/50559437296)
