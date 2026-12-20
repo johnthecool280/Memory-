@@ -16,6 +16,7 @@ _No tasks currently in backlog._
 
 ## Review
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
+- [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
 
 ## Integration
 _No tasks currently awaiting integration._
