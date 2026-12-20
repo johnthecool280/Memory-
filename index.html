@@ -20,6 +20,7 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 @media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
 
 .workshop{margin:18px 0}.workhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.workhead h2{font-size:19px;letter-spacing:.04em;margin:2px 0 4px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workpanel{min-width:0;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.paneltop h3{font-size:13px;margin:0;letter-spacing:.04em}.paneltop button{padding:6px 9px}.previewframe{height:390px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#090909}.previewframe iframe{width:100%;height:100%;border:0;background:#090909}.activitylist{max-height:390px;overflow:auto}.activityitem{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.activityitem:last-child{border:0}.activityitem strong{display:block;font-weight:600}.activityitem small{color:var(--muted)}@media(max-width:760px){.workgrid{grid-template-columns:1fr}workhead{align-items:flex-start;flex-direction:column}.previewframe{height:340px}}
+.intropanel{grid-column:1/-1}.introwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.introstage{position:relative;width:min(100%,300px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05040a}.introstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.introover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,4,10,.55);text-align:center;padding:16px;font-size:13px}.introover[hidden]{display:none}.introside{flex:1;min-width:220px}.introctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.introctl button[disabled]{opacity:.45}.introbtn-main{background:var(--accent,#7aa2ff);color:#0b0b0b;font-weight:700;border-color:transparent}.introstat{font-size:12px;color:var(--muted);min-height:18px}.introbar{height:4px;background:#2a2a2a;border-radius:3px;overflow:hidden;margin:6px 0 14px}.introbar i{display:block;height:100%;width:0;background:var(--accent,#7aa2ff)}.introsteps{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.9;color:var(--muted)}.introsteps li.on{color:#fff;font-weight:700}@media(max-width:640px){.workgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -36,6 +37,11 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
  <div class="workgrid">
   <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN website preview" loading="lazy" allow="autoplay; fullscreen"></iframe></div><p class="hint">Live DUN website preview.</p></section>
   <section class="workpanel"><div class="paneltop"><h3>RECENT DEVELOPMENT ACTIVITY</h3><button id="activityRefresh" type="button">↻ Refresh activity</button></div><div id="activity" class="activitylist">Loading recent commits…</div><p class="hint">GitHub commit activity is shown here. This is not a live screen recording or an indicator that an AI specialist is actively working.</p></section>
+  <section class="workpanel intropanel" id="intropanel"><div class="paneltop"><h3>3D ROOM INTRO</h3><span class="sub" id="introsize">Runs in your browser · loads about 16 MB on first play</span></div>
+   <div class="introwrap"><div class="introstage"><canvas id="introcv" aria-label="DUN 3D room intro preview"></canvas><div class="introover" id="introover"><div><strong>DUN room intro</strong></div><div class="sub">Walk to the table, pick a record off the shelf, put it on the turntable.</div><button type="button" class="introbtn-main" id="introplay">▶ Play intro</button></div></div>
+   <div class="introside"><div class="introctl"><button type="button" id="introreplay" disabled>↻ Replay</button><button type="button" id="introskip" disabled>⏭ Skip to needle</button><button type="button" id="introfast" disabled>Fast ×2</button></div><div class="introstat" id="introstat">Not started.</div><div class="introbar"><i id="introbar"></i></div>
+   <ol class="introsteps" id="introsteps"><li data-a="0">Walk up to the table</li><li data-a="4.3">Look for the song on the shelf</li><li data-a="7.4">Grab the record</li><li data-a="9.4">Carry it to the table</li><li data-a="11.6">Take it out of the sleeve</li><li data-a="14">Place it on the turntable</li><li data-a="15.6">Lower the needle</li><li data-a="16.9">Play and zoom out</li></ol>
+   <p class="hint">Preview of the scene used by DUN content mode. There is no audio here. It loads the scene file from the live DUN site.</p></div></div></section>
  </div>
 </section>
 
@@ -102,6 +108,35 @@ async function loadActivity(){
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);
 document.getElementById("refresh").addEventListener("click",load);
 load();loadActivity();setInterval(load,300000);setInterval(loadActivity,300000);
+
+/* ---- 3D room intro preview ---- */
+(function(){
+ var SCENE_URL="https://johnthecool280.github.io/Mp3/dun-scene.glb",END=19.8;
+ var cv=document.getElementById("introcv"),over=document.getElementById("introover"),stat=document.getElementById("introstat"),bar=document.getElementById("introbar");
+ var bPlay=document.getElementById("introplay"),bRe=document.getElementById("introreplay"),bSkip=document.getElementById("introskip"),bFast=document.getElementById("introfast");
+ var steps=[].slice.call(document.querySelectorAll("#introsteps li")),state=0,t0=0,tm=0,fast=false,seq=0,vis=true;
+ function load(){return new Promise(function(res,rej){if(window.DunScene)return res();var s=document.createElement("script");s.src="dunscene.js";s.onload=res;s.onerror=function(){rej(new Error("could not load dunscene.js"))};document.head.appendChild(s)})}
+ function setStep(t){var k=-1;steps.forEach(function(li,i){if(t>=parseFloat(li.dataset.a))k=i});steps.forEach(function(li,i){li.classList.toggle("on",i===k)})}
+ function tick(){if(state!==2)return;var D=window.DunScene,t=Math.min(END,D.time());bar.style.width=(t/END*100)+"%";setStep(t);requestAnimationFrame(tick)}
+ function run(){
+  var D=window.DunScene;seq++;state=2;D.speed=fast?2:1;D.pickLP("dashboard-"+Date.now());D.setPlaying(false);over.hidden=true;stat.textContent="Playing intro…";bRe.disabled=bSkip.disabled=bFast.disabled=false;
+  tm=performance.now();D.start();
+  D.playIntro({onNeedle:function(){D.setPlaying(true)},onDone:function(){state=3;stat.textContent="Done. The record is playing in the room.";bar.style.width="100%";setStep(99)}});
+  requestAnimationFrame(tick)}
+ async function go(){
+  if(state===1)return;
+  try{
+   if(state===0){state=1;bPlay.disabled=true;stat.textContent="Loading scene (about 16 MB)…";over.querySelector(".sub").textContent="Loading…";
+    await load();var D=window.DunScene;D.noShift=true;if(!D.init(cv))throw new Error("WebGL2 is not available in this browser");
+    await D.load(SCENE_URL);state=4}
+   run()
+  }catch(e){state=0;bPlay.disabled=false;over.hidden=false;over.querySelector(".sub").textContent="Could not start: "+e.message;stat.textContent="Failed: "+e.message}}
+ bPlay.addEventListener("click",go);
+ bRe.addEventListener("click",function(){if(window.DunScene&&state>=2){window.DunScene.abort();run()}});
+ bSkip.addEventListener("click",function(){if(window.DunScene&&state===2)window.DunScene.skip()});
+ bFast.addEventListener("click",function(){fast=!fast;bFast.textContent=fast?"Normal speed":"Fast ×2";if(window.DunScene&&state===2)window.DunScene.speed=fast?2:1});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;var D=window.DunScene;if(!D||state<2)return;if(vis)D.start();else D.stop()},{threshold:.05}).observe(document.getElementById("intropanel"));
+})();
 </script>
 </body>
 </html>
