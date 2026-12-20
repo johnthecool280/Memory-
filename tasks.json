@@ -105,12 +105,18 @@
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
-        "tasks.json is the machine-readable task source.",
-        "KANBAN.md matches tasks.json after task changes."
+        "tasks.json is the machine-readable source of task status and metadata.",
+        "KANBAN.md contains every task exactly once under the matching status heading.",
+        "The live dashboard loads task cards from tasks.json.",
+        "GitHub Actions validates task structure and Kanban synchronization when either task data or the board changes.",
+        "Available GitHub Issue and pull-request references are recorded in task metadata."
       ],
       "evidence": [
         "tasks.json",
-        "KANBAN.md"
+        "KANBAN.md",
+        "index.html",
+        "scripts/validate_tasks.py",
+        ".github/workflows/validate-memory.yml"
       ],
       "issue_number": 3,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/3"
