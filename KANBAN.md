@@ -1,18 +1,19 @@
 # DUN Kanban Board
 
-This board is the human-readable view. The machine-readable source is [tasks.json](tasks.json). Keep both in sync whenever a task changes. Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or updating work.
+This is the human-readable view. The machine-readable source is [tasks.json](tasks.json). The [live mobile dashboard](https://johnthecool280.github.io/Memory-/) refreshes task data, open Issues, and pull requests automatically.
+
+Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or updating work.
 
 ## Backlog
 _No tasks currently in backlog._
 
 ## To Do
-- [ ] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High
-- [ ] **MEM-002 — Establish the specialist handoff template** — Project Manager · High
-- [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High
-- [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High
+- [ ] **MEM-001 — Confirm the MEMORY repository structure** — Project Manager · High · [Issue #1](https://github.com/johnthecool280/Memory-/issues/1)
+- [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
+- [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4)
 
 ## In Progress
-- [ ] **MEM-004 — Maintain structured task data and keep the board synchronized** — Project Manager · High
+- [ ] **MEM-004 — Maintain structured task data and keep the board synchronized** — Project Manager · High · [Issue #3](https://github.com/johnthecool280/Memory-/issues/3)
 
 ## Review
 _No tasks currently awaiting review._
@@ -26,14 +27,18 @@ _No tasks currently awaiting final testing._
 ## Failed — Return to Project Manager
 _No failed tasks currently recorded._
 
-> **Mandatory rule:** A failed Final Testing task returns to the Project Manager first. The Project Manager diagnoses and reassigns it to the appropriate specialist. It must go through the required review/integration and Final Testing again. No failed task can be marked Done or packaged as a DUN ZIP.
+> **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.
 
 ## Blocked
 _No tasks currently blocked._
 
 ## Done
-- [x] **MEM-000 — Create the MEMORY repository foundation** — Project Manager · High
-- [x] **MEM-002 — Establish the specialist handoff template** — Project Manager · High
+- [x] **MEM-000 — Create the MEMORY repository foundation** — Project Manager
+- [x] **MEM-002 — Establish the specialist handoff template** — Project Manager · [Handoff template](reports/templates/HANDOFF.md)
 
-## Task rules
-Every task needs a unique ID, title, description or clear scope, owner role, status, priority, acceptance criteria, evidence, and final-test requirement. Tasks requiring Final Testing cannot be marked Done without a recorded PASS report.
+## Working rules
+- Update tasks.json and this board together.
+- Use GitHub Issues for task discussion, ownership notes, and handoffs.
+- Use pull requests for proposed repository changes; link the PR from the task.
+- Do not mark a task Done if it requires Final Testing without a linked PASS report.
+- AI roles are a coordination model, not proof that separate agents are running.
