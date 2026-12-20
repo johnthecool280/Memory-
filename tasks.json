@@ -126,7 +126,7 @@
       "id": "MEM-005",
       "title": "Verify automated task validation in GitHub Actions",
       "owner": "Testing Specialist",
-      "status": "todo",
+      "status": "in_progress",
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
@@ -134,7 +134,11 @@
         "The validation script completes successfully on valid task data.",
         "A test confirms invalid task data causes a failing check."
       ],
-      "evidence": [],
+      "evidence": [
+        "scripts/test_validator.py",
+        "scripts/validate_tasks.py",
+        ".github/workflows/validate-memory.yml"
+      ],
       "dependencies": [
         "MEM-004"
       ],
