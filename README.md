@@ -2,6 +2,9 @@
 
 A shared project brain and Kanban workspace for DUN. It helps the user and authorized AI tools share project context, coordinate specialist work, track tasks, and preserve decisions while reducing repeated explanations.
 
+## Live dashboard
+Open the [MEMORY live board](https://johnthecool280.github.io/Memory-/) on your phone. It refreshes task data, open GitHub Issues, and pull requests about once a minute.
+
 ## Start here
 1. Read [Project Memory](PROJECT_MEMORY.md) for project context and rules.
 2. Read [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or doing work.
