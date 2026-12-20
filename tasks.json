@@ -193,6 +193,29 @@
         "MEM-003"
       ],
       "work_note": "Intro built and passing headless Chromium checks (390x844). Not yet tested on a real iPhone, with real audio, or on a GPU. Needs Integration and Final Testing."
+    },
+    {
+      "id": "MEM-008",
+      "title": "TikTok mode: centre and lower the vinyl, hide .mp3 in the title",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In TikTok mode the sleeve and record are centred on the screen, lower than before and slightly smaller.",
+        "The title under the vinyl no longer shows the file extension (.mp3 and similar).",
+        "The rest of the app still shows the full file name, and playback behaviour is unchanged.",
+        "Checked on a real iPhone, including long names and the safe-area notch."
+      ],
+      "evidence": [
+        "reports/MEM-008-tiktok-vinyl-handoff.md",
+        "https://github.com/johnthecool280/Mp3/pull/1"
+      ],
+      "dependencies": [
+        "MEM-007"
+      ],
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
+      "work_note": "Pull request #1 in the Mp3 repo is open and not merged. Checked in a headless phone-sized browser only; not yet tested on a real iPhone."
     }
   ]
 }
