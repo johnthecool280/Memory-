@@ -217,6 +217,25 @@
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
       "work_note": "Pull request #1 in the Mp3 repo is open and not merged. Checked in a headless phone-sized browser only; not yet tested on a real iPhone."
+    },
+    {
+      "id": "MEM-009",
+      "title": "Upgrade shared development workflow with OVERDRIVE protocol",
+      "owner": "Project Manager",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": false,
+      "acceptance_criteria": [
+        "A documented OVERDRIVE protocol defines context review, decomposition, safe parallel work, implementation, verification, adversarial review, integration, and transparent closeout.",
+        "AI operating and specialist instructions link to and enforce the same protocol without claiming independent agents are running.",
+        "Pull request template and README explain the shared workflow and required evidence.",
+        "Task board and changelog record the workflow upgrade."
+      ],
+      "evidence": [
+        "OVERDRIVE.md",
+        "reports/MEM-009-overdrive-workflow.md"
+      ],
+      "work_note": "Implemented shared OVERDRIVE workflow protocol and synchronized operating instructions, specialist guidance, README, PR template, board, and changelog."
     }
   ]
 }
