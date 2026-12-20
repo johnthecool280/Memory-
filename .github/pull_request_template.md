@@ -1,3 +1,8 @@
+## Workflow mode
+- [ ] Standard workflow
+- [ ] OVERDRIVE (owner explicitly activated)
+- Protocol followed: `OVERDRIVE.md` when applicable
+
 ## Task reference
 - Task ID: `MEM-___`
 - Related GitHub Issue: #
@@ -12,6 +17,9 @@ Describe the changes and why they were made.
 - Handoff report:
 
 ## Verification
+- [ ] Exact commit/build tested is identified
+- [ ] Static, automated, integration, browser, and real-device checks are distinguished
+- [ ] Untested checks are marked `NOT RUN`
 - [ ] Acceptance criteria checked
 - [ ] Automated checks run (include exact result)
 - [ ] Manual/device checks clearly distinguished from automated checks
