@@ -6,12 +6,17 @@ A shared project brain and Kanban workspace for DUN. It helps the user and autho
 Open the [MEMORY live board](https://johnthecool280.github.io/Memory-/) on your phone. It refreshes task data, open GitHub Issues, and pull requests about every five minutes.
 
 ## Start here
-1. Read [Project Memory](PROJECT_MEMORY.md) for project context and rules.
-2. Read [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or doing work.
-3. Read [Specialist Workflow](SPECIALISTS.md) for roles and the mandatory failure loop.
-4. Check the [Kanban Board](KANBAN.md) and [machine-readable tasks](tasks.json).
-5. Use the templates in [reports/templates](reports/templates/) for handoffs and test reports.
-6. Record meaningful decisions and changes in the [Changelog](CHANGELOG.md).
+1. Read [OVERDRIVE](OVERDRIVE.md) when the owner activates the maximum-rigor workflow.
+2. Read [Project Memory](PROJECT_MEMORY.md) for project context and rules.
+3. Read [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or doing work.
+4. Read [Specialist Workflow](SPECIALISTS.md) for roles and the mandatory failure loop.
+5. Check the [Kanban Board](KANBAN.md) and [machine-readable tasks](tasks.json).
+6. Use the templates in [reports/templates](reports/templates/) for handoffs and test reports.
+7. Record meaningful decisions and changes in the [Changelog](CHANGELOG.md).
+
+## OVERDRIVE workflow
+
+When the owner types **OVERDRIVE**, follow [`OVERDRIVE.md`](OVERDRIVE.md): inspect context, decompose work, challenge the plan from relevant specialist perspectives, implement in controlled work packages, run the verification ladder, adversarially review the diff, and report exact evidence. Parallel role lanes are not proof of independent agents.
 
 ## Specialist pipeline
 
