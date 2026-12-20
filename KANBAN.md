@@ -15,7 +15,7 @@ _No tasks currently in backlog._
 
 
 ## Review
-_No tasks currently awaiting review._
+- [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
 
 ## Integration
 _No tasks currently awaiting integration._

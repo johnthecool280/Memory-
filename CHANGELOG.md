@@ -10,6 +10,10 @@
 Meaningful project-memory, workflow, and coordination changes are recorded here. Newest entries go first.
 
 ## 2026-12-19
+- Added MEM-007 for the DUN content-mode 3D room intro (walk to table, shelf search, record placed on the turntable, needle drop, zoom-out with lyrics) and its handoff report. Status is Review: it passed headless browser checks only and has not been tested on a real iPhone.
+- The dashboard task cards now show each task's work note.
+
+## 2026-12-19
 - Created the initial MEMORY repository documentation structure.
 - Defined the Project Manager → specialist roles → Integration → Final Testing → DUN ZIP workflow.
 - Defined the failed-test loop: Final Testing reports the exact problem to the Project Manager, who reassigns the work to the appropriate specialist.

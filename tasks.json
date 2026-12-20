@@ -171,6 +171,28 @@
         "MEM-003"
       ],
       "work_note": "New project requested by the user on 2026-12-20. Scope and visual direction are not yet defined; begin with a review and user-approved plan."
+    },
+    {
+      "id": "MEM-007",
+      "title": "3D room intro for DUN content mode",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Playing a song in content mode runs a 3D intro: walk to the table, search the shelf, take the record, place it on the turntable and drop the needle.",
+        "The song starts at the needle drop, then the camera zooms out to show the room with the turntable on one side and the lyrics on the other.",
+        "A Room intro switch in settings turns the intro off, and a tap skips it.",
+        "If the 3D scene cannot load, content mode falls back to the original vinyl screen.",
+        "The result is tested on a real iPhone, including audio start at the needle drop, frame rate, and lyric layout."
+      ],
+      "evidence": [
+        "reports/MEM-007-3d-intro-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-003"
+      ],
+      "work_note": "Intro built and passing headless Chromium checks (390x844). Not yet tested on a real iPhone, with real audio, or on a GPU. Needs Integration and Final Testing."
     }
   ]
 }
