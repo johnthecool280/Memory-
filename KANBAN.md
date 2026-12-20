@@ -12,7 +12,6 @@ _No tasks currently in backlog._
 - [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
 
 ## In Progress
-- [ ] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4)
 
 ## Review
 _No tasks currently awaiting review._
@@ -32,6 +31,7 @@ _No failed tasks currently recorded._
 _No tasks currently blocked._
 
 ## Done
+- [x] **MEM-005 — Verify automated task validation in GitHub Actions** — Testing Specialist · High · [Verification report](reports/MEM-005-validator-verification.md) · [Issue #4](https://github.com/johnthecool280/Memory-/issues/4) · [Actions PASS](https://github.com/johnthecool280/Memory-/actions/runs/50559437296)
 - [x] **MEM-000 — Create the MEMORY repository foundation** — Project Manager
 - [x] **MEM-002 — Establish the specialist handoff template** — Project Manager · [Handoff template](reports/templates/HANDOFF.md)
 - [x] **MEM-004 — Maintain structured task data and keep the board synchronized** — Project Manager · High · [Verification report](reports/MEM-004-sync-validation.md) · [Issue #3](https://github.com/johnthecool280/Memory-/issues/3)
