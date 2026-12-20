@@ -20,7 +20,7 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 @media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
 
 .workshop{margin:18px 0}.workhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.workhead h2{font-size:19px;letter-spacing:.04em;margin:2px 0 4px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workpanel{min-width:0;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.models{grid-column:1/-1}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.paneltop h3{font-size:13px;margin:0;letter-spacing:.04em}.paneltop button{padding:6px 9px}.modelgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.modelcard{min-width:0;background:#111;border:1px solid #383838;border-radius:11px;padding:9px}.modelname{font-size:12px;font-weight:650;margin-bottom:7px}.modelcard model-viewer{display:block;width:100%;height:190px;background:radial-gradient(circle,#303030,#101010);border-radius:8px;--poster-color:transparent}.modelcard a{display:block;font-size:11px;margin-top:8px}.model-still-poster{height:190px;border-radius:8px;background:radial-gradient(ellipse at 50% 42%,#343434 0%,#171717 58%,#101010 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#ddd;letter-spacing:2px;font-size:11px;font-weight:700}.model-still-poster .cube-mark{font-size:54px;line-height:1;color:#aaa;text-shadow:0 4px 18px #000}.model-still-poster small{font-size:10px;letter-spacing:.4px;color:#999;font-weight:400}.open-model{width:100%;margin-top:8px;background:#303030;border-color:#555}.model-viewer-panel{margin-top:14px;padding:12px;border:1px solid #555;border-radius:12px;background:#101010}.model-viewer-panel[hidden]{display:none}.model-viewer-panel model-viewer{display:block;width:100%;height:340px;background:radial-gradient(circle,#303030,#090909);border-radius:9px;--poster-color:transparent}.hint{font-size:11px;color:var(--muted);margin:10px 0 0}.previewframe{height:390px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#090909}.previewframe iframe{width:100%;height:100%;border:0;background:#090909}.activitylist{max-height:390px;overflow:auto}.activityitem{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.activityitem:last-child{border:0}.activityitem strong{display:block;font-weight:600}.activityitem small{color:var(--muted)}@media(max-width:760px){.workgrid{grid-template-columns:1fr}.models{grid-column:auto}.modelgrid{grid-template-columns:1fr}.model-still-poster{height:220px}.model-viewer-panel model-viewer{height:300px}.workhead{align-items:flex-start;flex-direction:column}.previewframe{height:340px}}\n</style>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>\n</head>
+</head>
 <body>
 <header>
  <div class="top"><div><h1>MEMORY <span style="color:#d0d0d0">/ DUN</span></h1><div class="sub">Shared project brain · task board · activity monitor</div></div><button id="refresh">↻ Refresh</button></div>
@@ -45,7 +45,7 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
    </section>
    <p class="hint">The preview tiles stay still and do not download the 3D files. A model loads only after you open its interactive viewer.</p>
   </section>
-  <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe"><iframe src="https://johnthecool280.github.io/Mp3/" title="Live DUN application preview" loading="lazy"></iframe></div><p class="hint">This shows the currently published DUN website. It updates after the DUN site is redeployed.</p></section>
+  <section class="workpanel"><div class="paneltop"><h3>DUN UI PREVIEW</h3><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener">Open DUN ↗</a></div><div class="previewframe" style="height:auto;min-height:130px;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center"><div><strong style="display:block;margin-bottom:10px">DUN live preview</strong><span class="sub">Open DUN in a separate tab to keep the dashboard lightweight.</span><p><a href="https://johnthecool280.github.io/Mp3/" target="_blank" rel="noopener"><button type="button">Open DUN ↗</button></a></p></div></div><p class="hint">The DUN app is no longer embedded here, so its 3D scene and audio assets do not load in the dashboard.</p></section>
   <section class="workpanel"><div class="paneltop"><h3>RECENT DEVELOPMENT ACTIVITY</h3><button id="activityRefresh" type="button">↻ Refresh activity</button></div><div id="activity" class="activitylist">Loading recent commits…</div><p class="hint">GitHub commit activity is shown here. This is not a live screen recording or an indicator that an AI specialist is actively working.</p></section>
  </div>
 </section>
@@ -98,7 +98,7 @@ async function loadActivity(){
 \nconst modelPanel=document.getElementById("modelViewerPanel");
 const activeModel=document.getElementById("activeModel");
 document.querySelectorAll(".open-model").forEach(button=>button.addEventListener("click",()=>{
- activeModel.src=button.dataset.model;
+ if(!customElements.get("model-viewer")){const script=document.createElement("script");script.type="module";script.src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js";document.head.appendChild(script);}\n activeModel.src=button.dataset.model;
  document.getElementById("activeModelName").textContent=button.dataset.modelName;
  modelPanel.hidden=false;
  modelPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -108,7 +108,7 @@ document.getElementById("closeModel").addEventListener("click",()=>{
  modelPanel.hidden=true;
 });
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);\ndocument.getElementById("refresh").addEventListener("click",load);
-load();loadActivity();setInterval(load,60000);setInterval(loadActivity,60000);
+load();loadActivity();setInterval(load,300000);setInterval(loadActivity,300000);
 </script>
 </body>
 </html>
