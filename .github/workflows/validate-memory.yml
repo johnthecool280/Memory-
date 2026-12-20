@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - "tasks.json"
+      - "KANBAN.md"
       - "scripts/validate_tasks.py"
       - ".github/workflows/validate-memory.yml"
   pull_request:
     paths:
       - "tasks.json"
+      - "KANBAN.md"
       - "scripts/validate_tasks.py"
       - ".github/workflows/validate-memory.yml"
 
@@ -17,7 +19,7 @@ permissions:
 
 jobs:
   validate-tasks:
-    name: Validate task board data
+    name: Validate task data and Kanban sync
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -26,5 +28,5 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Validate tasks.json
+      - name: Validate tasks.json and KANBAN.md
         run: python scripts/validate_tasks.py
