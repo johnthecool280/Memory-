@@ -213,7 +213,7 @@
         "https://github.com/johnthecool280/Mp3/pull/1"
       ],
       "dependencies": [
-        "MEM-007"
+        "MEM-006"
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
       "work_note": "Mp3 pull request #1 was merged by the owner. Checked in a headless phone-sized browser only; still needs a real iPhone check before Final Testing."
