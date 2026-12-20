@@ -13,7 +13,7 @@ _No tasks currently in backlog._
 
 ## In Progress
 - [ ] **MEM-003 — Record the first verified DUN project status** — Testing Specialist · High · [Issue #2](https://github.com/johnthecool280/Memory-/issues/2)
-_No tasks currently in progress._
+
 
 ## Review
 _No tasks currently awaiting review._
