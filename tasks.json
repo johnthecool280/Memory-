@@ -67,7 +67,7 @@
       "id": "MEM-002",
       "title": "Establish the specialist handoff template",
       "owner": "Project Manager",
-      "status": "todo",
+      "status": "done",
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
