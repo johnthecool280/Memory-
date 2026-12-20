@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Validate MEMORY task data and its workflow safety gates."""
+"""Validate MEMORY task data, Kanban synchronization, and workflow safety gates."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS_FILE = ROOT / "tasks.json"
+BOARD_FILE = ROOT / "KANBAN.md"
 
 STATUSES = {
     "backlog", "todo", "in_progress", "review", "integration",
@@ -14,13 +16,39 @@ STATUSES = {
 }
 REQUIRED = {"id", "title", "owner", "status", "priority",
             "acceptance_criteria", "evidence", "requires_final_test"}
+BOARD_SECTIONS = {
+    "backlog": "Backlog",
+    "todo": "To Do",
+    "in_progress": "In Progress",
+    "review": "Review",
+    "integration": "Integration",
+    "final_testing": "Final Testing",
+    "failed": "Failed — Return to Project Manager",
+    "blocked": "Blocked",
+    "done": "Done",
+}
+
+
+def read_board_sections():
+    content = BOARD_FILE.read_text(encoding="utf-8")
+    sections = {}
+    current = None
+    for line in content.splitlines():
+        heading = re.match(r"^## (.+?)\s*$", line)
+        if heading:
+            current = heading.group(1)
+            sections[current] = []
+        elif current is not None:
+            sections[current].append(line)
+    return sections
 
 
 def main():
     try:
         data = json.loads(TASKS_FILE.read_text(encoding="utf-8"))
+        sections = read_board_sections()
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"ERROR: cannot read valid tasks.json: {exc}")
+        print(f"ERROR: cannot read valid task/board files: {exc}")
         return 1
 
     errors = []
@@ -44,10 +72,10 @@ def main():
         task_id = task["id"]
         if not isinstance(task_id, str) or not task_id.strip():
             errors.append(f"{where}.id must be a non-empty string")
-        elif task_id in seen:
+            continue
+        if task_id in seen:
             errors.append(f"duplicate task id: {task_id}")
-        else:
-            seen.add(task_id)
+        seen.add(task_id)
 
         if task["status"] not in STATUSES:
             errors.append(f"{task_id}: invalid status {task['status']!r}")
@@ -59,8 +87,7 @@ def main():
             errors.append(f"{task_id}: requires_final_test must be true or false")
 
         if task["status"] == "failed":
-            report = task.get("failure_report")
-            if not report:
+            if not task.get("failure_report"):
                 errors.append(f"{task_id}: failed task needs failure_report")
             if task.get("next_owner") != "Project Manager":
                 errors.append(f"{task_id}: failed task next_owner must be Project Manager")
@@ -70,14 +97,44 @@ def main():
             if not isinstance(final_test, dict) or final_test.get("result") != "PASS" or not final_test.get("report"):
                 errors.append(f"{task_id}: done task requires a Final Testing PASS report")
 
+        status = task["status"]
+        section_name = BOARD_SECTIONS.get(status)
+        if section_name not in sections:
+            errors.append(f"{task_id}: KANBAN.md is missing the '{section_name}' section")
+            continue
+        occurrences = []
+        for name, lines in sections.items():
+            if any(re.search(r"\*\*" + re.escape(task_id) + r"\s+—", line) for line in lines):
+                occurrences.append(name)
+        if occurrences != [section_name]:
+            errors.append(
+                f"{task_id}: expected exactly once under '{section_name}', "
+                f"found under {occurrences or 'no board section'}"
+            )
+
+    board_ids = []
+    for lines in sections.values():
+        for line in lines:
+            match = re.search(r"\*\*(MEM-\d+)\s+—", line)
+            if match:
+                board_ids.append(match.group(1))
+    if len(board_ids) != len(set(board_ids)):
+        errors.append("KANBAN.md contains duplicate task entries")
+    unknown = sorted(set(board_ids) - seen)
+    missing_from_board = sorted(seen - set(board_ids))
+    if unknown:
+        errors.append("KANBAN.md contains task IDs missing from tasks.json: " + ", ".join(unknown))
+    if missing_from_board:
+        errors.append("tasks.json tasks missing from KANBAN.md: " + ", ".join(missing_from_board))
+
     if errors:
-        print("MEMORY task validation FAILED:")
+        print("MEMORY task/board validation FAILED:")
         for error in errors:
             print(f"- {error}")
         return 1
 
-    print(f"MEMORY task validation PASSED: {len(tasks)} tasks, {len(seen)} unique IDs.")
-    print("Task structure and failure/final-test gates are valid.")
+    print(f"MEMORY task/board validation PASSED: {len(tasks)} tasks, {len(seen)} unique IDs.")
+    print("Task structure, Kanban status placement, and failure/final-test gates are valid.")
     return 0
 
 
