@@ -21,6 +21,7 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
 
 .workshop{margin:18px 0}.workhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.workhead h2{font-size:19px;letter-spacing:.04em;margin:2px 0 4px}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700}.workgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.workpanel{min-width:0;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.paneltop h3{font-size:13px;margin:0;letter-spacing:.04em}.paneltop button{padding:6px 9px}.previewframe{height:390px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#090909}.previewframe iframe{width:100%;height:100%;border:0;background:#090909}.activitylist{max-height:390px;overflow:auto}.activityitem{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.activityitem:last-child{border:0}.activityitem strong{display:block;font-weight:600}.activityitem small{color:var(--muted)}@media(max-width:760px){.workgrid{grid-template-columns:1fr}workhead{align-items:flex-start;flex-direction:column}.previewframe{height:340px}}
 .intropanel{grid-column:1/-1}.introwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.introstage{position:relative;width:min(100%,300px);aspect-ratio:9/16;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#05040a}.introstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.introover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,4,10,.55);text-align:center;padding:16px;font-size:13px}.introover[hidden]{display:none}.introside{flex:1;min-width:220px}.introctl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.introctl button[disabled]{opacity:.45}.introbtn-main{background:var(--accent,#7aa2ff);color:#0b0b0b;font-weight:700;border-color:transparent}.introstat{font-size:12px;color:var(--muted);min-height:18px}.introbar{height:4px;background:#2a2a2a;border-radius:3px;overflow:hidden;margin:6px 0 14px}.introbar i{display:block;height:100%;width:0;background:var(--accent,#7aa2ff)}.introsteps{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.9;color:var(--muted)}.introsteps li.on{color:#fff;font-weight:700}@media(max-width:640px){.workgrid{grid-template-columns:1fr}}
+.pract{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}.mergebtn{background:#1f6f3d;border-color:#2c8f52;color:#fff;font-weight:700}.mergebtn[disabled]{opacity:.5}.prmsg{font-size:12px;color:var(--muted)}.prmsg.ok{color:#7ddc9a}.prmsg.bad{color:#ff9b9b}.tokbox{margin-top:12px;font-size:13px}.tokbox summary{cursor:pointer;color:var(--accent)}.tokbox input{width:100%;box-sizing:border-box;margin:8px 0;padding:9px;border-radius:9px;border:1px solid var(--line);background:#101010;color:#fff;font:inherit;font-size:13px}
 </style>
 </head>
 <body>
@@ -48,9 +49,12 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.stats{display:grid;grid-t
  
  <section class="bottom">
   <div class="side"><h2>GitHub Issues</h2><div id="issues" class="sub">Loading issues…</div><p><a href="https://github.com/johnthecool280/Memory-/issues">Open all issues ↗</a></p></div>
-  <div class="side"><h2>Pull Requests</h2><div id="prs" class="sub">Loading pull requests…</div><p><a href="https://github.com/johnthecool280/Memory-/pulls">Open all pull requests ↗</a></p></div>
+  <div class="side"><h2>Pull Requests</h2><div id="prs" class="sub">Loading pull requests…</div><p><a href="https://github.com/johnthecool280/Memory-/pulls">Open all pull requests ↗</a></p>
+   <details id="tokbox" class="tokbox"><summary>Merge access (one-time setup)</summary>
+    <p class="hint">To approve from here, make a GitHub <strong>fine-grained token</strong>: GitHub, Settings, Developer settings, Fine-grained tokens. Choose only the <strong>Memory-</strong> repository, and set <strong>Contents</strong> and <strong>Pull requests</strong> to Read and write. Paste it below. It is saved only in this browser and is sent only to api.github.com. Remove it any time.</p>
+    <input id="tokin" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub token"><div class="introctl"><button type="button" id="toksave">Save token</button><button type="button" id="tokdel">Remove token</button></div><div class="introstat" id="tokstat"></div></details></div>
  </section>
- <div class="foot">Auto-refreshes about every five minutes. Public GitHub data only. This dashboard displays progress; it does not launch AI agents or execute tasks by itself.<br><span id="error" class="error"></span></div>
+ <div class="foot">Auto-refreshes about every five minutes. Public GitHub data only. This dashboard displays progress and can merge pull requests only when the owner saves a token in their own browser; it does not launch AI agents or execute tasks by itself.<br><span id="error" class="error"></span></div>
 </main>
 <script>
 const OWNER="johnthecool280",REPO="Memory-",BASE="https://api.github.com/repos/"+OWNER+"/"+REPO;
@@ -86,7 +90,7 @@ async function load(){
   ]);
   document.getElementById("stats").innerHTML=stat(document.querySelectorAll(".task").length,"Tracked tasks")+stat(document.querySelectorAll("#board .column")[2]?.querySelector(".count")?.textContent||"0","In progress")+stat(issues.filter(x=>!x.pull_request).length,"Open issues")+stat(prs.length,"Open pull requests");
   document.getElementById("issues").innerHTML=issues.filter(x=>!x.pull_request).slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · updated '+new Date(x.updated_at).toLocaleString()+'</div></div>').join("")||'<div class="empty">No open issues</div>';
-  document.getElementById("prs").innerHTML=prs.slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · '+esc(x.head.ref)+'</div></div>').join("")||'<div class="empty">No open pull requests</div>';
+  document.getElementById("prs").innerHTML=prs.slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · '+esc(x.head.ref)+(x.draft?' · draft':'')+'</div><div class="pract"><button type="button" class="mergebtn" data-n="'+x.number+'" data-t="'+esc(x.title)+'">Approve &amp; merge</button><span class="prmsg" id="prmsg'+x.number+'"></span></div></div>').join("")||'<div class="empty">No open pull requests</div>';
  }catch(e){
   document.getElementById("issues").textContent="GitHub issues unavailable: "+e.message;
   document.getElementById("prs").textContent="Pull requests unavailable: "+e.message;
@@ -136,6 +140,30 @@ load();loadActivity();setInterval(load,300000);setInterval(loadActivity,300000);
  bSkip.addEventListener("click",function(){if(window.DunScene&&state===2)window.DunScene.skip()});
  bFast.addEventListener("click",function(){fast=!fast;bFast.textContent=fast?"Normal speed":"Fast ×2";if(window.DunScene&&state===2)window.DunScene.speed=fast?2:1});
  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;var D=window.DunScene;if(!D||state<2)return;if(vis)D.start();else D.stop()},{threshold:.05}).observe(document.getElementById("intropanel"));
+})();
+
+/* ---- approve and merge from the dashboard ---- */
+(function(){
+ var KEY="memory-gh-token",API="https://api.github.com/repos/johnthecool280/Memory-";
+ function tok(){try{return localStorage.getItem(KEY)||""}catch(e){return ""}}
+ var tin=document.getElementById("tokin"),ts=document.getElementById("tokstat"),box=document.getElementById("tokbox");
+ function show(){ts.textContent=tok()?"A token is saved in this browser.":"No token saved yet."}
+ show();
+ document.getElementById("toksave").addEventListener("click",function(){var v=tin.value.trim();if(!/^(github_pat_|ghp_)/.test(v)){ts.textContent="That does not look like a GitHub token.";return}try{localStorage.setItem(KEY,v);tin.value="";show()}catch(e){ts.textContent="This browser would not save it."}});
+ document.getElementById("tokdel").addEventListener("click",function(){try{localStorage.removeItem(KEY)}catch(e){}tin.value="";show()});
+ document.getElementById("prs").addEventListener("click",async function(e){
+  var b=e.target.closest(".mergebtn");if(!b)return;
+  var n=b.dataset.n,m=document.getElementById("prmsg"+n);
+  if(!tok()){box.open=true;m.className="prmsg bad";m.textContent="Add a token first (below).";return}
+  if(!confirm("Merge pull request #"+n+" into main?\n\n"+b.dataset.t+"\n\nThis changes the live repository and cannot be undone from here."))return;
+  b.disabled=true;m.className="prmsg";m.textContent="Merging…";
+  try{
+   var r=await fetch(API+"/pulls/"+n+"/merge",{method:"PUT",headers:{"Accept":"application/vnd.github+json","Authorization":"Bearer "+tok(),"X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify({merge_method:"squash"})});
+   var j={};try{j=await r.json()}catch(x){}
+   if(r.ok&&j.merged){m.className="prmsg ok";m.textContent="Merged. The board updates in a few minutes.";setTimeout(function(){document.getElementById("refresh").click()},1500)}
+   else{b.disabled=false;m.className="prmsg bad";m.textContent=(r.status===401?"Token rejected. Make a new one.":r.status===403||r.status===404?"This token cannot merge here. Check its repository and permissions.":(j.message||("Failed ("+r.status+")")))}
+  }catch(err){b.disabled=false;m.className="prmsg bad";m.textContent="Network problem: "+err.message}
+ });
 })();
 </script>
 </body>
