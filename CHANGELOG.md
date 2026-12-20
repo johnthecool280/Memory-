@@ -10,6 +10,9 @@
 Meaningful project-memory, workflow, and coordination changes are recorded here. Newest entries go first.
 
 ## 2026-12-19
+- The dashboard now slides a notification in from the right side when a new pull request is opened. It checks every 2 minutes (every 30 seconds when a token is saved) while the page is open and visible. The first visit only records the existing pull requests, so it does not flood old ones.
+
+## 2026-12-19
 - Added an Approve & merge button to each open pull request on the dashboard. It asks for confirmation, then squash-merges into main using a fine-grained GitHub token the owner saves in their own browser. Without a token it does nothing.
 
 ## 2026-12-19
