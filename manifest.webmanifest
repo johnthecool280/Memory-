@@ -1,0 +1,16 @@
+{
+  "name": "MEMORY — DUN Command Center",
+  "short_name": "MEMORY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#081326",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
