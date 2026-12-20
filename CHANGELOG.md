@@ -7,3 +7,12 @@ Meaningful project-memory, workflow, and coordination changes are recorded here.
 - Defined the Project Manager → specialist roles → Integration → Final Testing → DUN ZIP workflow.
 - Defined the failed-test loop: Final Testing reports the exact problem to the Project Manager, who reassigns the work to the appropriate specialist.
 - Kept the MEMORY repository separate from the DUN application repository.
+
+# Changelog
+
+## 2026-12-19
+- Added AI and Specialist Instructions to define how assistants claim tasks, follow handoffs, update statuses, and report work honestly.
+- Added a dependency-free Python validator for task structure, unique IDs, failure routing, and Final Testing gates.
+- Added a GitHub Actions workflow to run task validation when relevant files change.
+- Expanded the task schema with explicit final-test requirements and added MEM-005 to verify the automation.
+- Updated the Kanban board and README to document the new workflow.
