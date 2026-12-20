@@ -8,7 +8,7 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 _No tasks currently in backlog._
 
 ## To Do
-
+- [ ] **MEM-006 — Make over for DUN MP3** — Project Manager · Medium
 
 
 ## In Progress
