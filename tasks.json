@@ -55,16 +55,18 @@
       "id": "MEM-001",
       "title": "Confirm the MEMORY repository structure",
       "owner": "Project Manager",
-      "status": "in_progress",
+      "status": "done",
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
         "Core documentation files and folders are present and linked from README.md."
       ],
-      "evidence": [],
+      "evidence": [
+        "reports/MEM-001-structure-audit.md"
+      ],
       "issue_number": 1,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/1",
-      "work_note": "Project Manager claimed the task and is auditing repository paths and README links."
+      "work_note": "Repository structure and README links audited on 2026-12-20; all required paths and links resolved."
     },
     {
       "id": "MEM-002",
