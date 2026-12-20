@@ -86,20 +86,22 @@
       "id": "MEM-003",
       "title": "Record the first verified DUN project status",
       "owner": "Testing Specialist",
-      "status": "in_progress",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
         "Current app state is checked against the DUN app repository.",
         "A dated report records verified facts only."
       ],
-      "evidence": [],
+      "evidence": [
+        "reports/MEM-003-dun-status-verification.md"
+      ],
       "dependencies": [
         "MEM-001"
       ],
       "issue_number": 2,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/2",
-      "work_note": "Read-only static audit of current DUN main branch started. Main index.html does not reference the standalone intro preview or three_intro.js; sw.js cache is vtm-v61. Live device behavior remains unverified."
+      "work_note": "Read-only source audit completed 2026-12-19. Verified current main app inline scene renderer, Room intro toggle and simple vinyl branch, dun-scene.glb loading path, and sw.js cache vtm-v62. Documented stale README.txt claim about three_intro.js. Live iPhone/browser behavior is explicitly not tested. Awaiting automated task-board validation before final PASS closure."
     },
     {
       "id": "MEM-004",
