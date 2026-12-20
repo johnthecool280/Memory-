@@ -1,0 +1,8 @@
+{
+  "status": "idle",
+  "reviewer": "—",
+  "task_id": null,
+  "stage": "No active review recorded",
+  "note": "No review is currently marked active. When a review starts, update this file; the dashboard refreshes this panel every minute. This status is manually recorded and does not imply background AI agents.",
+  "updated_at": "2026-12-20T00:00:00Z"
+}

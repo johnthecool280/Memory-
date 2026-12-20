@@ -14,7 +14,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#242424 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:24px 18px 18px;max-width:1200px;margin:auto}h1{font-size:26px;letter-spacing:.04em;margin:0 0 5px}h2{font-size:15px;margin:0 0 12px}.sub{color:var(--muted);font-size:13px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px}.dot{width:8px;height:8px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}
 button,a{color:inherit}button{border:1px solid var(--line);background:var(--panel2);padding:9px 13px;border-radius:10px;font:inherit;font-size:13px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-main{max-width:1200px;margin:auto;padding:0 14px 40px}.ops{margin:0 0 16px;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.opshead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.opshead h2{margin:0;font-size:15px}.opsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.opscard{min-width:0;background:#151515;border:1px solid #353535;border-radius:10px;padding:10px}.opscard strong{display:block;font-size:18px}.opscard span{font-size:11px;color:var(--muted)}.opslist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.opstask{min-width:0;background:#151515;border:1px solid #353535;border-radius:10px;padding:11px}.opstask h3{font-size:13px;margin:0 0 7px}.opstask .meta{margin-bottom:7px}.opslinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px}.opsstatus{font-size:11px;margin-top:7px;color:var(--muted)}.opsstatus.warn{color:var(--yellow)}.opsstatus.good{color:var(--green)}.opsempty{color:var(--muted);font-size:12px;padding:10px 0}@media(max-width:640px){.opsgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opscard{padding:8px}.opscard strong{font-size:16px}.opslist{grid-template-columns:1fr}}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 18px}.stat,.column,.side{background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+main{max-width:1200px;margin:auto;padding:0 14px 40px}.reviewlive{margin:0 0 16px;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.reviewlivehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.reviewlivehead h2{margin:0;font-size:15px}.reviewbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.reviewmain{min-width:0}.reviewstate{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700}.reviewstate .dot{width:8px;height:8px}.reviewmeta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.reviewnote{font-size:12px;color:var(--muted);margin-top:7px}.reviewstamp{font-size:11px;color:var(--muted);text-align:right}@media(max-width:520px){.reviewbody{grid-template-columns:1fr}.reviewstamp{text-align:left}}\n.ops{margin:0 0 16px;background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px;padding:14px}.opshead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.opshead h2{margin:0;font-size:15px}.opsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.opscard{min-width:0;background:#151515;border:1px solid #353535;border-radius:10px;padding:10px}.opscard strong{display:block;font-size:18px}.opscard span{font-size:11px;color:var(--muted)}.opslist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.opstask{min-width:0;background:#151515;border:1px solid #353535;border-radius:10px;padding:11px}.opstask h3{font-size:13px;margin:0 0 7px}.opstask .meta{margin-bottom:7px}.opslinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:11px}.opsstatus{font-size:11px;margin-top:7px;color:var(--muted)}.opsstatus.warn{color:var(--yellow)}.opsstatus.good{color:var(--green)}.opsempty{color:var(--muted);font-size:12px;padding:10px 0}@media(max-width:640px){.opsgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.opscard{padding:8px}.opscard strong{font-size:16px}.opslist{grid-template-columns:1fr}}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 18px}.stat,.column,.side{background:linear-gradient(160deg,#242424,#191919);border:1px solid var(--line);border-radius:14px}.stat{padding:12px}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;align-items:start}.column{padding:12px;min-height:115px}.colhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px}.task{background:#151515;border:1px solid #353535;border-radius:11px;padding:11px;margin:8px 0;transition:transform .18s,border-color .18s}.task:hover{transform:translateY(-2px);border-color:#777}.tasktitle{font-size:13px;font-weight:650;margin-bottom:8px}.meta{display:flex;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#303030}.p-high{color:var(--yellow)}.links{margin-top:9px;display:flex;gap:12px;font-size:12px}.empty{color:#71829d;font-size:12px;padding:12px 2px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.side{padding:14px}.item{padding:9px 0;border-bottom:1px solid #263650;font-size:13px}.item:last-child{border:0}.foot{color:var(--muted);font-size:11px;padding:18px 2px}.error{color:var(--red)}.loading{color:var(--muted);padding:20px}
 @media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:18px}}
 @media(max-width:430px){.board{grid-template-columns:1fr}.column{min-height:80px}.top{align-items:flex-start}.stats{gap:7px}}
@@ -33,6 +33,10 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.ops{margin:0 0 16px;backg
 </header>
 <main>
  <section class="stats" id="stats"><div class="stat"><strong>7</strong><span>Tasks</span></div><div class="stat"><strong>1</strong><span>In progress</span></div><div class="stat"><strong>—</strong><span>Open issues</span></div><div class="stat"><strong>—</strong><span>Open PRs</span></div></section>
+ <section class="reviewlive" id="reviewlive" aria-live="polite">
+  <div class="reviewlivehead"><div><div class="eyebrow">OVERDRIVE ACTIVITY</div><h2>LIVE REVIEW STATUS</h2></div><span class="sub" id="reviewupdated">Loading review status…</span></div>
+  <div id="reviewbody" class="reviewbody"><div class="reviewmain"><div class="reviewstate"><i class="dot"></i><span>Checking status…</span></div><div class="reviewmeta"></div></div></div>
+ </section>
  <section class="ops" id="ops" aria-live="polite">
   <div class="opshead"><div><div class="eyebrow">OVERDRIVE CONTROL</div><h2>DEVELOPMENT STATUS</h2></div><span class="sub" id="opsupdated">Waiting for task data…</span></div>
   <div class="opsgrid" id="opsstats"><div class="opscard"><strong>—</strong><span>Active tasks</span></div><div class="opscard"><strong>—</strong><span>Open handoffs</span></div><div class="opscard"><strong>—</strong><span>Blocked / waiting</span></div></div>
@@ -100,6 +104,23 @@ function renderOps(tasks){
  document.getElementById("opsupdated").textContent="Derived from tasks.json · "+new Date().toLocaleTimeString();
 }
 
+async function loadReviewStatus(){
+ const body=document.getElementById("reviewbody"),stamp=document.getElementById("reviewupdated");
+ try{
+  const data=await get("https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/review-status.json?cache="+Date.now());
+  const labels={idle:"IDLE",reviewing:"REVIEWING",testing:"TESTING",needs_attention:"NEEDS ATTENTION",passed:"PASSED"};
+  const colors={idle:"var(--muted)",reviewing:"var(--green)",testing:"var(--accent)",needs_attention:"var(--yellow)",passed:"var(--green)"};
+  const status=labels[data.status]||"STATUS UNKNOWN";
+  const color=colors[data.status]||"var(--muted)";
+  const updated=data.updated_at?new Date(data.updated_at):null;
+  const validDate=updated&&!Number.isNaN(updated.getTime());
+  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:'+color+'"><i class="dot"></i><span>'+esc(status)+'</span></div><div class="reviewmeta"><span>Reviewer: '+esc(data.reviewer||"Not assigned")+'</span><span>Task: '+esc(data.task_id||"—")+'</span><span>Stage: '+esc(data.stage||"—")+'</span></div><div class="reviewnote">'+esc(data.note||"No review activity is currently recorded.")+'</div></div><div class="reviewstamp">'+(validDate?"Updated "+esc(updated.toLocaleString()):"No update time recorded")+'</div>';
+  stamp.textContent="From review-status.json";
+ }catch(e){
+  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:var(--yellow)"><i class="dot"></i><span>STATUS UNAVAILABLE</span></div><div class="reviewnote">Could not load review-status.json. This does not mean a review is running.</div></div>';
+  stamp.textContent="Could not refresh";
+ }
+}
 async function load(){
  const error=document.getElementById("error");
  const updated=document.getElementById("updated");
@@ -161,7 +182,7 @@ async function loadActivity(){
 
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);
 document.getElementById("refresh").addEventListener("click",load);
-load();loadActivity();setInterval(load,300000);setInterval(loadActivity,300000);
+load();loadActivity();loadReviewStatus();setInterval(load,300000);setInterval(loadActivity,300000);setInterval(loadReviewStatus,60000);
 
 /* ---- 3D room intro preview ---- */
 (function(){
