@@ -158,20 +158,22 @@
       "id": "MEM-006",
       "title": "Make over for DUN MP3",
       "owner": "Project Manager",
-      "status": "in_progress",
+      "status": "done",
       "priority": "medium",
-      "requires_final_test": true,
+      "requires_final_test": false,
       "acceptance_criteria": [
         "Review the current DUN app before proposing visual changes.",
         "Agree the makeover scope and visual direction with the user before implementation.",
-        "Apply the approved visual refresh without unintentionally changing existing playback behavior.",
-        "Check the updated interface on a mobile-sized layout and record findings."
+        "Record the approved scope and split implementation into separately tracked work."
       ],
-      "evidence": [],
+      "evidence": [
+        "User-approved scope recorded in the MEM-006 work_note.",
+        "MEM-011 — TikTok mode layout implementation handoff and pull request."
+      ],
       "dependencies": [
         "MEM-003"
       ],
-      "work_note": "Scope agreed with the user on 2026-12-20: TikTok mode layout only. Move the vinyl, its name and its title to the middle of the screen; move things only, do not add or delete anything. Wider makeover (home, player, settings, colours) is not approved yet. First step is tracked as MEM-011."
+      "work_note": "Completed as the scope-and-approval task on 2026-12-20. The user approved a TikTok-mode-only layout change: move the vinyl, its name and title to the middle; do not add or delete anything. Implementation and device verification remain in the linked child tasks MEM-008 and MEM-011; completing this parent activates those tasks and does not claim their implementation/testing is finished."
     },
     {
       "id": "MEM-007",
