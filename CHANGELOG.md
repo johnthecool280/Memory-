@@ -21,3 +21,6 @@ Meaningful project-memory, workflow, and coordination changes are recorded here.
 - Strengthened the task validator to check `KANBAN.md` against `tasks.json`, including missing, duplicate, unknown, and incorrectly placed task entries.
 - Updated GitHub Actions to run synchronization validation whenever either task data or the Kanban board changes.
 - Clarified MEM-004 acceptance criteria and evidence links.
+
+## 2026-12-20
+- Completed MEM-001 repository structure audit; confirmed required root files and folders are present and every repository-relative README link resolves.
