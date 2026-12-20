@@ -1,3 +1,9 @@
+# Changelog
+
+## 2026-12-19
+- Added the OVERDRIVE high-rigor development protocol with scoped decomposition, safe parallel role lanes, evidence-based verification, adversarial review, release gates, and transparent closeout.
+- Updated AI operating instructions, specialist workflow, README, and pull-request template to use the same process. Recorded MEM-009 and its report.
+
 ## 2026-12-19
 - Completed a read-only DUN source audit for MEM-003, documenting the current inline room renderer, TikTok Room intro toggle, simple vinyl branch, scene asset path, service-worker cache version, and a stale README.txt reference. Live iPhone behavior remains explicitly untested.
 
