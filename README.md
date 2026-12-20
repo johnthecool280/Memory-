@@ -27,7 +27,7 @@ Project Manager
 ```
 
 ## Automated checks
-GitHub Actions runs [the task validator](scripts/validate_tasks.py) when task data or the validator changes. It checks required task fields, unique IDs, allowed statuses, failure routing, and Final Testing evidence gates.
+GitHub Actions runs [the task validator](scripts/validate_tasks.py) when task data, `KANBAN.md`, or the validator changes. It checks required task fields, unique IDs, allowed statuses, failure routing, Final Testing evidence gates, and verifies that every task appears exactly once under the matching Kanban status.
 
 ## Repositories
 - **MEMORY (this repository):** project context, tasks, decisions, workflow, reports.
