@@ -14,6 +14,7 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 - [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18)
 
 ## Review
+- [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
 - [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
 - [ ] **MEM-011 — TikTok mode: move the vinyl, name and title to the middle of the screen** — Coding Specialist · Medium · [Handoff report](reports/MEM-011-tiktok-middle-handoff.md) · [Mp3 pull request #2](https://github.com/johnthecool280/Mp3/pull/2)
