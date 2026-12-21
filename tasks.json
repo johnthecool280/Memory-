@@ -167,7 +167,7 @@
       "id": "MEM-015",
       "title": "Replace dashboard live GitHub API polling with scheduled snapshot",
       "owner": "Coding Specialist",
-      "status": "in_progress",
+      "status": "review",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -184,11 +184,13 @@
         "scripts/test_github_sync.py",
         "scripts/test_dashboard_js.py",
         "dashboard-data.json",
-        "reports/MEM-015-dashboard-api-snapshot.md"
+        "reports/MEM-015-dashboard-api-snapshot.md",
+        "https://github.com/johnthecool280/Memory-/pull/21"
       ],
       "issue_number": 20,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/20",
-      "work_note": "Owner-approved dashboard reliability fix. Replace repeated browser-side GitHub REST reads with a timestamped snapshot produced by the existing authenticated GitHub Actions sync. MEMORY-only; merge and deployment remain owner-controlled."
+      "work_note": "Implementation submitted in MEMORY PR #21. Snapshot-backed dashboard read paths and authenticated snapshot generation are implemented. CI on the latest candidate commit is pending; real-iPhone testing is NOT RUN. Merge and deployment remain owner-controlled.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/21"
     }
   ]
 }
