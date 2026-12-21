@@ -243,7 +243,7 @@
       "id": "MEM-010",
       "title": "Add OVERDRIVE development status and handoff visibility to dashboard",
       "owner": "Project Manager",
-      "status": "review",
+      "status": "done",
       "priority": "high",
       "requires_final_test": false,
       "acceptance_criteria": [
@@ -254,9 +254,12 @@
       ],
       "evidence": [
         "index.html",
-        "reports/MEM-010-dashboard-operations-panel.md"
+        "reports/MEM-010-dashboard-operations-panel.md",
+        "Owner-provided iPhone screen recording reviewed 2026-12-20",
+        "https://github.com/johnthecool280/Memory-/actions/runs/50695913914",
+        "https://github.com/johnthecool280/Memory-/actions/runs/50695912887"
       ],
-      "work_note": "Dashboard panel implemented and source re-fetched for inspection. Automated validator and Pages deployment are pending; real iPhone layout check has not been run."
+      "work_note": "Approved by the owner on 2026-12-20 after review of the iPhone screen recording. Dashboard panel, task cards, Kanban sections, recent activity, and 3D preview were visibly present without an obvious mobile layout break. MEMORY task validator and GitHub Pages deployment both passed on main commit 8fbfd3192a270fc644e69eace242fa04a76940da. Intermittent GitHub API 403 responses remain a known, non-blocking limitation affecting some GitHub extras; the task board remains visible. No 403 remediation was included in this task."
     },
     {
       "id": "MEM-011",

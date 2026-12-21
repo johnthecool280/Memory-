@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-20
+- Approved and moved MEM-010 to Done after reviewing the owner's iPhone recording. MEMORY task validation and Pages deployment were already passing on commit 8fbfd319. Occasional GitHub API 403 responses remain documented as a non-blocking limitation; no remediation was included.
+
+## 2026-12-20
 - Logged MEM-013, the first Bug Hunt fix: the content-mode pager no longer moves while the Library is open (Mp3 pull request 3). In Review; not tested on a real iPhone.
 
 ## 2026-12-20
