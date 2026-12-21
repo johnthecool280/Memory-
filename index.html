@@ -128,7 +128,7 @@ async function loadSyncStatus(){
   const when=v=>v?new Date(v).toLocaleString():'Not recorded';
   const repoRows=Object.entries(repos).map(([name,info])=>{
    const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};
-   const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';
+   const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+(v.sha?' · '+String(v.sha).slice(0,7):'')+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';
    return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>';
   }).join('');
   const label=running?'SYNC RUNNING':latestFailed?'SYNC DEGRADED':ok?'SYNC HEALTHY':'SYNC STALE';
