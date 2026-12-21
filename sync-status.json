@@ -1,0 +1,8 @@
+{
+  "status": "not_started",
+  "checked_at": null,
+  "cadence_minutes": 15,
+  "active_task_count": 14,
+  "archived_task_count": 0,
+  "note": "The automated sync workflow has not run yet. This file will be populated after the workflow is activated."
+}

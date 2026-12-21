@@ -1,12 +1,6 @@
 name: Deploy MEMORY live board
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "tasks.json"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:

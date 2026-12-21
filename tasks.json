@@ -303,6 +303,35 @@
         "MEM-011"
       ],
       "work_note": "Project created by the owner on 2026-12-20. Activates when MEM-011 is Done. Individual bug reports are handled one at a time as the owner sends them, and the owner decides what is logged on this board."
+    },
+    {
+      "id": "MEM-014",
+      "title": "Automate GitHub status sync and dashboard freshness",
+      "owner": "Project Manager",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "A scheduled GitHub Actions workflow reconciles linked pull-request states from MEMORY and DUN without treating a merge as a Final Testing PASS.",
+        "Tasks that satisfy their completion gate are removed from the active task board and preserved in an archive with their evidence and links.",
+        "Linked GitHub task issues are closed only when the corresponding task has satisfied its completion gate.",
+        "The dashboard shows the last successful sync run, latest commits, automated check results, deployment evidence, and stale or degraded sync states with timestamps.",
+        "GitHub API read failures fail closed and do not archive tasks or close issues.",
+        "Automated tests cover merged, closed-unmerged, final-test, idempotency, and API failure behavior.",
+        "The implementation is validated and documented; merge and deployment remain owner-controlled."
+      ],
+      "evidence": [
+        "scripts/sync_github.py",
+        "scripts/test_github_sync.py",
+        ".github/workflows/sync-github.yml",
+        "sync-status.json",
+        "reports/MEM-014-github-sync-automation.md",
+        "scripts/test_dashboard_js.py"
+      ],
+      "issue_number": 18,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/18",
+      "work_note": "Implementation submitted in MEMORY PR #19. GitHub Actions run 50702260939 passed dashboard JavaScript syntax, sync safety/idempotency tests, validator self-tests, and task/Kanban validation on commit b0541b73e807e45d6275317e356098b4204dd9c6. Scheduled sync has not run because the PR is unmerged. Dashboard deployment remains manual and has not been run.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/19"
     }
   ]
 }

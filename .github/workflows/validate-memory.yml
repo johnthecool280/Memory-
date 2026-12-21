@@ -7,6 +7,11 @@ on:
       - "KANBAN.md"
       - "scripts/validate_tasks.py"
       - "scripts/test_validator.py"
+      - "scripts/sync_github.py"
+      - "scripts/test_github_sync.py"
+      - "scripts/test_dashboard_js.py"
+      - "index.html"
+      - ".github/workflows/sync-github.yml"
       - ".github/workflows/validate-memory.yml"
   pull_request:
     paths:
@@ -14,6 +19,9 @@ on:
       - "KANBAN.md"
       - "scripts/validate_tasks.py"
       - "scripts/test_validator.py"
+      - "scripts/sync_github.py"
+      - "scripts/test_github_sync.py"
+      - ".github/workflows/sync-github.yml"
       - ".github/workflows/validate-memory.yml"
 
 permissions:
@@ -30,6 +38,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Test dashboard JavaScript syntax
+        run: python scripts/test_dashboard_js.py
+      - name: Test GitHub sync safety and idempotency
+        run: python scripts/test_github_sync.py
       - name: Test valid and invalid fixtures
         run: python scripts/test_validator.py
       - name: Validate real tasks.json and KANBAN.md
