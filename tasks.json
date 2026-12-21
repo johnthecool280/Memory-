@@ -317,7 +317,8 @@
       ],
       "evidence": [
         "Headless Chromium 414x896: bug reproduced on main, fixed on the branch, no page errors. Real iPhone, real audio from Library and the full stress list: NOT RUN.",
-        "Latest app source review: commit ad364830e54e9c22cff518a5e3d00d0e658e26df; Library-origin guard covers normal and native audio handoff paths. Latest-commit browser/device regression tests NOT RUN."
+        "Latest app source review: commit ad364830e54e9c22cff518a5e3d00d0e658e26df; Library-origin guard covers normal and native audio handoff paths. Latest-commit browser/device regression tests NOT RUN.",
+        "Latest branch index.html: all 12 inline JavaScript blocks parsed successfully; zero syntax errors."
       ],
       "dependencies": [
         "MEM-012"
