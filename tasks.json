@@ -325,11 +325,12 @@
         "scripts/test_github_sync.py",
         ".github/workflows/sync-github.yml",
         "sync-status.json",
-        "reports/MEM-014-github-sync-automation.md"
+        "reports/MEM-014-github-sync-automation.md",
+        "scripts/test_dashboard_js.py"
       ],
       "issue_number": 18,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/18",
-      "work_note": "Implementation submitted in MEMORY PR #19. GitHub Actions run 50702077367 passed the sync safety/idempotency tests, validator self-tests, and real tasks/Kanban validation on commit 704bf9328297b78369c05e034016d3f0d179f5d5. Scheduled sync has not run because the PR is unmerged. Dashboard deployment remains manual and has not been run.",
+      "work_note": "Implementation submitted in MEMORY PR #19. GitHub Actions run 50702260939 passed dashboard JavaScript syntax, sync safety/idempotency tests, validator self-tests, and task/Kanban validation on commit b0541b73e807e45d6275317e356098b4204dd9c6. Scheduled sync has not run because the PR is unmerged. Dashboard deployment remains manual and has not been run.",
       "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/19"
     }
   ]
