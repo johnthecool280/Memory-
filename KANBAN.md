@@ -11,7 +11,6 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 
 
 ## In Progress
-- [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18)
 
 ## Review
 - [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
