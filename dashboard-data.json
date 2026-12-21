@@ -1,0 +1,289 @@
+{
+  "generated_at": "2026-12-21T06:57:16Z",
+  "stale_after_minutes": 30,
+  "issues": [
+    {
+      "number": 20,
+      "title": "MEM-015: Replace dashboard live GitHub API polling with scheduled snapshot",
+      "html_url": "https://github.com/johnthecool280/Memory-/issues/20",
+      "updated_at": "2026-12-21T01:26:19Z"
+    },
+    {
+      "number": 18,
+      "title": "[MEM-014] Automate GitHub status sync and dashboard freshness",
+      "html_url": "https://github.com/johnthecool280/Memory-/issues/18",
+      "updated_at": "2026-12-21T00:38:18Z"
+    }
+  ],
+  "pull_requests": [],
+  "repositories": {
+    "johnthecool280/Memory-": {
+      "commits": [
+        {
+          "sha": "d01ccaa58c22ebc53692160aff65c508a86d975e",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/d01ccaa58c22ebc53692160aff65c508a86d975e",
+          "commit": {
+            "message": "Merge pull request #22 from johnthecool280/mem-014-dashboard-upgrade\n\nMEM-016: dashboard and workflow upgrade",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-21T04:10:15Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-21T04:10:15Z"
+            }
+          }
+        },
+        {
+          "sha": "bc3ba1c911261cdb55d173699cf1808390437bee",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/bc3ba1c911261cdb55d173699cf1808390437bee",
+          "commit": {
+            "message": "MEM-016: link pull request 22\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-21T04:00:38Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-21T04:00:38Z"
+            }
+          }
+        },
+        {
+          "sha": "26fc9f7cb1307cb0141b23cf3743934823620a79",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/26fc9f7cb1307cb0141b23cf3743934823620a79",
+          "commit": {
+            "message": "MEM-016: dashboard and workflow upgrade (remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-21T04:00:31Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-21T04:00:31Z"
+            }
+          }
+        },
+        {
+          "sha": "1e839bdd2a59299f4b6a1cb680f31874449859f1",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/1e839bdd2a59299f4b6a1cb680f31874449859f1",
+          "commit": {
+            "message": "Merge pull request #21 from johnthecool280/fix/mem-015-dashboard-api-snapshot\n\nFix: reduce dashboard GitHub 403 errors with cached snapshot (MEM-015)",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-21T01:31:33Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-21T01:31:33Z"
+            }
+          }
+        }
+      ],
+      "workflow_runs": [
+        {
+          "name": "Sync MEMORY with GitHub",
+          "display_title": "Sync MEMORY with GitHub",
+          "event": "schedule",
+          "status": "in_progress",
+          "conclusion": null,
+          "created_at": "2026-12-21T06:57:06Z",
+          "updated_at": "2026-12-21T06:57:13Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50747093388",
+          "head_sha": "d01ccaa58c22ebc53692160aff65c508a86d975e",
+          "path": ".github/workflows/sync-github.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "Merge pull request #22 from johnthecool280/mem-014-dashboard-upgrade",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T04:10:18Z",
+          "updated_at": "2026-12-21T04:10:34Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50726127788",
+          "head_sha": "d01ccaa58c22ebc53692160aff65c508a86d975e",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T04:10:17Z",
+          "updated_at": "2026-12-21T04:11:03Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50726126503",
+          "head_sha": "d01ccaa58c22ebc53692160aff65c508a86d975e",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-016: dashboard and workflow upgrade",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T04:00:44Z",
+          "updated_at": "2026-12-21T04:00:59Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50725014656",
+          "head_sha": "bc3ba1c911261cdb55d173699cf1808390437bee",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-016: link pull request 22",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T04:00:42Z",
+          "updated_at": "2026-12-21T04:00:54Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50725009456",
+          "head_sha": "bc3ba1c911261cdb55d173699cf1808390437bee",
+          "path": ".github/workflows/validate-memory.yml"
+        }
+      ]
+    },
+    "johnthecool280/Mp3": {
+      "commits": [
+        {
+          "sha": "466f480a0ec012246ce0cd914c79e19711e28917",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/466f480a0ec012246ce0cd914c79e19711e28917",
+          "commit": {
+            "message": "Fix: content-mode pager and Library playback isolation (#4)\n\n* Rebase Library isolation fix onto latest main\n\n* Bump service worker cache for rebased Library fix",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-21T00:21:42Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-21T00:21:42Z"
+            }
+          }
+        },
+        {
+          "sha": "31bd829ed359e29778d626ee15aaad54467998d6",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/31bd829ed359e29778d626ee15aaad54467998d6",
+          "commit": {
+            "message": "Merge pull request #2 from johnthecool280/tiktok-middle\n\nTikTok mode: move the vinyl, name and title to the middle of the screen",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-21T00:16:46Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-21T00:16:46Z"
+            }
+          }
+        },
+        {
+          "sha": "73ed2b39354dcbffdd7354467b1a04fa1f96ea4b",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/73ed2b39354dcbffdd7354467b1a04fa1f96ea4b",
+          "commit": {
+            "message": "TikTok mode: hide the lyric lines for now (code kept)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-20T18:38:47Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-20T18:38:47Z"
+            }
+          }
+        },
+        {
+          "sha": "9c2515fb5b873099870e7beb04b4e532e84da647",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/9c2515fb5b873099870e7beb04b4e532e84da647",
+          "commit": {
+            "message": "TikTok mode: move the vinyl, name and title to the middle of the screen\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-20T18:24:51Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-20T18:24:51Z"
+            }
+          }
+        }
+      ],
+      "workflow_runs": [
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:21:44Z",
+          "updated_at": "2026-12-21T00:22:34Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50700330405",
+          "head_sha": "466f480a0ec012246ce0cd914c79e19711e28917",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-21T00:16:49Z",
+          "updated_at": "2026-12-21T00:17:38Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50699775368",
+          "head_sha": "31bd829ed359e29778d626ee15aaad54467998d6",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T05:10:15Z",
+          "updated_at": "2026-12-20T05:11:17Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50584498544",
+          "head_sha": "1b3b22e324d431de16dbb4b6911c6f81c68a5695",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-20T01:16:05Z",
+          "updated_at": "2026-12-20T01:16:55Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50563928612",
+          "head_sha": "af35b05a2ad4b7b3cda39a9d86f6617b62b684c6",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-20T01:15:58Z",
+          "updated_at": "2026-12-20T01:16:08Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50563916964",
+          "head_sha": "99e6ea31d5110604ba0e77be7c3af40f2c480de7",
+          "path": "dynamic/pages/pages-build-deployment"
+        }
+      ]
+    }
+  }
+}

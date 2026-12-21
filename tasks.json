@@ -167,7 +167,7 @@
       "id": "MEM-015",
       "title": "Replace dashboard live GitHub API polling with scheduled snapshot",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -190,13 +190,17 @@
       "issue_number": 20,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/20",
       "work_note": "Implementation submitted in MEMORY PR #21. Snapshot-backed dashboard read paths and authenticated snapshot generation are implemented. CI on the latest candidate commit is pending; real-iPhone testing is NOT RUN. Merge and deployment remain owner-controlled.",
-      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/21"
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/21",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T01:31:34Z",
+      "github_pr_merged_at": "2026-12-21T01:31:34Z",
+      "github_merge_commit": "1e839bdd2a59299f4b6a1cb680f31874449859f1"
     },
     {
       "id": "MEM-016",
       "title": "Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -213,7 +217,11 @@
       ],
       "dependencies": [],
       "work_note": "Owner asked for all seven suggested improvements and for the dashboard 3D panel to be removed (not the DUN app intro). Tested in headless Chromium with mocked GitHub only; real phone, real GitHub API and a real Actions run are NOT RUN.",
-      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/22"
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/22",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T04:10:16Z",
+      "github_pr_merged_at": "2026-12-21T04:10:16Z",
+      "github_merge_commit": "d01ccaa58c22ebc53692160aff65c508a86d975e"
     }
   ]
 }

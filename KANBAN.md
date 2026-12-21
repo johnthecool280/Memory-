@@ -15,8 +15,6 @@ _No tasks currently in this stage._
 
 ## Review
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
-- [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
-- [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
 
 ## Integration
 _No tasks currently in this stage._
@@ -25,6 +23,8 @@ _No tasks currently in this stage._
 - [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
 - [ ] **MEM-011 — TikTok mode: move the vinyl, name and title to the middle of the screen** — Coding Specialist · Medium · [Handoff report](reports/MEM-011-tiktok-middle-handoff.md) · [Mp3 pull request #2](https://github.com/johnthecool280/Mp3/pull/2)
 - [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
+- [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
+- [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
 
 ## Failed — Return to Project Manager
 > **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.
