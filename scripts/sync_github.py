@@ -72,6 +72,7 @@ def sync():
     checked=now(); data=json.loads(TASKS.read_text()); tasks=data.get("tasks",[])
     archive_data=json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {"schema_version":"1.0","archived_tasks":[]}
     archived=archive_data.setdefault("archived_tasks",[])
+    archived_before=len(archived)
     # Complete all required reads before making any changes.
     prs={}
     for t in tasks:
@@ -115,11 +116,16 @@ def sync():
             action="closed"
         else: action="already_closed"
         issue_updates.append({"number":number,"task_id":tid,"action":action})
-    data["tasks"]=kept; archive_data["archived_tasks"]=archived; archive_data["updated_at"]=checked
+    data["tasks"]=kept; archive_data["archived_tasks"]=archived
+    if len(archived)!=archived_before: archive_data["updated_at"]=checked
     TASKS.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
     ARCHIVE.parent.mkdir(parents=True,exist_ok=True); ARCHIVE.write_text(json.dumps(archive_data,indent=2,ensure_ascii=False)+"\n")
     BOARD.write_text(kanban(BOARD.read_text(),kept,len(archived)))
     result={"status":"success","checked_at":checked,"cadence_minutes":15,"active_task_count":len(kept),"archived_task_count":len(archived),"changes":changes,"issue_updates":issue_updates,"repositories":sources,"note":"Merged PRs are not Final Testing PASS. Tasks with a final-test gate stay active until a PASS report is recorded."}
+    if STATUS.exists():
+        previous=json.loads(STATUS.read_text())
+        comparable=lambda value:{k:v for k,v in value.items() if k!="checked_at"}
+        if comparable(previous)==comparable(result): result["checked_at"]=previous.get("checked_at",checked)
     STATUS.write_text(json.dumps(result,indent=2)+"\n"); return result
 
 def commit(paths):
