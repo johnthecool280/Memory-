@@ -67,3 +67,5 @@ Meaningful project-memory, workflow, and coordination changes are recorded here.
 
 ## 2026-12-20
 - Completed MEM-001 repository structure audit; confirmed required root files and folders are present and every repository-relative README link resolves.
+
+- 2026-12-20: MEM-013 updated with an explicit rule and code guard keeping Library-origin playback out of the 3D Room Intro; PR #3 remains open pending latest-commit regression and device testing.
