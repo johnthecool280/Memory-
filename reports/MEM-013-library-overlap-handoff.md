@@ -1,28 +1,35 @@
 # Specialist Handoff
 
 - **Task ID/title:** MEM-013 — Bug fix: content-mode pager overlaps Library mode
-- **Sending role:** Coding Specialist
+- **Sending role:** Coding Specialist (source review and scoped fix)
 - **Receiving role:** Integration, then Final Testing
-- **Status:** Review
+- **Status:** Review — PR remains open and unmerged
 - **Date:** 2026-12-20
 
 ## Work completed
-- Bug (owner screen recording): with content mode on, swiping in Library mode also moved the content-mode pager, so the TikTok page and Lyrics settings slid over the Library list.
-- Cause: the pager gate `enabled()` did not check whether the Library was open, and the pager's document-level touch handlers ran alongside the Library's.
-- Fix: `enabled()` is false while the Library is open; the Library refreshes the pager as it moves and after it finishes closing. Cache bumped to `vtm-v65`.
-- Not changed: playback, lyrics, Library, Convert page, 3D intro.
+- Fixed the pager overlap: the pager is disabled while Library is open, and it refreshes as Library opens/closes.
+- Added an explicit Library/Content isolation guard for the 3D Room Intro. Library-origin playback is marked when the Library opens its audio file; the marker is cleared when the user selects a file through the Content Mode picker.
+- The intro loader, scene update path, play-trigger path, and scene playback-sync path now refuse to start or continue the 3D intro while Library is open or the current track came from Library.
+- If Library opens while a scene is active, the scene is aborted/stopped and the intro presentation is removed. Audio playback itself is not disabled by this guard.
+- Content-origin playback can still use the 3D intro when the Room Intro setting is enabled.
+- Service-worker cache bumped to `vtm-v66`.
 
 ## Files and paths
-- Repository `johnthecool280/Mp3`, branch `bug-library-overlap`, pull request https://github.com/johnthecool280/Mp3/pull/3: `index.html`, `sw.js`.
+- App repository: `johnthecool280/Mp3`
+- Branch: `bug-library-overlap`
+- PR: https://github.com/johnthecool280/Mp3/pull/3
+- Changed paths: `index.html`, `sw.js`
+- Latest app commit: `c1261678dce6bef67432d27fe79a9bbd1727bbd8`
 
-## Checks performed
-- Headless Chromium 414x896 with synthetic touches: bug reproduced on `main` (swipe left in Library opened the content page); fixed on the branch (content page and dots stay hidden while the Library is open, swiping into content mode works after it closes); no page errors.
+## Checks and evidence
+- Existing headless Chromium 414x896 synthetic-touch evidence from the earlier pager-fix commit showed the overlap reproduced on main and fixed on the branch, with no page errors. That run predates the new Library/intro guard and is not claimed as a test of the latest commit.
+- Latest source review confirmed the Library-origin marker is set after the Library opens the file, reset on Content picker selection, and checked by all identified 3D intro entry/update paths.
+- GitHub Actions workflow-run lookup for the latest commit returned no runs. No automated test result is claimed for the latest commit.
 
 ## Not run
-- Real iPhone, real audio played from the Library, widths below 414, the full stress-test list in the owner's bug file.
-
-## Open question
-- Owner also said songs started from Library mode should not play "on" content mode. Not changed; waiting for the owner to say whether that means hiding the song in content mode or skipping the room intro.
+- Latest-commit browser/headless regression test for both Library-origin and Content-origin playback.
+- Real iPhone, real audio playback, smaller widths, safe-area/notch behavior, and the full owner stress-test list.
 
 ## Next
-- Integration and Final Testing per the pipeline. Owner merges Mp3 pull request 3.
+- Run the latest-commit browser regression tests for: (1) Library playback remains normal and does not start the 3D intro, including after closing Library; (2) Content picker playback can still start the 3D intro when enabled; and (3) opening Library during an active intro stops the scene without breaking audio.
+- Then Integration and Final Testing. Keep PR #3 open until the required checks are complete; no merge or deployment has been performed.
