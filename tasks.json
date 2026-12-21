@@ -303,31 +303,6 @@
         "MEM-011"
       ],
       "work_note": "Project created by the owner on 2026-12-20. Activates when MEM-011 is Done. Individual bug reports are handled one at a time as the owner sends them, and the owner decides what is logged on this board."
-    },
-    {
-      "id": "MEM-013",
-      "title": "Bug fix: content-mode pager overlaps Library mode",
-      "owner": "Coding Specialist",
-      "status": "review",
-      "priority": "high",
-      "requires_final_test": true,
-      "acceptance_criteria": [
-        "While the Library is open, swipes do not move the content-mode pager and the TikTok page and Lyrics settings never slide over the Library list.",
-        "After the Library closes, swiping into content mode works again.",
-        "Playback, lyrics, Library and Convert page behave as before.",
-        "Checked on iPhone-sized layouts; any browser-only check is labelled as such.",
-        "Songs started from Library Mode play normally and never run the 3D Room Intro; the intro remains available only for Content Mode playback."
-      ],
-      "evidence": [
-        "Headless Chromium 414x896: bug reproduced on main, fixed on the branch, no page errors. Real iPhone, real audio from Library and the full stress list: NOT RUN.",
-        "Latest app source review: commit ad364830e54e9c22cff518a5e3d00d0e658e26df; Library-origin guard covers normal and native audio handoff paths. Latest-commit browser/device regression tests NOT RUN.",
-        "Latest branch index.html: all 12 inline JavaScript blocks parsed successfully; zero syntax errors."
-      ],
-      "dependencies": [
-        "MEM-012"
-      ],
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/3",
-      "work_note": "Pager overlap fix and explicit Library/Content Room Intro isolation are implemented on Mp3 PR #3. Library-origin playback is marked before normal or native audio handoff and is blocked from the 3D intro; Content picker selection clears the marker. Latest source commit ad364830e54e9c22cff518a5e3d00d0e658e26df. Earlier headless pager test predates the intro guard; latest-commit browser and real-iPhone tests are NOT RUN. PR remains open."
     }
   ]
 }
