@@ -303,6 +303,32 @@
         "MEM-011"
       ],
       "work_note": "Project created by the owner on 2026-12-20. Activates when MEM-011 is Done. Individual bug reports are handled one at a time as the owner sends them, and the owner decides what is logged on this board."
+    },
+    {
+      "id": "MEM-014",
+      "title": "Automate GitHub status sync and dashboard freshness",
+      "owner": "Project Manager",
+      "status": "in_progress",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "A scheduled GitHub Actions workflow reconciles linked pull-request states from MEMORY and DUN without treating a merge as a Final Testing PASS.",
+        "Tasks that satisfy their completion gate are removed from the active task board and preserved in an archive with their evidence and links.",
+        "Linked GitHub task issues are closed only when the corresponding task has satisfied its completion gate.",
+        "The dashboard shows the last successful sync run, latest commits, automated check results, deployment evidence, and stale or degraded sync states with timestamps.",
+        "GitHub API read failures fail closed and do not archive tasks or close issues.",
+        "Automated tests cover merged, closed-unmerged, final-test, idempotency, and API failure behavior.",
+        "The implementation is validated and documented; merge and deployment remain owner-controlled."
+      ],
+      "evidence": [
+        "scripts/sync_github.py",
+        "scripts/test_github_sync.py",
+        ".github/workflows/sync-github.yml",
+        "sync-status.json"
+      ],
+      "issue_number": 18,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/18",
+      "work_note": "Owner approved the automation upgrade on 2026-12-20. Implementing scheduled 15-minute GitHub reconciliation, evidence-based archival, and dashboard freshness reporting. No DUN app code changes."
     }
   ]
 }
