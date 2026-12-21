@@ -10,6 +10,10 @@ on:
       - "scripts/sync_github.py"
       - "scripts/test_github_sync.py"
       - "scripts/test_dashboard_js.py"
+      - "scripts/test_dashboard_page.py"
+      - "scripts/build_board.py"
+      - "scripts/test_build_board.py"
+      - "changelog/**"
       - "index.html"
       - ".github/workflows/sync-github.yml"
       - ".github/workflows/validate-memory.yml"
@@ -17,6 +21,11 @@ on:
     paths:
       - "tasks.json"
       - "KANBAN.md"
+      - "index.html"
+      - "changelog/**"
+      - "scripts/build_board.py"
+      - "scripts/test_build_board.py"
+      - "scripts/test_dashboard_page.py"
       - "scripts/validate_tasks.py"
       - "scripts/test_validator.py"
       - "scripts/sync_github.py"
@@ -40,6 +49,10 @@ jobs:
           python-version: "3.x"
       - name: Test dashboard JavaScript syntax
         run: python scripts/test_dashboard_js.py
+      - name: Check dashboard page for stray CSS or code text
+        run: python scripts/test_dashboard_page.py
+      - name: Test board file generator
+        run: python scripts/test_build_board.py
       - name: Test GitHub sync safety and idempotency
         run: python scripts/test_github_sync.py
       - name: Test valid and invalid fixtures

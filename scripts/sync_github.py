@@ -52,13 +52,14 @@ def kanban(old, tasks, archived_count):
         if current is None: continue
         m=re.search(r"\*\*(MEM-\d+)\s+—",line)
         if m: old_lines[m.group(1)]=line
-        elif line.strip() and not line.strip().startswith("_No tasks"): notes[current].append(line)
+        elif line.strip() and not line.strip().startswith("_No "): notes[current].append(line)
     groups={k:[] for k,_ in SECTIONS}
     for t in tasks:
         k=t.get("status","backlog")
         if k not in groups: k="blocked"
         line=old_lines.get(t["id"],f'- [ ] **{t["id"]} — {t["title"]}** — {t.get("owner","Unassigned")} · {str(t.get("priority","normal")).title()}')
         groups[k].append(line)
+    while intro and not intro[-1].strip(): intro.pop()
     out=intro+[""]
     for k,label in SECTIONS:
         out += ["## "+label] + notes[k]
