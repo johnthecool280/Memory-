@@ -149,7 +149,7 @@ def main():
             commit(["tasks.json","KANBAN.md","archive/tasks-archive.json","sync-status.json"])
         return 0
     except Exception as exc:
-        failure={"status":"degraded","checked_at":now(),"error":str(exc),"note":"Required GitHub reads did not complete. No task or archive changes were applied."}
+        failure={"status":"degraded","checked_at":now(),"error":str(exc),"note":"Sync did not complete. Task/archive changes were not committed; if a GitHub issue write failed partway, the next run will reconcile the remaining updates."}
         STATUS.write_text(json.dumps(failure,indent=2)+"\n"); print(json.dumps(failure,indent=2),file=sys.stderr)
         if os.getenv("GITHUB_ACTIONS")=="true": commit(["sync-status.json"])
         return 1
