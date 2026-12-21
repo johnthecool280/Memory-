@@ -1,6 +1,9 @@
 # Changelog
 
 ## 2026-12-20
+- Archived MEM-013 from the active dashboard after DUN MP3 PR #4 was merged (replacing the stale PR #3 reference). Its handoff report is retained for history and records that real-iPhone, real-audio, and latest-commit browser regression checks were not run. No GitHub Issue was linked to MEM-013; the merged PR remains in GitHub as the permanent code-change record.
+
+## 2026-12-20
 - Approved and moved MEM-010 to Done after reviewing the owner's iPhone recording. MEMORY task validation and Pages deployment were already passing on commit 8fbfd319. Occasional GitHub API 403 responses remain documented as a non-blocking limitation; no remediation was included.
 
 ## 2026-12-20
