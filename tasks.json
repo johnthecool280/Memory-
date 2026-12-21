@@ -212,7 +212,8 @@
         "reports/MEM-016-dashboard-upgrade-handoff.md"
       ],
       "dependencies": [],
-      "work_note": "Owner asked for all seven suggested improvements and for the dashboard 3D panel to be removed (not the DUN app intro). Tested in headless Chromium with mocked GitHub only; real phone, real GitHub API and a real Actions run are NOT RUN."
+      "work_note": "Owner asked for all seven suggested improvements and for the dashboard 3D panel to be removed (not the DUN app intro). Tested in headless Chromium with mocked GitHub only; real phone, real GitHub API and a real Actions run are NOT RUN.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/22"
     }
   ]
 }
