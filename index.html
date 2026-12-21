@@ -73,7 +73,7 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.reviewlive{margin:0 0 16p
  <div class="foot">Task ownership and handoff states are derived from tasks.json; they do not indicate that an AI is actively working. Auto-refreshes about every five minutes. Public GitHub data only. This dashboard displays progress and can merge pull requests only when the owner saves a token in their own browser; it does not launch AI agents or execute tasks by itself.<br><span id="error" class="error"></span></div>
 </main>
 <script>
-const OWNER="johnthecool280",REPO="Memory-",BASE="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const OWNER="johnthecool280",REPO="Memory-";
 const columns=[
  ["backlog","Backlog"],["todo","To Do"],["in_progress","In Progress"],
  ["review","Review"],["integration","Integration"],["final_testing","Final Testing"],
@@ -259,7 +259,6 @@ load();loadActivity();loadReviewStatus();loadSyncStatus();setInterval(load,30000
 (function(){
  var SEEN="memory-seen-prs";
  var box=document.getElementById("toasts"),timer=null,busy=false;
- function tok(){try{return localStorage.getItem("memory-gh-token")||""}catch(e){return ""}}
  function getSeen(){try{var v=localStorage.getItem(SEEN);return v===null?null:JSON.parse(v)}catch(e){return null}}
  function setSeen(a){try{localStorage.setItem(SEEN,JSON.stringify(a))}catch(e){}}
  function esc2(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -282,7 +281,7 @@ load();loadActivity();loadReviewStatus();loadSyncStatus();setInterval(load,30000
   }catch(e){}
   busy=false}
 
- function start(){if(timer)clearInterval(timer);timer=setInterval(check,window.__prPollMs||(tok()?30000:120000))}
+ function start(){if(timer)clearInterval(timer);timer=setInterval(check,window.__prPollMs||120000)}
  document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
  setTimeout(check,2500);start();
  window.__prToastTest=toast;
