@@ -1,3 +1,6 @@
+## 2026-12-20
+- Started MEM-014, an owner-approved MEMORY-only automation upgrade. It adds scheduled GitHub lifecycle reconciliation, evidence-gated task archival, sync health and source timestamps, and manual-only Pages deployment. Implementation is in progress; merge and deployment are not authorized yet.
+
 # Changelog
 
 ## 2026-12-20
