@@ -127,13 +127,12 @@ async function loadSyncStatus(){
  try{
   const [data,snap]=await Promise.all([get('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/sync-status.json?v='+Date.now()),dashboardData()]);
   const runs=(snap.repositories[OWNER+'/'+REPO]?.workflow_runs||[]).filter(r=>(r.path||"").includes("sync-github")||(r.name||"").toLowerCase().includes("sync"));
-  const latest=runs[0]||null,valid=data.status==="success"&&data.checked_at&&!Number.isNaN(new Date(data.checked_at).getTime());
+  const latest=runs.find(r=>r.status==="completed")||null,valid=data.status==="success"&&data.checked_at&&!Number.isNaN(new Date(data.checked_at).getTime());
   const lastSuccess=valid?new Date(data.checked_at):null,stale=!valid||Date.now()-lastSuccess.getTime()>30*60*1000||snapshotAge(snap)==="stale";
-  const latestFailed=latest&&latest.status==="completed"&&latest.conclusion!=="success",running=latest&&latest.status!=="completed";
-  const ok=valid&&!stale&&!latestFailed&&!running,tone=ok?'var(--green)':'var(--yellow)',repos=data.repositories||{};
+  const ok=valid&&!stale,tone=ok?'var(--green)':'var(--yellow)',repos=data.repositories||{};
   const when=v=>v?new Date(v).toLocaleString():'Not recorded';
   const repoRows=Object.entries(repos).map(([name,info])=>{const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+(v.sha?' · '+String(v.sha).slice(0,7):'')+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>'}).join('');
-  const label=running?'SYNC RUNNING':latestFailed?'SYNC DEGRADED':ok?'SYNC HEALTHY':'SYNC STALE';
+  const label=data.status==="degraded"?'SYNC DEGRADED':ok?'SYNC HEALTHY':'SYNC STALE';
   const detail=latest?('Latest run: '+esc(latest.status)+(latest.conclusion?' · '+esc(latest.conclusion):'')+' · '+esc(when(latest.updated_at||latest.created_at))):'Workflow run details are in the latest snapshot.';
   body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:'+tone+'"><i class="dot"></i><span>'+label+'</span></div><div class="reviewmeta"><span>Last successful sync: '+esc(valid?lastSuccess.toLocaleString():'Not recorded')+'</span><span>Schedule: every '+esc(data.cadence_minutes||15)+' minutes</span><span>Active tasks: '+esc(data.active_task_count??'—')+'</span><span>Archived history: '+esc(data.archived_task_count??'—')+'</span></div><div class="reviewnote">'+detail+'</div><div class="reviewnote">Snapshot generated: '+esc(when(snap.generated_at))+'</div>'+repoRows+'<div class="reviewnote">'+esc(data.error||data.note||'No additional sync notes.')+'</div></div>';
   stamp.textContent='Snapshot checked '+new Date(snap.generated_at).toLocaleTimeString();
