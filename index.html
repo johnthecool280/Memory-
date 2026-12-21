@@ -42,6 +42,10 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.reviewlive{margin:0 0 16p
   <div class="opsgrid" id="opsstats"><div class="opscard"><strong>—</strong><span>Active tasks</span></div><div class="opscard"><strong>—</strong><span>Open handoffs</span></div><div class="opscard"><strong>—</strong><span>Blocked / waiting</span></div></div>
   <div class="opslist" id="opslist"><div class="opsempty">Loading ownership, handoffs and verification…</div></div>
  </section>
+ <section class="reviewlive" id="syncpanel" aria-live="polite">
+  <div class="reviewlivehead"><div><div class="eyebrow">GITHUB AUTOMATION</div><h2>REPOSITORY SYNC &amp; DEPLOYMENT HEALTH</h2></div><span class="sub" id="syncupdated">Waiting for sync evidence…</span></div>
+  <div id="syncbody" class="reviewbody"><div class="reviewmain"><div class="reviewstate"><i class="dot"></i><span>Checking sync status…</span></div><div class="reviewnote">Sync time, latest checks, commits and deployments will appear here.</div></div></div>
+ </section>
  <section class="board" id="board"><section class="column"><div class="colhead"><h2>Backlog</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>To Do</h2><span class="count">1</span></div><article class="task"><div class="tasktitle">MEM-006 — Make over for DUN MP3</div><div class="meta"><span class="pill">Project Manager</span><span class="pill p-high">medium</span></div><div class="links"></div></article></section><section class="column"><div class="colhead"><h2>In Progress</h2><span class="count">1</span></div><article class="task"><div class="tasktitle">MEM-003 — Record the first verified DUN project status</div><div class="meta"><span class="pill">Testing Specialist</span><span class="pill p-high">high</span></div><div class="links"><a href="https://github.com/johnthecool280/Memory-/issues/2">Issue #2 ↗</a></div></article></section><section class="column"><div class="colhead"><h2>Review</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>Integration</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>Final Testing</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>Failed · Return to PM</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>Blocked</h2><span class="count">0</span></div><div class="empty">Nothing here right now</div></section><section class="column"><div class="colhead"><h2>Done</h2><span class="count">5</span></div><article class="task"><div class="tasktitle">MEM-000 — Create the MEMORY repository foundation</div><div class="meta"><span class="pill">Project Manager</span><span class="pill p-high">high</span></div><div class="links"></div></article><article class="task"><div class="tasktitle">MEM-001 — Confirm the MEMORY repository structure</div><div class="meta"><span class="pill">Project Manager</span><span class="pill p-high">high</span></div><div class="links"><a href="https://github.com/johnthecool280/Memory-/issues/1">Issue #1 ↗</a></div></article><article class="task"><div class="tasktitle">MEM-002 — Establish the specialist handoff template</div><div class="meta"><span class="pill">Project Manager</span><span class="pill p-high">high</span></div><div class="links"></div></article><article class="task"><div class="tasktitle">MEM-004 — Maintain structured task data and keep the board synchronized</div><div class="meta"><span class="pill">Project Manager</span><span class="pill p-high">high</span></div><div class="links"><a href="https://github.com/johnthecool280/Memory-/issues/3">Issue #3 ↗</a></div></article><article class="task"><div class="tasktitle">MEM-005 — Verify automated task validation in GitHub Actions</div><div class="meta"><span class="pill">Testing Specialist</span><span class="pill p-high">high</span></div><div class="links"><a href="https://github.com/johnthecool280/Memory-/issues/4">Issue #4 ↗</a></div></article></section></section>
 
  <section class="workshop">
@@ -104,6 +108,31 @@ function renderOps(tasks){
  document.getElementById("opsupdated").textContent="Derived from tasks.json · "+new Date().toLocaleTimeString();
 }
 
+async function loadSyncStatus(){
+ const body=document.getElementById('syncbody'),stamp=document.getElementById('syncupdated');
+ try{
+  const data=await get('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/sync-status.json?cache='+Date.now());
+  const checked=data.checked_at?new Date(data.checked_at):null;
+  const valid=checked&&!Number.isNaN(checked.getTime());
+  const stale=valid?(Date.now()-checked.getTime()>30*60*1000):true;
+  const ok=data.status==='success'&&!stale;
+  const tone=ok?'var(--green)':'var(--yellow)';
+  const repos=data.repositories||{};
+  const when=v=>v?new Date(v).toLocaleString():'Not recorded';
+  const repoRows=Object.entries(repos).map(([name,info])=>{
+   const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};
+   const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';
+   return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>';
+  }).join('');
+  const issues=Array.isArray(data.issue_updates)?data.issue_updates.length:0;
+  const changes=Array.isArray(data.changes)?data.changes.length:0;
+  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:'+tone+'"><i class="dot"></i><span>'+esc(ok?'SYNC HEALTHY':(data.status==='degraded'?'SYNC DEGRADED':'SYNC STALE'))+'</span></div><div class="reviewmeta"><span>Last successful sync: '+esc(valid?checked.toLocaleString():'Not recorded')+'</span><span>Cadence: every '+esc(data.cadence_minutes||15)+' minutes</span><span>Active tasks: '+esc(data.active_task_count??'—')+'</span><span>Archived history: '+esc(data.archived_task_count??'—')+'</span></div><div class="reviewnote">'+esc(data.error||data.note||'No additional sync notes.')+'</div>'+repoRows+'<div class="reviewnote">Last run recorded '+changes+' task changes and '+issues+' issue updates.</div></div>';
+  stamp.textContent=valid?'Checked '+checked.toLocaleTimeString():'No sync timestamp';
+ }catch(e){
+  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:var(--yellow)"><i class="dot"></i><span>SYNC STATUS UNAVAILABLE</span></div><div class="reviewnote">Could not load sync-status.json. GitHub activity is not being presented as freshly synchronized.</div></div>';
+  stamp.textContent='Could not refresh';
+ }
+}
 async function loadReviewStatus(){
  const body=document.getElementById("reviewbody"),stamp=document.getElementById("reviewupdated");
  try{
@@ -182,7 +211,7 @@ async function loadActivity(){
 
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);
 document.getElementById("refresh").addEventListener("click",load);
-load();loadActivity();loadReviewStatus();setInterval(load,300000);setInterval(loadActivity,300000);setInterval(loadReviewStatus,60000);
+load();loadActivity();loadReviewStatus();loadSyncStatus();setInterval(load,300000);setInterval(loadActivity,300000);setInterval(loadReviewStatus,60000);setInterval(loadSyncStatus,60000);
 
 /* ---- 3D room intro preview ---- */
 (function(){
