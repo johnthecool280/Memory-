@@ -80,12 +80,12 @@ def sync():
         if ref: prs[t["id"]]=api(f"/repos/{ref[0]}/pulls/{ref[1]}")
     sources={}
     for repo in (BOARD_REPO,APP_REPO):
-        commits=api(f"/repos/{repo}/commits?per_page=1")
+        commits=api(f"/repos/{repo}/commits?per_page=30")
         runs=api(f"/repos/{repo}/actions/runs?per_page=30").get("workflow_runs",[])
         if not commits: raise RuntimeError("No commit data returned for "+repo)
         checks=[r for r in runs if any(x in (r.get("name","")+" "+r.get("path","")).lower() for x in ("validate","test"))]
         deploys=[r for r in runs if any(x in (r.get("name","")+" "+r.get("path","")).lower() for x in ("deploy","pages"))]
-        c=commits[0]; cm=c.get("commit",{})
+        c=next((x for x in commits if not str(x.get("commit",{}).get("message","")).startswith(("chore: sync dashboard with GitHub activity","chore: report degraded GitHub sync"))),commits[0]); cm=c.get("commit",{})
         sources[repo]={"latest_commit":{"sha":c.get("sha"),"url":c.get("html_url"),"timestamp":cm.get("committer",{}).get("date") or cm.get("author",{}).get("date")},"latest_check":run_summary(checks[0] if checks else None),"latest_deployment":run_summary(deploys[0] if deploys else None)}
     kept=[]; close=[]; changes=[]
     for t in tasks:
