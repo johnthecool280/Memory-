@@ -127,8 +127,8 @@ async function loadSyncStatus(){
  try{
   const [data,snap]=await Promise.all([get('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/sync-status.json?v='+Date.now()),dashboardData()]);
   const runs=(snap.repositories[OWNER+'/'+REPO]?.workflow_runs||[]).filter(r=>(r.path||"").includes("sync-github")||(r.name||"").toLowerCase().includes("sync"));
-  const latest=runs.find(r=>r.status==="completed")||null,valid=data.status==="success"&&data.checked_at&&!Number.isNaN(new Date(data.checked_at).getTime());
-  const lastSuccess=valid?new Date(data.checked_at):null,stale=!valid||Date.now()-lastSuccess.getTime()>30*60*1000||snapshotAge(snap)==="stale";
+  const latest=runs.find(r=>r.status==="completed")||null,valid=data.status==="success"&&snap.generated_at&&!Number.isNaN(new Date(snap.generated_at).getTime());
+  const lastSuccess=valid?new Date(snap.generated_at):null,stale=!valid||Date.now()-lastSuccess.getTime()>30*60*1000||snapshotAge(snap)==="stale";
   const ok=valid&&!stale,tone=ok?'var(--green)':'var(--yellow)',repos=data.repositories||{};
   const when=v=>v?new Date(v).toLocaleString():'Not recorded';
   const repoRows=Object.entries(repos).map(([name,info])=>{const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+(v.sha?' · '+String(v.sha).slice(0,7):'')+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>'}).join('');
