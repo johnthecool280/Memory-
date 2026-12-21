@@ -17,6 +17,9 @@ on:
       - "KANBAN.md"
       - "scripts/validate_tasks.py"
       - "scripts/test_validator.py"
+      - "scripts/sync_github.py"
+      - "scripts/test_github_sync.py"
+      - ".github/workflows/sync-github.yml"
       - ".github/workflows/validate-memory.yml"
 
 permissions:
