@@ -30,8 +30,9 @@
 - Local command: `python scripts/test_github_sync.py`
 - Result: **PASS — 5 tests** covering merged PR/final-test gating, completed-task archival and linked issue closure, fail-closed API errors, closed-unmerged behavior, and repeat-run idempotency.
 - Local syntax check: `python -m py_compile scripts/sync_github.py scripts/test_github_sync.py` — **PASS**.
+- Dashboard JavaScript syntax: **PASS** via `scripts/test_dashboard_js.py` (Node.js `--check` on every inline script block).
 - Task/Kanban structural check through GitHub file reads: **PASS — 14 unique task IDs and 14 unique board entries; no missing or extra IDs**.
-- GitHub Actions PR validation: **PASS** on commit `704bf9328297b78369c05e034016d3f0d179f5d5` (run [#50702077367](https://github.com/johnthecool280/Memory-/actions/runs/50702077367)). The sync safety/idempotency tests, validator self-tests, and real task/Kanban validation all passed.
+- GitHub Actions PR validation: **PASS** on commit `b0541b73e807e45d6275317e356098b4204dd9c6` (run [#50702260939](https://github.com/johnthecool280/Memory-/actions/runs/50702260939)). Dashboard JavaScript syntax, sync safety/idempotency tests, validator self-tests, and real task/Kanban validation all passed.
 - Live scheduled sync: **NOT RUN** (workflow is on an unmerged branch).
 - Dashboard deployment / live iPhone verification: **NOT RUN**. Pages deployment is intentionally manual.
 
