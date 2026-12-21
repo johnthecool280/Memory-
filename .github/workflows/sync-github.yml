@@ -35,3 +35,11 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_API_URL: ${{ github.api_url }}
         run: python scripts/sync_github.py
+      - name: Refresh generated board files (CHANGELOG, START_HERE, KANBAN)
+        continue-on-error: true
+        run: |
+          python scripts/build_board.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md START_HERE.md KANBAN.md
+          git diff --cached --quiet || { git commit -m "chore: refresh generated board files" && git push; }

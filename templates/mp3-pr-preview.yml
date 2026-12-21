@@ -1,0 +1,25 @@
+# NOT INSTALLED. Template for a preview link on every DUN (Mp3) pull request.
+# Read docs/MP3_PR_PREVIEWS.md first: it needs a GitHub Pages setting changed in the Mp3 repository.
+# To install: copy this file to .github/workflows/pr-preview.yml in johnthecool280/Mp3.
+name: DUN pull request preview
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency: preview-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: .
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview

@@ -40,7 +40,9 @@ This file is the entry point for any AI assistant, coding tool, or person contri
 - Do not claim work that has not started.
 - When work is ready, move it to `review` and add a handoff report.
 - Integration and Final Testing are separate gates; do not skip them when required.
-- Keep `KANBAN.md` synchronized with `tasks.json`.
+- Keep `KANBAN.md` synchronized with `tasks.json` by running `python scripts/build_board.py`, not by hand.
+- Record each change as one small file in `changelog/` named `YYYY-MM-DD-short-name.md` (one or more `- ` bullets). Do not edit `CHANGELOG.md` or `START_HERE.md`: they are generated and the 15-minute sync refreshes them. In a pull request, commit only `tasks.json`, `KANBAN.md` and the new `changelog/` file, so two pull requests never conflict on the same lines.
+- Read `START_HERE.md` first for a short snapshot of the active board.
 
 ## Required task fields
 Every task must have:
