@@ -19,7 +19,7 @@
 - Branch: `bug-library-overlap`
 - PR: https://github.com/johnthecool280/Mp3/pull/3
 - Changed paths: `index.html`, `sw.js`
-- Latest app commit: `c1261678dce6bef67432d27fe79a9bbd1727bbd8`
+- Latest app commit: `ad364830e54e9c22cff518a5e3d00d0e658e26df`
 
 ## Checks and evidence
 - Existing headless Chromium 414x896 synthetic-touch evidence from the earlier pager-fix commit showed the overlap reproduced on main and fixed on the branch, with no page errors. That run predates the new Library/intro guard and is not claimed as a test of the latest commit.
