@@ -68,7 +68,7 @@ def kanban(old, tasks, archived_count):
     out += ["## Working rules","- Update tasks.json and this board together.","- Use GitHub Issues for task discussion, ownership notes, and handoffs.","- Use pull requests for proposed repository changes; link the PR from the task.","- Do not mark a task Done if it requires Final Testing without a linked PASS report.","- AI roles are a coordination model, not proof that separate agents are running."]
     return "\n".join(out).rstrip()+"\n"
 
-def sync():
+def sync(validate=False):
     checked=now(); data=json.loads(TASKS.read_text()); tasks=data.get("tasks",[])
     archive_data=json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else {"schema_version":"1.0","archived_tasks":[]}
     archived=archive_data.setdefault("archived_tasks",[])
@@ -108,6 +108,13 @@ def sync():
             archived.append(t); changes.append(t["id"]+": archived from active board")
             if t.get("issue_number"): close.append((t["issue_number"],t["id"]))
         else: kept.append(t)
+    data["tasks"]=kept; archive_data["archived_tasks"]=archived
+    if len(archived)!=archived_before: archive_data["updated_at"]=checked
+    TASKS.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
+    ARCHIVE.parent.mkdir(parents=True,exist_ok=True); ARCHIVE.write_text(json.dumps(archive_data,indent=2,ensure_ascii=False)+"\n")
+    BOARD.write_text(kanban(BOARD.read_text(),kept,len(archived)))
+    # Validate the generated task/board files before closing any linked GitHub issues.
+    if validate: subprocess.run([sys.executable,str(ROOT/"scripts"/"validate_tasks.py")],check=True)
     issue_updates=[]
     for number,tid in close:
         issue=api(f"/repos/{BOARD_REPO}/issues/{number}")
@@ -116,11 +123,6 @@ def sync():
             action="closed"
         else: action="already_closed"
         issue_updates.append({"number":number,"task_id":tid,"action":action})
-    data["tasks"]=kept; archive_data["archived_tasks"]=archived
-    if len(archived)!=archived_before: archive_data["updated_at"]=checked
-    TASKS.write_text(json.dumps(data,indent=2,ensure_ascii=False)+"\n")
-    ARCHIVE.parent.mkdir(parents=True,exist_ok=True); ARCHIVE.write_text(json.dumps(archive_data,indent=2,ensure_ascii=False)+"\n")
-    BOARD.write_text(kanban(BOARD.read_text(),kept,len(archived)))
     result={"status":"success","checked_at":checked,"cadence_minutes":15,"active_task_count":len(kept),"archived_task_count":len(archived),"changes":changes,"issue_updates":issue_updates,"repositories":sources,"note":"Merged PRs are not Final Testing PASS. Tasks with a final-test gate stay active until a PASS report is recorded."}
     if STATUS.exists():
         previous=json.loads(STATUS.read_text())
@@ -138,10 +140,12 @@ def commit(paths):
 
 def main():
     try:
-        result=sync(); print(json.dumps(result,indent=2))
-        if os.getenv("GITHUB_ACTIONS")=="true":
-            for test in ("test_github_sync.py","test_validator.py","validate_tasks.py"):
+        in_actions=os.getenv("GITHUB_ACTIONS")=="true"
+        if in_actions:
+            for test in ("test_github_sync.py","test_validator.py"):
                 subprocess.run([sys.executable,str(ROOT/"scripts"/test)],check=True)
+        result=sync(validate=in_actions); print(json.dumps(result,indent=2))
+        if in_actions:
             commit(["tasks.json","KANBAN.md","archive/tasks-archive.json","sync-status.json"])
         return 0
     except Exception as exc:
