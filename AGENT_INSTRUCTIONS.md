@@ -28,6 +28,13 @@ This file is the entry point for any AI assistant, coding tool, or person contri
 - Use a task-specific branch and submit repository changes through a pull request when the repository/tooling supports it. If direct-to-main is the only available path, state that limitation and keep the diff narrowly scoped. Use `.github/pull_request_template.md` and include the task ID, linked Issue, changed paths, verification evidence, and handoff report.
 - A pull request is proposed work, not proof that the task passed Final Testing. Review and test it before marking the task done.
 
+## Automated GitHub synchronization
+- The scheduled sync checks linked PR lifecycle every 15 minutes after activation.
+- A merged PR moves a task requiring Final Testing to `final_testing` unless a recorded PASS report exists.
+- Tasks satisfying their completion gate are archived at `archive/tasks-archive.json` and removed from active task views; linked task Issues may be closed as completed.
+- API read failures must fail closed. Never archive or close issues using incomplete GitHub data.
+- Dashboard deployment is manual and requires owner authorization.
+
 ## Claiming and updating a task
 - A task is claimed by changing its status to `in_progress` and recording the responsible person/tool and a short work note.
 - Do not claim work that has not started.
