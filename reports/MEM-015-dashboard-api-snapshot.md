@@ -13,7 +13,7 @@ The dashboard repeatedly calls GitHub REST endpoints from each visitor's browser
 - The dashboard displays snapshot freshness and unavailable states.
 
 ## Verification
-Pending GitHub Actions results for the candidate branch. JavaScript syntax and sync unit tests are included in the repository validation workflow. Real-iPhone verification is NOT RUN.
+GitHub Actions validation run #50707690446 passed on commit `213a6b74335d3baccc3bb22611bd0749b1da3918`: dashboard JavaScript syntax, GitHub sync safety/idempotency tests, validator fixtures, and real `tasks.json`/`KANBAN.md` validation. A final small freshness adjustment was made after that run and is awaiting its own validation. Real-iPhone verification is NOT RUN.
 
 ## Release gate
 No merge or deployment is authorized by this task. Owner review is required after checks complete.
