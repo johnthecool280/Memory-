@@ -35,147 +35,6 @@
   },
   "tasks": [
     {
-      "id": "MEM-000",
-      "title": "Create the MEMORY repository foundation",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Core repository documentation and workflow exist."
-      ],
-      "evidence": [
-        "README.md",
-        "PROJECT_MEMORY.md",
-        "SPECIALISTS.md",
-        "KANBAN.md"
-      ]
-    },
-    {
-      "id": "MEM-001",
-      "title": "Confirm the MEMORY repository structure",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Core documentation files and folders are present and linked from README.md."
-      ],
-      "evidence": [
-        "reports/MEM-001-structure-audit.md"
-      ],
-      "issue_number": 1,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/1",
-      "work_note": "Repository structure and README links audited on 2026-12-20; all required paths and links resolved."
-    },
-    {
-      "id": "MEM-002",
-      "title": "Establish the specialist handoff template",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Reusable handoff template exists under reports/templates/."
-      ],
-      "evidence": [
-        "reports/templates/HANDOFF.md"
-      ]
-    },
-    {
-      "id": "MEM-003",
-      "title": "Record the first verified DUN project status",
-      "owner": "Testing Specialist",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Current app state is checked against the DUN app repository.",
-        "A dated report records verified facts only."
-      ],
-      "evidence": [
-        "reports/MEM-003-dun-status-verification.md",
-        "https://github.com/johnthecool280/Memory-/actions/runs/50568360400"
-      ],
-      "dependencies": [
-        "MEM-001"
-      ],
-      "issue_number": 2,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/2",
-      "work_note": "Read-only source audit completed and documented in reports/MEM-003-dun-status-verification.md. Automated final task-board validation passed on commit e127acefa83d2e356f6c74026cb1cb9a05f59c33 (Actions run 50568360400); GitHub Pages deployment also succeeded (run 50568358489). Live iPhone/browser behavior remains explicitly untested. This is a read-only documentation/source audit, not a user-facing feature release; its acceptance criteria are the source review and dated report, so a DUN device-level Final Testing gate is not applicable."
-    },
-    {
-      "id": "MEM-004",
-      "title": "Maintain structured task data and keep the board synchronized",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "tasks.json is the machine-readable source of task status and metadata.",
-        "KANBAN.md contains every task exactly once under the matching status heading.",
-        "The live dashboard loads task cards from tasks.json.",
-        "GitHub Actions validates task structure and Kanban synchronization when either task data or the board changes.",
-        "Available GitHub Issue and pull-request references are recorded in task metadata."
-      ],
-      "evidence": [
-        "tasks.json",
-        "KANBAN.md",
-        "index.html",
-        "scripts/validate_tasks.py",
-        ".github/workflows/validate-memory.yml",
-        "reports/MEM-004-sync-validation.md"
-      ],
-      "issue_number": 3,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/3"
-    },
-    {
-      "id": "MEM-005",
-      "title": "Verify automated task validation in GitHub Actions",
-      "owner": "Testing Specialist",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "The GitHub Actions workflow runs on a task-data change.",
-        "The validation script completes successfully on valid task data.",
-        "A test confirms invalid task data causes a failing check."
-      ],
-      "evidence": [
-        "scripts/test_validator.py",
-        "scripts/validate_tasks.py",
-        ".github/workflows/validate-memory.yml",
-        "reports/MEM-005-validator-verification.md",
-        "https://github.com/johnthecool280/Memory-/actions/runs/50559437296"
-      ],
-      "dependencies": [
-        "MEM-004"
-      ],
-      "issue_number": 4,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/4"
-    },
-    {
-      "id": "MEM-006",
-      "title": "Make over for DUN MP3",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "medium",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Review the current DUN app before proposing visual changes.",
-        "Agree the makeover scope and visual direction with the user before implementation.",
-        "Record the approved scope and split implementation into separately tracked work."
-      ],
-      "evidence": [
-        "User-approved scope recorded in the MEM-006 work_note.",
-        "MEM-011 — TikTok mode layout implementation handoff and pull request."
-      ],
-      "dependencies": [
-        "MEM-003"
-      ],
-      "work_note": "Completed as the scope-and-approval task on 2026-12-20. The user approved a TikTok-mode-only layout change: move the vinyl, its name and title to the middle; do not add or delete anything. Implementation and device verification remain in the linked child tasks MEM-008 and MEM-011; completing this parent activates those tasks and does not claim their implementation/testing is finished."
-    },
-    {
       "id": "MEM-007",
       "title": "3D room intro for DUN content mode",
       "owner": "Coding Specialist",
@@ -201,7 +60,7 @@
       "id": "MEM-008",
       "title": "TikTok mode: centre and lower the vinyl, hide .mp3 in the title",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "medium",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -218,54 +77,17 @@
         "MEM-006"
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
-      "work_note": "Mp3 pull request #1 was merged by the owner. Checked in a headless phone-sized browser only; still needs a real iPhone check before Final Testing."
-    },
-    {
-      "id": "MEM-009",
-      "title": "Upgrade shared development workflow with OVERDRIVE protocol",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "A documented OVERDRIVE protocol defines context review, decomposition, safe parallel work, implementation, verification, adversarial review, integration, and transparent closeout.",
-        "AI operating and specialist instructions link to and enforce the same protocol without claiming independent agents are running.",
-        "Pull request template and README explain the shared workflow and required evidence.",
-        "Task board and changelog record the workflow upgrade."
-      ],
-      "evidence": [
-        "OVERDRIVE.md",
-        "reports/MEM-009-overdrive-workflow.md"
-      ],
-      "work_note": "Implemented shared OVERDRIVE workflow protocol and synchronized operating instructions, specialist guidance, README, PR template, board, and changelog."
-    },
-    {
-      "id": "MEM-010",
-      "title": "Add OVERDRIVE development status and handoff visibility to dashboard",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "high",
-      "requires_final_test": false,
-      "acceptance_criteria": [
-        "Dashboard shows active task count, handoff-stage count, and blocked or dependency-waiting count from tasks.json.",
-        "Each active task shows its owner, workflow stage, dependency state, verification requirement, and available issue, pull request, or evidence links.",
-        "Dashboard labels are derived from task metadata and do not imply live AI activity or unverified test passes.",
-        "Mobile layout remains readable and existing task board, activity monitor, and 3D preview remain intact."
-      ],
-      "evidence": [
-        "index.html",
-        "reports/MEM-010-dashboard-operations-panel.md",
-        "Owner-provided iPhone screen recording reviewed 2026-12-20",
-        "https://github.com/johnthecool280/Memory-/actions/runs/50695913914",
-        "https://github.com/johnthecool280/Memory-/actions/runs/50695912887"
-      ],
-      "work_note": "Approved by the owner on 2026-12-20 after review of the iPhone screen recording. Dashboard panel, task cards, Kanban sections, recent activity, and 3D preview were visibly present without an obvious mobile layout break. MEMORY task validator and GitHub Pages deployment both passed on main commit 8fbfd3192a270fc644e69eace242fa04a76940da. Intermittent GitHub API 403 responses remain a known, non-blocking limitation affecting some GitHub extras; the task board remains visible. No 403 remediation was included in this task."
+      "work_note": "Mp3 pull request #1 was merged by the owner. Checked in a headless phone-sized browser only; still needs a real iPhone check before Final Testing.",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-20T05:10:14Z",
+      "github_pr_merged_at": "2026-12-20T05:10:13Z",
+      "github_merge_commit": "1b3b22e324d431de16dbb4b6911c6f81c68a5695"
     },
     {
       "id": "MEM-011",
       "title": "TikTok mode: move the vinyl, name and title to the middle of the screen",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "medium",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -283,7 +105,11 @@
         "MEM-006"
       ],
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/2",
-      "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone."
+      "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone.",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T00:16:47Z",
+      "github_pr_merged_at": "2026-12-21T00:16:47Z",
+      "github_merge_commit": "31bd829ed359e29778d626ee15aaad54467998d6"
     },
     {
       "id": "MEM-012",
@@ -308,7 +134,7 @@
       "id": "MEM-014",
       "title": "Automate GitHub status sync and dashboard freshness",
       "owner": "Project Manager",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -331,7 +157,11 @@
       "issue_number": 18,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/18",
       "work_note": "Implementation submitted in MEMORY PR #19. GitHub Actions run 50702260939 passed dashboard JavaScript syntax, sync safety/idempotency tests, validator self-tests, and task/Kanban validation on commit b0541b73e807e45d6275317e356098b4204dd9c6. Scheduled sync has not run because the PR is unmerged. Dashboard deployment remains manual and has not been run.",
-      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/19"
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/19",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T00:46:24Z",
+      "github_pr_merged_at": "2026-12-21T00:46:24Z",
+      "github_merge_commit": "903fadf20e454f314665b90dce088e13d89d8557"
     }
   ]
 }
