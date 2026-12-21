@@ -73,14 +73,28 @@ main{max-width:1200px;margin:auto;padding:0 14px 40px}.reviewlive{margin:0 0 16p
  <div class="foot">Task ownership and handoff states are derived from tasks.json; they do not indicate that an AI is actively working. Auto-refreshes about every five minutes. Public GitHub data only. This dashboard displays progress and can merge pull requests only when the owner saves a token in their own browser; it does not launch AI agents or execute tasks by itself.<br><span id="error" class="error"></span></div>
 </main>
 <script>
-const OWNER="johnthecool280",REPO="Memory-",BASE="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const OWNER="johnthecool280",REPO="Memory-";
 const columns=[
  ["backlog","Backlog"],["todo","To Do"],["in_progress","In Progress"],
  ["review","Review"],["integration","Integration"],["final_testing","Final Testing"],
  ["failed","Failed · Return to PM"],["blocked","Blocked"],["done","Done"]
 ];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function get(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{cache:"no-store",signal:controller.signal,headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error("GitHub request "+r.status+" for "+url);return await r.json()}catch(e){if(e.name==="AbortError")throw new Error("GitHub did not respond within 12 seconds. Check connection or API access.");throw e}finally{clearTimeout(timer)}}
+async function get(url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(url,{cache:"no-store",signal:controller.signal,headers:{Accept:"application/json"}});if(!r.ok)throw new Error("Request "+r.status+" for "+url);return await r.json()}catch(e){if(e.name==="AbortError")throw new Error("Dashboard data did not respond within 12 seconds. Check your connection.");throw e}finally{clearTimeout(timer)}}
+const SNAPSHOT_URL="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/dashboard-data.json";
+let dashboardCache=null,dashboardCacheAt=0,dashboardRequest=null;
+async function dashboardData(){
+ if(dashboardCache&&Date.now()-dashboardCacheAt<30000)return dashboardCache;
+ if(dashboardRequest)return dashboardRequest;
+ dashboardRequest=(async()=>{try{
+  const data=await get(SNAPSHOT_URL+"?v="+Date.now());
+  if(!data||!data.generated_at||!Array.isArray(data.issues)||!Array.isArray(data.pull_requests)||!data.repositories)throw new Error("Dashboard snapshot is missing required data.");
+  dashboardCache=data;dashboardCacheAt=Date.now();return data;
+ }finally{dashboardRequest=null}})();
+ return dashboardRequest;
+}
+function snapshotAge(data){const age=Date.now()-new Date(data.generated_at).getTime();return !Number.isFinite(age)||age>Number(data.stale_after_minutes||30)*60000?"stale":"fresh"}
+
 function card(t){const num=t.issue_number;return '<article class="task"><div class="tasktitle">'+esc(t.id)+" — "+esc(t.title)+'</div><div class="meta"><span class="pill">'+esc(t.owner)+'</span><span class="pill p-high">'+esc(t.priority)+'</span></div>'+(t.work_note?'<div class="note">'+esc(String(t.work_note).slice(0,240))+'</div>':'')+'<div class="links">'+(num?'<a href="https://github.com/'+OWNER+'/'+REPO+'/issues/'+num+'">Issue #'+num+' ↗</a>':'')+(t.pull_request_url?'<a href="'+esc(t.pull_request_url)+'">Pull request ↗</a>':'')+'</div></article>'}
 function stat(n,label){return '<div class="stat"><strong>'+n+'</strong><span>'+label+'</span></div>'}
 function renderOps(tasks){
@@ -111,35 +125,20 @@ function renderOps(tasks){
 async function loadSyncStatus(){
  const body=document.getElementById('syncbody'),stamp=document.getElementById('syncupdated');
  try{
-  const results=await Promise.all([
-   get('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/sync-status.json?cache='+Date.now()),
-   get(BASE+'/actions/workflows/sync-github.yml/runs?per_page=10')
-  ]);
-  const data=results[0],runs=results[1].workflow_runs||[];
-  const latest=runs[0]||null,success=runs.find(r=>r.status==='completed'&&r.conclusion==='success')||null;
-  const lastSuccess=success?new Date(success.updated_at||success.created_at):null;
-  const valid=lastSuccess&&!Number.isNaN(lastSuccess.getTime());
-  const stale=!valid||Date.now()-lastSuccess.getTime()>30*60*1000;
-  const latestFailed=latest&&latest.status==='completed'&&latest.conclusion!=='success';
-  const running=latest&&latest.status!=='completed';
-  const ok=valid&&!stale&&!latestFailed&&!running;
-  const tone=ok?'var(--green)':'var(--yellow)';
-  const repos=data.repositories||{};
+  const [data,snap]=await Promise.all([get('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/sync-status.json?v='+Date.now()),dashboardData()]);
+  const runs=(snap.repositories[OWNER+'/'+REPO]?.workflow_runs||[]).filter(r=>(r.path||"").includes("sync-github")||(r.name||"").toLowerCase().includes("sync"));
+  const latest=runs.find(r=>r.status==="completed")||null,valid=data.status==="success"&&snap.generated_at&&!Number.isNaN(new Date(snap.generated_at).getTime());
+  const lastSuccess=valid?new Date(snap.generated_at):null,stale=!valid||Date.now()-lastSuccess.getTime()>30*60*1000||snapshotAge(snap)==="stale";
+  const ok=valid&&!stale,tone=ok?'var(--green)':'var(--yellow)',repos=data.repositories||{};
   const when=v=>v?new Date(v).toLocaleString():'Not recorded';
-  const repoRows=Object.entries(repos).map(([name,info])=>{
-   const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};
-   const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+(v.sha?' · '+String(v.sha).slice(0,7):'')+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';
-   return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>';
-  }).join('');
-  const label=running?'SYNC RUNNING':latestFailed?'SYNC DEGRADED':ok?'SYNC HEALTHY':'SYNC STALE';
-  const detail=latest?('Latest run: '+esc(latest.status)+(latest.conclusion?' · '+esc(latest.conclusion):'')+' · '+esc(when(latest.updated_at||latest.created_at))):'No sync workflow run recorded yet.';
-  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:'+tone+'"><i class="dot"></i><span>'+label+'</span></div><div class="reviewmeta"><span>Last successful sync: '+esc(valid?lastSuccess.toLocaleString():'Not recorded')+'</span><span>Schedule: every '+esc(data.cadence_minutes||15)+' minutes</span><span>Active tasks: '+esc(data.active_task_count??'—')+'</span><span>Archived history: '+esc(data.archived_task_count??'—')+'</span></div><div class="reviewnote">'+detail+'</div><div class="reviewnote">Metadata snapshot: '+esc(when(data.checked_at))+'</div>'+repoRows+'<div class="reviewnote">'+esc(data.error||data.note||'No additional sync notes.')+'</div></div>';
-  stamp.textContent=latest?'Workflow checked '+new Date(latest.updated_at||latest.created_at).toLocaleTimeString():'No workflow run';
- }catch(e){
-  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:var(--yellow)"><i class="dot"></i><span>SYNC STATUS UNAVAILABLE</span></div><div class="reviewnote">Could not load sync evidence. GitHub activity is not being presented as freshly synchronized.</div></div>';
-  stamp.textContent='Could not refresh';
- }
+  const repoRows=Object.entries(repos).map(([name,info])=>{const commit=info.latest_commit||{},check=info.latest_check||{},deploy=info.latest_deployment||{};const run=v=>v?(String(v.conclusion||v.status||'unknown').toUpperCase()+(v.sha?' · '+String(v.sha).slice(0,7):'')+' · '+when(v.updated_at||v.created_at)+(v.url?' · <a href="'+esc(v.url)+'" target="_blank" rel="noopener">open ↗</a>':'')):'Not recorded';return '<div class="reviewnote"><strong>'+esc(name)+'</strong> · Commit '+esc(String(commit.sha||'—').slice(0,7))+' · '+esc(when(commit.timestamp))+'<br>Latest automated check: '+run(check)+'<br>Latest deployment: '+run(deploy)+'</div>'}).join('');
+  const label=data.status==="degraded"?'SYNC DEGRADED':ok?'SYNC HEALTHY':'SYNC STALE';
+  const detail=latest?('Latest run: '+esc(latest.status)+(latest.conclusion?' · '+esc(latest.conclusion):'')+' · '+esc(when(latest.updated_at||latest.created_at))):'Workflow run details are in the latest snapshot.';
+  body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:'+tone+'"><i class="dot"></i><span>'+label+'</span></div><div class="reviewmeta"><span>Last successful sync: '+esc(valid?lastSuccess.toLocaleString():'Not recorded')+'</span><span>Schedule: every '+esc(data.cadence_minutes||15)+' minutes</span><span>Active tasks: '+esc(data.active_task_count??'—')+'</span><span>Archived history: '+esc(data.archived_task_count??'—')+'</span></div><div class="reviewnote">'+detail+'</div><div class="reviewnote">Snapshot generated: '+esc(when(snap.generated_at))+'</div>'+repoRows+'<div class="reviewnote">'+esc(data.error||data.note||'No additional sync notes.')+'</div></div>';
+  stamp.textContent='Snapshot checked '+new Date(snap.generated_at).toLocaleTimeString();
+ }catch(e){body.innerHTML='<div class="reviewmain"><div class="reviewstate" style="color:var(--yellow)"><i class="dot"></i><span>STATUS UNAVAILABLE</span></div><div class="reviewnote">Could not load sync snapshot: '+esc(e.message)+'</div></div>';stamp.textContent='Could not refresh'}
 }
+
 async function loadReviewStatus(){
  const body=document.getElementById("reviewbody"),stamp=document.getElementById("reviewupdated");
  try{
@@ -175,45 +174,28 @@ async function load(){
   return;
  }
  try{
-  const [issues,prs]=await Promise.all([
-   get(BASE+"/issues?state=open&per_page=50&sort=updated"),
-   get(BASE+"/pulls?state=open&per_page=50&sort=updated")
-  ]);
-  document.getElementById("stats").innerHTML=stat(document.querySelectorAll(".task").length,"Tracked tasks")+stat(document.querySelectorAll("#board .column")[2]?.querySelector(".count")?.textContent||"0","In progress")+stat(issues.filter(x=>!x.pull_request).length,"Open issues")+stat(prs.length,"Open pull requests");
-  document.getElementById("issues").innerHTML=issues.filter(x=>!x.pull_request).slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · updated '+new Date(x.updated_at).toLocaleString()+'</div></div>').join("")||'<div class="empty">No open issues</div>';
-  document.getElementById("prs").innerHTML=prs.slice(0,6).map(x=>'<div class="item"><a href="'+x.html_url+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · '+esc(x.head.ref)+(x.draft?' · draft':'')+'</div><div class="pract"><button type="button" class="mergebtn" data-n="'+x.number+'" data-t="'+esc(x.title)+'">Approve &amp; merge</button><span class="prmsg" id="prmsg'+x.number+'"></span></div></div>').join("")||'<div class="empty">No open pull requests</div>';
+  const snap=await dashboardData(),issues=snap.issues,prs=snap.pull_requests,stale=snapshotAge(snap)==="stale";
+  document.getElementById("stats").innerHTML=stat(document.querySelectorAll(".task").length,"Tracked tasks")+stat(document.querySelectorAll("#board .column")[2]?.querySelector(".count")?.textContent||"0","In progress")+stat(issues.length,"Open issues")+stat(prs.length,"Open pull requests");
+  document.getElementById("issues").innerHTML=issues.slice(0,6).map(x=>'<div class="item"><a href="'+esc(x.html_url)+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · updated '+new Date(x.updated_at).toLocaleString()+'</div></div>').join("")||'<div class="empty">No open issues</div>';
+  document.getElementById("prs").innerHTML=prs.slice(0,6).map(x=>'<div class="item"><a href="'+esc(x.html_url)+'">'+esc(x.title)+'</a><div class="sub">#'+x.number+' · '+esc(x.head?.ref||"")+(x.draft?' · draft':'')+'</div><div class="pract"><button type="button" class="mergebtn" data-n="'+x.number+'" data-t="'+esc(x.title)+'">Approve &amp; merge</button><span class="prmsg" id="prmsg'+x.number+'"></span></div></div>').join("")||'<div class="empty">No open pull requests</div>';
+  if(stale)error.textContent="GitHub snapshot is stale. Last generated "+new Date(snap.generated_at).toLocaleString()+".";
  }catch(e){
   document.getElementById("issues").textContent="GitHub issues unavailable: "+e.message;
   document.getElementById("prs").textContent="Pull requests unavailable: "+e.message;
-  error.textContent="Project tasks loaded. Some GitHub extras could not load: "+e.message;
+  error.textContent="Project tasks loaded. Dashboard snapshot unavailable: "+e.message;
  }
 }
 async function loadActivity(){
  const box=document.getElementById("activity");
- box.innerHTML='<div class="sub">Checking recent commits, changed files and automated checks…</div>';
+ box.innerHTML='<div class="sub">Loading cached repository activity…</div>';
  try{
-  const projects=[{name:"MEMORY",url:"https://api.github.com/repos/johnthecool280/Memory-"},{name:"DUN",url:"https://api.github.com/repos/johnthecool280/Mp3"}];
-  const [commitLists,workflowLists]=await Promise.all([
-   Promise.all(projects.map(p=>get(p.url+"/commits?per_page=4"))),
-   Promise.all(projects.map(p=>get(p.url+"/actions/runs?per_page=5")))
-  ]);
-  const commits=projects.flatMap((p,i)=>commitLists[i].map(x=>({...x,project:p.name,api:p.url}))).sort((a,b)=>new Date(b.commit.author.date)-new Date(a.commit.author.date)).slice(0,6);
-  const details=await Promise.all(commits.map(async x=>{try{return await get(x.api+"/commits/"+x.sha)}catch(e){return null}}));
-  const commitHtml=commits.map((x,i)=>{
-   const d=details[i],files=d&&Array.isArray(d.files)?d.files:[];
-   const names=files.slice(0,5).map(z=>esc(z.filename)).join(" · ");
-   const more=files.length>5?" · +"+(files.length-5)+" more":"";
-   const sha=esc(x.sha.slice(0,7));
-   return '<div class="activityitem"><strong>'+esc(x.commit.message.split("\n")[0])+'</strong><small>'+esc(x.project)+' · '+esc(x.commit.author.name)+' · '+new Date(x.commit.author.date).toLocaleString()+'</small><div class="sub">Commit '+sha+(d?' · '+files.length+' file(s) changed':' · file details unavailable')+'</div>'+(names?'<div class="sub">Files: '+names+more+'</div>':'')+'<div><a href="'+esc(x.html_url)+'">Inspect code change ↗</a></div></div>'
-  }).join("");
-  const runs=projects.flatMap((p,i)=>(workflowLists[i].workflow_runs||[]).slice(0,4).map(r=>({...r,project:p.name}))).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);
-  const runHtml=runs.map(r=>{
-   const result=r.status==="completed"?(r.conclusion||"completed"):r.status;
-   const tone=result==="success"?"ok":(result==="failure"||result==="cancelled"?"bad":"");
-   return '<div class="activityitem"><strong>'+esc(r.name||r.display_title||"GitHub Actions run")+'</strong><small>'+esc(r.project)+' · '+esc(r.event||"workflow")+' · '+new Date(r.created_at).toLocaleString()+'</small><div class="prmsg '+tone+'">Check: '+esc(result)+'</div><div><a href="'+esc(r.html_url)+'">View workflow run ↗</a></div></div>'
-  }).join("");
-  box.innerHTML='<div class="eyebrow">RECENT CODE CHANGES</div>'+(commitHtml||'<div class="empty">No recent commits found.</div>')+'<div class="eyebrow" style="margin-top:14px">AUTOMATED TESTS & DEPLOYMENTS</div>'+(runHtml||'<div class="empty">No workflow runs found, or Actions data is unavailable.</div>');
- }catch(e){box.textContent="Could not load GitHub activity: "+e.message}
+  const snap=await dashboardData(),projects=[{name:"MEMORY",repo:"johnthecool280/Memory-"},{name:"DUN",repo:"johnthecool280/Mp3"}];
+  const commits=projects.flatMap(p=>(snap.repositories[p.repo]?.commits||[]).map(x=>({...x,project:p.name}))).sort((a,b)=>new Date(b.commit.author.date)-new Date(a.commit.author.date)).slice(0,6);
+  const commitHtml=commits.map(x=>'<div class="activityitem"><strong>'+esc(x.commit.message.split("\n")[0])+'</strong><small>'+esc(x.project)+' · '+esc(x.commit.author.name||"Unknown author")+' · '+new Date(x.commit.author.date).toLocaleString()+'</small><div class="sub">Commit '+esc(x.sha.slice(0,7))+'</div><div><a href="'+esc(x.html_url)+'">Inspect code change ↗</a></div></div>').join("");
+  const runs=projects.flatMap(p=>(snap.repositories[p.repo]?.workflow_runs||[]).slice(0,4).map(r=>({...r,project:p.name}))).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,5);
+  const runHtml=runs.map(r=>{const result=r.status==="completed"?(r.conclusion||"completed"):r.status;const tone=result==="success"?"ok":(result==="failure"||result==="cancelled"?"bad":"");return '<div class="activityitem"><strong>'+esc(r.name||r.display_title||"GitHub Actions run")+'</strong><small>'+esc(r.project)+' · '+esc(r.event||"workflow")+' · '+new Date(r.created_at).toLocaleString()+'</small><div class="prmsg '+tone+'">Check: '+esc(result)+'</div><div><a href="'+esc(r.html_url)+'">View workflow run ↗</a></div></div>'}).join("");
+  box.innerHTML=(snapshotAge(snap)==="stale"?'<div class="sub">Snapshot is stale · generated '+new Date(snap.generated_at).toLocaleString()+'</div>':'<div class="sub">Snapshot generated '+new Date(snap.generated_at).toLocaleString()+'</div>')+'<div class="eyebrow">RECENT CODE CHANGES</div>'+(commitHtml||'<div class="empty">No recent commits found.</div>')+'<div class="eyebrow" style="margin-top:14px">AUTOMATED TESTS & DEPLOYMENTS</div>'+(runHtml||'<div class="empty">No workflow runs found in snapshot.</div>');
+ }catch(e){box.textContent="Could not load cached GitHub activity: "+e.message}
 }
 
 document.getElementById("activityRefresh").addEventListener("click",loadActivity);
@@ -275,9 +257,8 @@ load();loadActivity();loadReviewStatus();loadSyncStatus();setInterval(load,30000
 
 /* ---- side notification when a new pull request appears ---- */
 (function(){
- var SEEN="memory-seen-prs",API="https://api.github.com/repos/johnthecool280/Memory-/pulls?state=open&per_page=30";
+ var SEEN="memory-seen-prs";
  var box=document.getElementById("toasts"),timer=null,busy=false;
- function tok(){try{return localStorage.getItem("memory-gh-token")||""}catch(e){return ""}}
  function getSeen(){try{var v=localStorage.getItem(SEEN);return v===null?null:JSON.parse(v)}catch(e){return null}}
  function setSeen(a){try{localStorage.setItem(SEEN,JSON.stringify(a))}catch(e){}}
  function esc2(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -292,16 +273,15 @@ load();loadActivity();loadReviewStatus();loadSyncStatus();setInterval(load,30000
  async function check(){
   if(busy||document.hidden)return;busy=true;
   try{
-   var h={"Accept":"application/vnd.github+json"};if(tok())h.Authorization="Bearer "+tok();
-   var r=await fetch(API+"&_="+Date.now(),{headers:h,cache:"no-store"});if(!r.ok)throw new Error(r.status);
-   var list=await r.json(),nums=list.map(function(x){return x.number}),seen=getSeen();
+   var snap=await dashboardData(),list=snap.pull_requests||[],nums=list.map(function(x){return x.number}),seen=getSeen();
    if(seen===null){setSeen(nums)}
    else{var fresh=list.filter(function(x){return seen.indexOf(x.number)<0});fresh.slice(0,3).forEach(toast);
     if(fresh.length>3){toast({number:"…",title:(fresh.length-3)+" more new pull requests",html_url:"https://github.com/johnthecool280/Memory-/pulls"})}
     if(fresh.length){setSeen(nums);var rf=document.getElementById("refresh");if(rf)rf.click()}else setSeen(nums)}
   }catch(e){}
   busy=false}
- function start(){if(timer)clearInterval(timer);timer=setInterval(check,window.__prPollMs||(tok()?30000:120000))}
+
+ function start(){if(timer)clearInterval(timer);timer=setInterval(check,window.__prPollMs||120000)}
  document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
  setTimeout(check,2500);start();
  window.__prToastTest=toast;

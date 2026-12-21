@@ -41,7 +41,7 @@ GitHub Actions runs [the task validator](scripts/validate_tasks.py) when task da
 - A merged PR moves a task with a required final test to `final_testing` unless a PASS report is already recorded.
 - Tasks that satisfy their completion gate are archived, removed from the active board, and their linked task Issues are closed as completed.
 - If required GitHub reads fail, the sync fails closed and does not archive tasks or close issues.
-- `sync-status.json` records source commit, automated-check, and deployment evidence. The dashboard also reads the sync workflow's actual latest run time.
+- `sync-status.json` records source commit, automated-check, and deployment evidence. `dashboard-data.json` is refreshed by the authenticated sync and supplies issues, open pull requests, recent commits, and workflow runs to the dashboard. Browser read views use this static snapshot rather than repeatedly polling GitHub's API.
 - The sync uses the workflow's short-lived `GITHUB_TOKEN`; no personal token is stored in the dashboard.
 
 ## Repositories

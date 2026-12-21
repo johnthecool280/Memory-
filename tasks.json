@@ -162,6 +162,35 @@
       "github_pr_updated_at": "2026-12-21T00:46:24Z",
       "github_pr_merged_at": "2026-12-21T00:46:24Z",
       "github_merge_commit": "903fadf20e454f314665b90dce088e13d89d8557"
+    },
+    {
+      "id": "MEM-015",
+      "title": "Replace dashboard live GitHub API polling with scheduled snapshot",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Normal dashboard read views no longer poll api.github.com directly.",
+        "The existing authenticated 15-minute sync generates a compact dashboard snapshot with a generation timestamp.",
+        "The dashboard displays stale or unavailable snapshot data clearly and does not present stale data as current.",
+        "Task, issue, pull-request, recent-activity, sync-health, and new-pull-request views remain available from the snapshot.",
+        "Manual pull-request merging remains protected by the owner's locally stored token and explicit confirmation.",
+        "Automated tests cover snapshot generation and dashboard JavaScript syntax.",
+        "The MEMORY task list and Kanban board remain consistent; DUN application files are unchanged."
+      ],
+      "evidence": [
+        "scripts/sync_github.py",
+        "scripts/test_github_sync.py",
+        "scripts/test_dashboard_js.py",
+        "dashboard-data.json",
+        "reports/MEM-015-dashboard-api-snapshot.md",
+        "https://github.com/johnthecool280/Memory-/pull/21"
+      ],
+      "issue_number": 20,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/20",
+      "work_note": "Implementation submitted in MEMORY PR #21. Snapshot-backed dashboard read paths and authenticated snapshot generation are implemented. CI on the latest candidate commit is pending; real-iPhone testing is NOT RUN. Merge and deployment remain owner-controlled.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/21"
     }
   ]
 }

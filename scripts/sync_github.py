@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TASKS, BOARD = ROOT / "tasks.json", ROOT / "KANBAN.md"
 ARCHIVE, STATUS = ROOT / "archive/tasks-archive.json", ROOT / "sync-status.json"
+DASHBOARD = ROOT / "dashboard-data.json"
 API = os.getenv("GITHUB_API_URL", "https://api.github.com").rstrip("/")
 TOKEN = os.getenv("GITHUB_TOKEN", "")
 BOARD_REPO = os.getenv("GITHUB_REPOSITORY", "johnthecool280/Memory-")
@@ -79,6 +80,7 @@ def sync(validate=False):
         ref=pr_ref(t.get("pull_request_url"))
         if ref: prs[t["id"]]=api(f"/repos/{ref[0]}/pulls/{ref[1]}")
     sources={}
+    dashboard_repositories={}
     for repo in (BOARD_REPO,APP_REPO):
         commits=api(f"/repos/{repo}/commits?per_page=30")
         runs=api(f"/repos/{repo}/actions/runs?per_page=30").get("workflow_runs",[])
@@ -87,6 +89,20 @@ def sync(validate=False):
         deploys=[r for r in runs if any(x in (r.get("name","")+" "+r.get("path","")).lower() for x in ("deploy","pages"))]
         c=next((x for x in commits if not str(x.get("commit",{}).get("message","")).startswith(("chore: sync dashboard with GitHub activity","chore: report degraded GitHub sync"))),commits[0]); cm=c.get("commit",{})
         sources[repo]={"latest_commit":{"sha":c.get("sha"),"url":c.get("html_url"),"timestamp":cm.get("committer",{}).get("date") or cm.get("author",{}).get("date")},"latest_check":run_summary(checks[0] if checks else None),"latest_deployment":run_summary(deploys[0] if deploys else None)}
+        dashboard_repositories[repo]={
+            "commits":[{"sha":x.get("sha"),"html_url":x.get("html_url"),"commit":{"message":x.get("commit",{}).get("message",""),"author":x.get("commit",{}).get("author",{}),"committer":x.get("commit",{}).get("committer",{})}} for x in commits[:4]],
+            "workflow_runs":[{"name":x.get("name"),"display_title":x.get("display_title"),"event":x.get("event"),"status":x.get("status"),"conclusion":x.get("conclusion"),"created_at":x.get("created_at"),"updated_at":x.get("updated_at"),"html_url":x.get("html_url"),"head_sha":x.get("head_sha"),"path":x.get("path")} for x in runs[:5]]
+        }
+    # Read dashboard extras once per sync with the workflow's short-lived token.
+    open_issues=api(f"/repos/{BOARD_REPO}/issues?state=open&per_page=50&sort=updated")
+    open_prs=api(f"/repos/{BOARD_REPO}/pulls?state=open&per_page=50&sort=updated")
+    dashboard_snapshot={
+        "generated_at":checked,
+        "stale_after_minutes":30,
+        "issues":[{"number":x.get("number"),"title":x.get("title"),"html_url":x.get("html_url"),"updated_at":x.get("updated_at")} for x in open_issues if not x.get("pull_request")],
+        "pull_requests":[{"number":x.get("number"),"title":x.get("title"),"html_url":x.get("html_url"),"updated_at":x.get("updated_at"),"head":{"ref":(x.get("head") or {}).get("ref","")},"draft":bool(x.get("draft"))} for x in open_prs],
+        "repositories":dashboard_repositories
+    }
     kept=[]; close=[]; changes=[]
     for t in tasks:
         pr=prs.get(t["id"])
@@ -128,7 +144,9 @@ def sync(validate=False):
         previous=json.loads(STATUS.read_text())
         comparable=lambda value:{k:v for k,v in value.items() if k!="checked_at"}
         if comparable(previous)==comparable(result): result["checked_at"]=previous.get("checked_at",checked)
-    STATUS.write_text(json.dumps(result,indent=2)+"\n"); return result
+    STATUS.write_text(json.dumps(result,indent=2)+"\n")
+    DASHBOARD.write_text(json.dumps(dashboard_snapshot,indent=2,ensure_ascii=False)+"\n")
+    return result
 
 def commit(paths):
     subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
@@ -146,7 +164,7 @@ def main():
                 subprocess.run([sys.executable,str(ROOT/"scripts"/test)],check=True)
         result=sync(validate=in_actions); print(json.dumps(result,indent=2))
         if in_actions:
-            commit(["tasks.json","KANBAN.md","archive/tasks-archive.json","sync-status.json"])
+            commit(["tasks.json","KANBAN.md","archive/tasks-archive.json","sync-status.json","dashboard-data.json"])
         return 0
     except Exception as exc:
         failure={"status":"degraded","checked_at":now(),"error":str(exc),"note":"Sync did not complete. Task/archive changes were not committed; if a GitHub issue write failed partway, the next run will reconcile the remaining updates."}
