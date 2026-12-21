@@ -20,7 +20,7 @@ class SyncTests(unittest.TestCase):
   m.api=fake
   self.responses["/repos/johnthecool280/Mp3/pulls/99"]={"state":"closed","merged":True,"updated_at":"2026-01-01T00:00:00Z","merged_at":"2026-01-01T00:00:00Z","merge_commit_sha":"abc"}
   for repo in ("johnthecool280/Memory-","johnthecool280/Mp3"):
-   self.responses[f"/repos/{repo}/commits?per_page=1"]=[{"sha":"abc","html_url":"https://github.com/x/y/commit/abc","commit":{"committer":{"date":"2026-01-01T00:00:00Z"}}}]
+   self.responses[f"/repos/{repo}/commits?per_page=30"]=[{"sha":"abc","html_url":"https://github.com/x/y/commit/abc","commit":{"committer":{"date":"2026-01-01T00:00:00Z"}}}]
    self.responses[f"/repos/{repo}/actions/runs?per_page=30"]={"workflow_runs":[]}
  def tearDown(self):
   m.TASKS,m.BOARD,m.ARCHIVE,m.STATUS,m.api=self.old; self.tmp.cleanup()
