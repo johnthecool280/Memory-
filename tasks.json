@@ -312,7 +312,8 @@
         "While the Library is open, swipes do not move the content-mode pager and the TikTok page and Lyrics settings never slide over the Library list.",
         "After the Library closes, swiping into content mode works again.",
         "Playback, lyrics, Library and Convert page behave as before.",
-        "Checked on iPhone-sized layouts; any browser-only check is labelled as such."
+        "Checked on iPhone-sized layouts; any browser-only check is labelled as such.",
+        "Songs started from Library Mode play normally and never run the 3D Room Intro; the intro remains available only for Content Mode playback."
       ],
       "evidence": [
         "Headless Chromium 414x896: bug reproduced on main, fixed on the branch, no page errors. Real iPhone, real audio from Library and the full stress list: NOT RUN."
