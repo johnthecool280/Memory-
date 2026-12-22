@@ -11,7 +11,7 @@ Read this first, then `AGENT_INSTRUCTIONS.md`. It is a snapshot of the active bo
 - Never mark a task Done without a recorded Final Testing PASS. Say plainly which checks were browser-only.
 - Edit `tasks.json` and add a file in `changelog/`; run `python scripts/build_board.py` to refresh `KANBAN.md`.
 
-## Active tasks (last GitHub sync: 2026-12-22T04:06:51Z)
+## Active tasks (last GitHub sync: 2026-12-22T11:38:00Z)
 
 | Task | Status | Owner | Waiting on | Links | Title |
 |---|---|---|---|---|---|
@@ -22,5 +22,5 @@ Read this first, then `AGENT_INSTRUCTIONS.md`. It is a snapshot of the active bo
 | MEM-014 | final testing | Project Manager | - | [PR](https://github.com/johnthecool280/Memory-/pull/19) [Issue](https://github.com/johnthecool280/Memory-/issues/18) | Automate GitHub status sync and dashboard freshness |
 | MEM-015 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Memory-/pull/21) [Issue](https://github.com/johnthecool280/Memory-/issues/20) | Replace dashboard live GitHub API polling with scheduled snapshot |
 | MEM-016 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Memory-/pull/22) | Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check |
-| MEM-017 | todo | Project Manager | - | [Issue](https://github.com/johnthecool280/Memory-/issues/23) | Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation |
+| MEM-017 | final testing | Project Manager | - | [PR](https://github.com/johnthecool280/Mp3/pull/6) [Issue](https://github.com/johnthecool280/Memory-/issues/23) | Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation |
 
