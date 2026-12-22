@@ -6,10 +6,9 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 
 ## Backlog
 - [ ] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · waits for MEM-011
-- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
 
 ## To Do
-_No tasks currently in this stage._
+- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
 
 ## In Progress
 _No tasks currently in this stage._
