@@ -227,7 +227,7 @@
       "id": "MEM-017",
       "title": "Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation",
       "owner": "Project Manager",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -246,7 +246,11 @@
       "issue_number": 23,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
       "work_note": "Mp3 pull request 6 (all four fixes, one commit each) was merged to main on 2026-12-22 at the owner's request; GitHub Pages build succeeded. Still in Review, not Done: no Final Testing yet. Tested in headless Chromium only. NOT RUN: real iPhone, real hearing test, installed PWA. MIN-004 did not reproduce on current main; needs owner repro.",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/6"
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/6",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-22T06:06:53Z",
+      "github_pr_merged_at": "2026-12-22T06:06:53Z",
+      "github_merge_commit": "fd837a6af2f485e412f758ef90950f564d3ba471"
     }
   ]
 }
