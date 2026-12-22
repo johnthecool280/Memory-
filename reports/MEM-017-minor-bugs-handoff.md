@@ -5,7 +5,7 @@
 - **Receiving role:** Integration, then Final Testing
 - **Status:** Review
 - **Date:** 2026-12-21
-- **Pull request:** https://github.com/johnthecool280/Mp3/pull/6 (branch `mem-017-minor-bugs`, one commit per fix plus a cache bump). Not merged, not deployed.
+- **Pull request:** https://github.com/johnthecool280/Mp3/pull/6 (branch `mem-017-minor-bugs`, one commit per fix plus a cache bump). Merged to `main` on 2026-12-22 at the owner's request; Pages build succeeded (live file not checked from here).
 
 ## Work completed
 | Fix | Root cause | Change |
@@ -36,4 +36,4 @@ Real iPhone and installed PWA, a real listening check of Volume, Safari/WebKit, 
 - Media-session title keeps the first file's name (existing).
 
 ## Next
-Owner reviews pull request 6 and tests on an iPhone; Final Testing; merge only with owner approval.
+Owner tests the live app on an iPhone; Final Testing. If anything is wrong, each fix is its own commit and can be reverted separately.
