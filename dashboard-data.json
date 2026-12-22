@@ -1,7 +1,13 @@
 {
-  "generated_at": "2026-12-21T23:28:53Z",
+  "generated_at": "2026-12-22T04:06:51Z",
   "stale_after_minutes": 30,
   "issues": [
+    {
+      "number": 23,
+      "title": "MEM-017 — Minor Bugs project: four DUN MP3 fixes",
+      "html_url": "https://github.com/johnthecool280/Memory-/issues/23",
+      "updated_at": "2026-12-22T01:01:39Z"
+    },
     {
       "number": 20,
       "title": "MEM-015: Replace dashboard live GitHub API polling with scheduled snapshot",
@@ -20,70 +26,70 @@
     "johnthecool280/Memory-": {
       "commits": [
         {
-          "sha": "9e40dbce19e4fbb7998351e73b33797533b141cd",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/9e40dbce19e4fbb7998351e73b33797533b141cd",
+          "sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/7a0335ffce7d67e67c01d490c7e788480b502444",
           "commit": {
-            "message": "chore: refresh generated board files",
+            "message": "Move MEM-017 to Ready for Development",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T16:45:41Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T01:25:47Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T16:45:41Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T01:25:47Z"
             }
           }
         },
         {
-          "sha": "a22603d2d673bec52b0dcf943949ac5afa426af1",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/a22603d2d673bec52b0dcf943949ac5afa426af1",
+          "sha": "9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
           "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
+            "message": "Move MEM-017 to Ready for Development",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T16:45:39Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T01:25:45Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T16:45:39Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T01:25:45Z"
             }
           }
         },
         {
-          "sha": "f2e378c20f7e0d4c72e1a9df0e22eccbba40697f",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/f2e378c20f7e0d4c72e1a9df0e22eccbba40697f",
+          "sha": "68781ee56040c7ea4778a2f1fd90b597c5d1083c",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/68781ee56040c7ea4778a2f1fd90b597c5d1083c",
           "commit": {
-            "message": "chore: refresh generated board files",
+            "message": "Merge pull request #24 from johnthecool280/project/minor-bugs\n\nProject: add Minor Bugs to MEMORY dashboard (MEM-017)",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T06:57:23Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T00:50:29Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T06:57:23Z"
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-22T00:50:29Z"
             }
           }
         },
         {
-          "sha": "daf2f3da04b820494591171ca1ea483a82e427aa",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/daf2f3da04b820494591171ca1ea483a82e427aa",
+          "sha": "eac1154da69f9db9b7288bc4842aa50eda917829",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/eac1154da69f9db9b7288bc4842aa50eda917829",
           "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
+            "message": "docs(MEM-017): add Minor Bugs to Kanban",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T06:57:22Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T00:48:40Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-21T06:57:22Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-22T00:48:40Z"
             }
           }
         }
@@ -95,11 +101,23 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
-          "created_at": "2026-12-21T23:28:28Z",
-          "updated_at": "2026-12-21T23:28:46Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50925349075",
-          "head_sha": "9e40dbce19e4fbb7998351e73b33797533b141cd",
+          "created_at": "2026-12-22T04:06:18Z",
+          "updated_at": "2026-12-22T04:06:43Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50968987819",
+          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
           "path": ".github/workflows/sync-github.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "Move MEM-017 to Ready for Development",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-22T01:25:49Z",
+          "updated_at": "2026-12-22T01:26:06Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944514502",
+          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
+          "path": ".github/workflows/validate-memory.yml"
         },
         {
           "name": "pages build and deployment",
@@ -107,11 +125,23 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-21T16:45:44Z",
-          "updated_at": "2026-12-21T16:46:31Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50849729873",
-          "head_sha": "9e40dbce19e4fbb7998351e73b33797533b141cd",
+          "created_at": "2026-12-22T01:25:48Z",
+          "updated_at": "2026-12-22T01:26:49Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944512374",
+          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
           "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "Move MEM-017 to Ready for Development",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-22T01:25:48Z",
+          "updated_at": "2026-12-22T01:26:17Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944510377",
+          "head_sha": "9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
+          "path": ".github/workflows/validate-memory.yml"
         },
         {
           "name": "pages build and deployment",
@@ -119,34 +149,10 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "cancelled",
-          "created_at": "2026-12-21T16:45:42Z",
-          "updated_at": "2026-12-21T16:45:46Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50849725424",
-          "head_sha": "a22603d2d673bec52b0dcf943949ac5afa426af1",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "Sync MEMORY with GitHub",
-          "display_title": "Sync MEMORY with GitHub",
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-21T16:45:24Z",
-          "updated_at": "2026-12-21T16:45:45Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50849662939",
-          "head_sha": "f2e378c20f7e0d4c72e1a9df0e22eccbba40697f",
-          "path": ".github/workflows/sync-github.yml"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-21T06:57:26Z",
-          "updated_at": "2026-12-21T06:57:28Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50747137070",
-          "head_sha": "f2e378c20f7e0d4c72e1a9df0e22eccbba40697f",
+          "created_at": "2026-12-22T01:25:47Z",
+          "updated_at": "2026-12-22T01:25:51Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944507409",
+          "head_sha": "68781ee56040c7ea4778a2f1fd90b597c5d1083c",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]
