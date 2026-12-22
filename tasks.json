@@ -247,6 +247,27 @@
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
       "work_note": "Mp3 pull request 6 (all four fixes, one commit each) was merged to main on 2026-12-22 at the owner's request; GitHub Pages build succeeded. Still in Review, not Done: no Final Testing yet. Tested in headless Chromium only. NOT RUN: real iPhone, real hearing test, installed PWA. MIN-004 did not reproduce on current main; needs owner repro.",
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/6"
+    },
+    {
+      "id": "MEM-018",
+      "title": "Bug fix: hide spectrum bars in Content mode when Lyrics are off",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In Content/TikTok mode with Lyrics OFF, the spectrum (sound bar) background is not shown.",
+        "Lyrics ON, vinyl and title position, playback and the 3D room intro are unchanged.",
+        "The spectrum canvas and drawSpec code are kept, with a comment on how to restore it."
+      ],
+      "evidence": [
+        "reports/MEM-018-hide-spectrum-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-017"
+      ],
+      "work_note": "Owner reported the sound bar still showing behind the vinyl when Lyrics are off. One CSS rule shown the canvas only in the Lyrics-off state; it now stays hidden. Tested in headless Chromium at 4 phone sizes only; real iPhone NOT RUN. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/7"
     }
   ]
 }

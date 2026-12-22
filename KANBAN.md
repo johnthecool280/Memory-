@@ -16,6 +16,7 @@ _No tasks currently in this stage._
 ## Review
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
 - [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
+- [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
 
 ## Integration
 _No tasks currently in this stage._
