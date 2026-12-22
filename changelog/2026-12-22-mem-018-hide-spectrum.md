@@ -1,0 +1,1 @@
+- MEM-018: Content mode no longer shows the spectrum bars when Lyrics are off (Mp3 pull request 7, not merged). Headless-browser tests only; real iPhone test not run.
