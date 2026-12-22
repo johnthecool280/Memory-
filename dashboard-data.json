@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:38:00Z",
+  "generated_at": "2026-12-22T18:18:31Z",
   "stale_after_minutes": 30,
   "issues": [
     {
@@ -21,86 +21,75 @@
       "updated_at": "2026-12-21T00:38:18Z"
     }
   ],
-  "pull_requests": [
-    {
-      "number": 27,
-      "title": "MEM-018: log spectrum-bar fix (Mp3 PR 7)",
-      "html_url": "https://github.com/johnthecool280/Memory-/pull/27",
-      "updated_at": "2026-12-22T06:24:04Z",
-      "head": {
-        "ref": "mem-018-spectrum"
-      },
-      "draft": false
-    }
-  ],
+  "pull_requests": [],
   "repositories": {
     "johnthecool280/Memory-": {
       "commits": [
         {
-          "sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/686422bd6d6e65a8ae6436b5c59b573efbb95347",
+          "sha": "b5cabc014856028d34ed95dabe180437b352c2e6",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/b5cabc014856028d34ed95dabe180437b352c2e6",
           "commit": {
-            "message": "Merge pull request #26 from johnthecool280/mem-017-merged-note\n\nMEM-017: record Mp3 PR 6 merged",
+            "message": "Merge pull request #27 from johnthecool280/mem-018-spectrum\n\nMEM-018: log spectrum-bar fix (Mp3 PR 7)",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T06:10:57Z"
+              "date": "2026-12-22T16:57:47Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "date": "2026-12-22T06:10:57Z"
+              "date": "2026-12-22T16:57:47Z"
             }
           }
         },
         {
-          "sha": "f5c2c15c63701d8ea4b00c468212a3c2f71e983f",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/f5c2c15c63701d8ea4b00c468212a3c2f71e983f",
+          "sha": "c32656e6c52aabe7dc6e6fa544cc88acd882647e",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/c32656e6c52aabe7dc6e6fa544cc88acd882647e",
           "commit": {
-            "message": "MEM-017: record that Mp3 PR 6 was merged at the owner's request\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "Merge main into MEM-018 branch; resolve KANBAN and tasks conflicts\n\nKeeps main's MEM-017 sync fields (Final Testing, merged PR info) and adds MEM-018 in Review.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
             "author": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-22T06:08:24Z"
+              "date": "2026-12-22T16:56:51Z"
             },
             "committer": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-22T06:08:24Z"
+              "date": "2026-12-22T16:56:51Z"
             }
           }
         },
         {
-          "sha": "453588f5e67a190ca42c7df21eb9824db254a411",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/453588f5e67a190ca42c7df21eb9824db254a411",
+          "sha": "4baa6f4ba591378e581b08277dbaa56a6fcf0423",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/4baa6f4ba591378e581b08277dbaa56a6fcf0423",
           "commit": {
-            "message": "Merge pull request #25 from johnthecool280/mem-017-update\n\nMEM-017: move to Review (Mp3 PR 6)",
+            "message": "chore: refresh generated board files",
             "author": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T05:44:59Z"
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-22T11:38:08Z"
             },
             "committer": {
-              "name": "GitHub",
-              "email": "noreply@github.com",
-              "date": "2026-12-22T05:44:59Z"
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-22T11:38:08Z"
             }
           }
         },
         {
-          "sha": "f9abdc32d46a5b46f26e973a14bc1bb8eeb59a70",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/f9abdc32d46a5b46f26e973a14bc1bb8eeb59a70",
+          "sha": "8904fe9eef64b8ce3c38047bacc728f5f5af372a",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/8904fe9eef64b8ce3c38047bacc728f5f5af372a",
           "commit": {
-            "message": "MEM-017: move to Review with Mp3 pull request 6 and handoff report\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "chore: sync dashboard with GitHub activity",
             "author": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T05:37:02Z"
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-22T11:38:06Z"
             },
             "committer": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T05:37:02Z"
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-22T11:38:06Z"
             }
           }
         }
@@ -112,46 +101,22 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
-          "created_at": "2026-12-22T11:37:49Z",
-          "updated_at": "2026-12-22T11:37:57Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51047722795",
-          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
+          "created_at": "2026-12-22T18:18:04Z",
+          "updated_at": "2026-12-22T18:18:24Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51134052232",
+          "head_sha": "b5cabc014856028d34ed95dabe180437b352c2e6",
           "path": ".github/workflows/sync-github.yml"
         },
         {
           "name": "Validate MEMORY",
-          "display_title": "MEM-018: log spectrum-bar fix (Mp3 PR 7)",
-          "event": "pull_request",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T06:24:07Z",
-          "updated_at": "2026-12-22T06:24:22Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50989881064",
-          "head_sha": "2925c07ecfe4adf59fa9f5976dbc580a31214435",
-          "path": ".github/workflows/validate-memory.yml"
-        },
-        {
-          "name": "Validate MEMORY",
-          "display_title": "MEM-018: log spectrum-bar fix (Mp3 PR 7) in Review",
+          "display_title": "Merge pull request #27 from johnthecool280/mem-018-spectrum",
           "event": "push",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-22T06:24:05Z",
-          "updated_at": "2026-12-22T06:24:38Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50989875530",
-          "head_sha": "2925c07ecfe4adf59fa9f5976dbc580a31214435",
-          "path": ".github/workflows/validate-memory.yml"
-        },
-        {
-          "name": "Validate MEMORY",
-          "display_title": "Merge pull request #26 from johnthecool280/mem-017-merged-note",
-          "event": "push",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T06:11:00Z",
-          "updated_at": "2026-12-22T06:11:14Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50987771060",
-          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
+          "created_at": "2026-12-22T16:57:51Z",
+          "updated_at": "2026-12-22T16:58:05Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51116355683",
+          "head_sha": "b5cabc014856028d34ed95dabe180437b352c2e6",
           "path": ".github/workflows/validate-memory.yml"
         },
         {
@@ -160,11 +125,35 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-22T06:10:59Z",
-          "updated_at": "2026-12-22T06:11:59Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50987769561",
-          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
+          "created_at": "2026-12-22T16:57:50Z",
+          "updated_at": "2026-12-22T16:58:44Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51116353037",
+          "head_sha": "b5cabc014856028d34ed95dabe180437b352c2e6",
           "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-018: log spectrum-bar fix (Mp3 PR 7)",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-22T16:56:59Z",
+          "updated_at": "2026-12-22T16:57:16Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51116173615",
+          "head_sha": "c32656e6c52aabe7dc6e6fa544cc88acd882647e",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "Merge main into MEM-018 branch; resolve KANBAN and tasks conflicts",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-22T16:56:57Z",
+          "updated_at": "2026-12-22T16:57:11Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51116162211",
+          "head_sha": "c32656e6c52aabe7dc6e6fa544cc88acd882647e",
+          "path": ".github/workflows/validate-memory.yml"
         }
       ]
     },
