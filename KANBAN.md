@@ -8,13 +8,14 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 - [ ] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · waits for MEM-011
 
 ## To Do
-- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
+_No tasks currently in this stage._
 
 ## In Progress
 _No tasks currently in this stage._
 
 ## Review
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
+- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
 
 ## Integration
 _No tasks currently in this stage._

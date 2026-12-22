@@ -227,7 +227,7 @@
       "id": "MEM-017",
       "title": "Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation",
       "owner": "Project Manager",
-      "status": "todo",
+      "status": "review",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -240,11 +240,13 @@
       ],
       "evidence": [
         "reports/MEM-017-minor-bugs.md",
-        "https://github.com/johnthecool280/Mp3/issues/5"
+        "https://github.com/johnthecool280/Mp3/issues/5",
+        "reports/MEM-017-minor-bugs-handoff.md"
       ],
       "issue_number": 23,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
-      "work_note": "Owner requested the Minor Bugs project. Four scopes are documented in the linked report and DUN issue: MIN-001 volume/dB gain; MIN-002 Library vs Content playback isolation; MIN-003 Content-only lyrics/vinyl layout; MIN-004 independent Convert vs Content filenames. Moved to To Do / Ready for Development at the owner's request on 2026-12-21. The four scopes are documented and ready for a coding agent to pick up; implementation has not started."
+      "work_note": "PR submitted for review, all four fixes (MIN-001 to MIN-004) as separate commits. Tested in headless Chromium only (levels measured, ownership, lyrics layout at 4 phone sizes, names, pixel regression). NOT RUN: real iPhone, real hearing test, installed PWA. MIN-004 did not reproduce on current main; needs owner repro. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/6"
     }
   ]
 }

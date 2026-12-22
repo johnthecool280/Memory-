@@ -1,0 +1,1 @@
+- MEM-017: opened Mp3 pull request 6 with four separate fixes: Volume in real dB (MIN-001), Library vs Content playback ownership (MIN-002), Lyrics ON/OFF vinyl position in Content mode (MIN-003), and separate Content/Convert names (MIN-004). In Review; not merged or deployed; no real-iPhone test yet.
