@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T04:06:51Z",
+  "generated_at": "2026-12-22T11:38:00Z",
   "stale_after_minutes": 30,
   "issues": [
     {
       "number": 23,
       "title": "MEM-017 — Minor Bugs project: four DUN MP3 fixes",
       "html_url": "https://github.com/johnthecool280/Memory-/issues/23",
-      "updated_at": "2026-12-22T01:01:39Z"
+      "updated_at": "2026-12-22T05:37:06Z"
     },
     {
       "number": 20,
@@ -21,75 +21,86 @@
       "updated_at": "2026-12-21T00:38:18Z"
     }
   ],
-  "pull_requests": [],
+  "pull_requests": [
+    {
+      "number": 27,
+      "title": "MEM-018: log spectrum-bar fix (Mp3 PR 7)",
+      "html_url": "https://github.com/johnthecool280/Memory-/pull/27",
+      "updated_at": "2026-12-22T06:24:04Z",
+      "head": {
+        "ref": "mem-018-spectrum"
+      },
+      "draft": false
+    }
+  ],
   "repositories": {
     "johnthecool280/Memory-": {
       "commits": [
         {
-          "sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/7a0335ffce7d67e67c01d490c7e788480b502444",
+          "sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/686422bd6d6e65a8ae6436b5c59b573efbb95347",
           "commit": {
-            "message": "Move MEM-017 to Ready for Development",
+            "message": "Merge pull request #26 from johnthecool280/mem-017-merged-note\n\nMEM-017: record Mp3 PR 6 merged",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T01:25:47Z"
-            },
-            "committer": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T01:25:47Z"
-            }
-          }
-        },
-        {
-          "sha": "9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
-          "commit": {
-            "message": "Move MEM-017 to Ready for Development",
-            "author": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T01:25:45Z"
-            },
-            "committer": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T01:25:45Z"
-            }
-          }
-        },
-        {
-          "sha": "68781ee56040c7ea4778a2f1fd90b597c5d1083c",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/68781ee56040c7ea4778a2f1fd90b597c5d1083c",
-          "commit": {
-            "message": "Merge pull request #24 from johnthecool280/project/minor-bugs\n\nProject: add Minor Bugs to MEMORY dashboard (MEM-017)",
-            "author": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T00:50:29Z"
+              "date": "2026-12-22T06:10:57Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "date": "2026-12-22T00:50:29Z"
+              "date": "2026-12-22T06:10:57Z"
             }
           }
         },
         {
-          "sha": "eac1154da69f9db9b7288bc4842aa50eda917829",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/eac1154da69f9db9b7288bc4842aa50eda917829",
+          "sha": "f5c2c15c63701d8ea4b00c468212a3c2f71e983f",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/f5c2c15c63701d8ea4b00c468212a3c2f71e983f",
           "commit": {
-            "message": "docs(MEM-017): add Minor Bugs to Kanban",
+            "message": "MEM-017: record that Mp3 PR 6 was merged at the owner's request\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T06:08:24Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T06:08:24Z"
+            }
+          }
+        },
+        {
+          "sha": "453588f5e67a190ca42c7df21eb9824db254a411",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/453588f5e67a190ca42c7df21eb9824db254a411",
+          "commit": {
+            "message": "Merge pull request #25 from johnthecool280/mem-017-update\n\nMEM-017: move to Review (Mp3 PR 6)",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T00:48:40Z"
+              "date": "2026-12-22T05:44:59Z"
             },
             "committer": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T00:48:40Z"
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-22T05:44:59Z"
+            }
+          }
+        },
+        {
+          "sha": "f9abdc32d46a5b46f26e973a14bc1bb8eeb59a70",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/f9abdc32d46a5b46f26e973a14bc1bb8eeb59a70",
+          "commit": {
+            "message": "MEM-017: move to Review with Mp3 pull request 6 and handoff report\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T05:37:02Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T05:37:02Z"
             }
           }
         }
@@ -101,46 +112,46 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
-          "created_at": "2026-12-22T04:06:18Z",
-          "updated_at": "2026-12-22T04:06:43Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50968987819",
-          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
+          "created_at": "2026-12-22T11:37:49Z",
+          "updated_at": "2026-12-22T11:37:57Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51047722795",
+          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
           "path": ".github/workflows/sync-github.yml"
         },
         {
           "name": "Validate MEMORY",
-          "display_title": "Move MEM-017 to Ready for Development",
-          "event": "push",
+          "display_title": "MEM-018: log spectrum-bar fix (Mp3 PR 7)",
+          "event": "pull_request",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-22T01:25:49Z",
-          "updated_at": "2026-12-22T01:26:06Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944514502",
-          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
+          "created_at": "2026-12-22T06:24:07Z",
+          "updated_at": "2026-12-22T06:24:22Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50989881064",
+          "head_sha": "2925c07ecfe4adf59fa9f5976dbc580a31214435",
           "path": ".github/workflows/validate-memory.yml"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T01:25:48Z",
-          "updated_at": "2026-12-22T01:26:49Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944512374",
-          "head_sha": "7a0335ffce7d67e67c01d490c7e788480b502444",
-          "path": "dynamic/pages/pages-build-deployment"
         },
         {
           "name": "Validate MEMORY",
-          "display_title": "Move MEM-017 to Ready for Development",
+          "display_title": "MEM-018: log spectrum-bar fix (Mp3 PR 7) in Review",
           "event": "push",
           "status": "completed",
-          "conclusion": "failure",
-          "created_at": "2026-12-22T01:25:48Z",
-          "updated_at": "2026-12-22T01:26:17Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944510377",
-          "head_sha": "9f60b23fd8bfe3b9c6d8cbed69a72568e304002f",
+          "conclusion": "success",
+          "created_at": "2026-12-22T06:24:05Z",
+          "updated_at": "2026-12-22T06:24:38Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50989875530",
+          "head_sha": "2925c07ecfe4adf59fa9f5976dbc580a31214435",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "Merge pull request #26 from johnthecool280/mem-017-merged-note",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-22T06:11:00Z",
+          "updated_at": "2026-12-22T06:11:14Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50987771060",
+          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
           "path": ".github/workflows/validate-memory.yml"
         },
         {
@@ -148,11 +159,11 @@
           "display_title": "pages build and deployment",
           "event": "dynamic",
           "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-22T01:25:47Z",
-          "updated_at": "2026-12-22T01:25:51Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50944507409",
-          "head_sha": "68781ee56040c7ea4778a2f1fd90b597c5d1083c",
+          "conclusion": "success",
+          "created_at": "2026-12-22T06:10:59Z",
+          "updated_at": "2026-12-22T06:11:59Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/50987769561",
+          "head_sha": "686422bd6d6e65a8ae6436b5c59b573efbb95347",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]
@@ -160,75 +171,87 @@
     "johnthecool280/Mp3": {
       "commits": [
         {
-          "sha": "466f480a0ec012246ce0cd914c79e19711e28917",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/466f480a0ec012246ce0cd914c79e19711e28917",
+          "sha": "fd837a6af2f485e412f758ef90950f564d3ba471",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/fd837a6af2f485e412f758ef90950f564d3ba471",
           "commit": {
-            "message": "Fix: content-mode pager and Library playback isolation (#4)\n\n* Rebase Library isolation fix onto latest main\n\n* Bump service worker cache for rebased Library fix",
+            "message": "Merge MEM-017 Minor Bugs (MIN-001 to MIN-004) (#6)\n\nMEM-017 Minor Bugs: Volume, playback ownership, Lyrics layout, separate names",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-21T00:21:42Z"
+              "date": "2026-12-22T06:06:52Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "date": "2026-12-21T00:21:42Z"
+              "date": "2026-12-22T06:06:52Z"
             }
           }
         },
         {
-          "sha": "31bd829ed359e29778d626ee15aaad54467998d6",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/31bd829ed359e29778d626ee15aaad54467998d6",
+          "sha": "f081930a88fa06cbb42219659c1419e9327732ea",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/f081930a88fa06cbb42219659c1419e9327732ea",
           "commit": {
-            "message": "Merge pull request #2 from johnthecool280/tiktok-middle\n\nTikTok mode: move the vinyl, name and title to the middle of the screen",
+            "message": "Bump service worker cache to v68 so phones pick up MEM-017 changes\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
             "author": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-21T00:16:46Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T01:14:32Z"
             },
             "committer": {
-              "name": "GitHub",
-              "email": "noreply@github.com",
-              "date": "2026-12-21T00:16:46Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T01:14:32Z"
             }
           }
         },
         {
-          "sha": "73ed2b39354dcbffdd7354467b1a04fa1f96ea4b",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/73ed2b39354dcbffdd7354467b1a04fa1f96ea4b",
+          "sha": "631ed5a5cc5e3ac324afe292824366863320eb66",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/631ed5a5cc5e3ac324afe292824366863320eb66",
           "commit": {
-            "message": "TikTok mode: hide the lyric lines for now (code kept)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "MIN-004: keep the Content display name separate from the Convert name\n\nOn current main the Convert rename (#rn) only changes the download name and MP3 title, and the Content title comes from the loaded file name, so no coupling reproduced. The Content title is now its own state (reset only when a different file loads) with a __setContentName hook, so a Content-side name can never change the Convert name, the file or its download, and a Convert rename can never change the Content title.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
             "author": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-20T18:38:47Z"
+              "date": "2026-12-22T01:14:19Z"
             },
             "committer": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-20T18:38:47Z"
+              "date": "2026-12-22T01:14:19Z"
             }
           }
         },
         {
-          "sha": "9c2515fb5b873099870e7beb04b4e532e84da647",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/9c2515fb5b873099870e7beb04b4e532e84da647",
+          "sha": "60199a295a4b028e1ab7b1e6338153f166edce30",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/60199a295a4b028e1ab7b1e6338153f166edce30",
           "commit": {
-            "message": "TikTok mode: move the vinyl, name and title to the middle of the screen\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "MIN-003: Lyrics switch moves the vinyl in Content/TikTok only\n\nLyrics ON: vinyl and title move toward the top (kept clear of the lyric block on short screens) and the lyrics show underneath. Lyrics OFF: lyrics fade out and the vinyl returns to the original middle position. The temporary rule that hid the lyrics permanently is removed. Transitions are smooth (disabled for reduced motion). Only .tk rules changed, so Library and Convert layouts are untouched, and the 3D room view keeps its own layout.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
             "author": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-20T18:24:51Z"
+              "date": "2026-12-22T01:13:05Z"
             },
             "committer": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-20T18:24:51Z"
+              "date": "2026-12-22T01:13:05Z"
             }
           }
         }
       ],
       "workflow_runs": [
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-22T06:06:55Z",
+          "updated_at": "2026-12-22T06:07:59Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50987115526",
+          "head_sha": "fd837a6af2f485e412f758ef90950f564d3ba471",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
         {
           "name": "pages build and deployment",
           "display_title": "pages build and deployment",
@@ -275,18 +298,6 @@
           "updated_at": "2026-12-20T01:16:55Z",
           "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50563928612",
           "head_sha": "af35b05a2ad4b7b3cda39a9d86f6617b62b684c6",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-20T01:15:58Z",
-          "updated_at": "2026-12-20T01:16:08Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50563916964",
-          "head_sha": "99e6ea31d5110604ba0e77be7c3af40f2c480de7",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]
