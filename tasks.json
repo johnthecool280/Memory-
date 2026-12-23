@@ -243,11 +243,12 @@
         "https://github.com/johnthecool280/Mp3/issues/5",
         "reports/MEM-017-minor-bugs-handoff.md",
         "reports/MIN-004-final-test-pass.md",
-        "https://github.com/johnthecool280/Mp3/pull/10"
+        "https://github.com/johnthecool280/Mp3/pull/10",
+        "reports/MIN-003-final-test-pass.md"
       ],
       "issue_number": 23,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
-      "work_note": "MIN-004 passed owner-confirmed iPhone testing on 2026-12-23: the owner changed the filename in Convert Mode and confirmed the Content Mode title updated correctly. PR #10 contains the working direct input-to-title sync; merged as 466310a1bb598cb1b41cc3da52d1dea346658e99 and GitHub Pages deployment succeeded. Other MEM-017 requirements (MIN-001 to MIN-003) remain unverified, so the overall project stays in Final Testing.",
+      "work_note": "MIN-004 and MIN-003 passed owner-confirmed functional testing on 2026-12-23. MIN-004 was confirmed on the owner's iPhone; MIN-003 was confirmed working, but the device/browser was not specified. MIN-004 is documented in reports/MIN-004-final-test-pass.md and DUN PR #10; MIN-003 is documented in reports/MIN-003-final-test-pass.md. MIN-001 and MIN-002 still require verification, so the overall project stays in Final Testing.",
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/10",
       "github_pr_state": "merged",
       "github_pr_updated_at": "2026-12-22T06:06:53Z",
