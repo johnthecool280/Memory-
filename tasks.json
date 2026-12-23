@@ -224,38 +224,6 @@
       "github_merge_commit": "d01ccaa58c22ebc53692160aff65c508a86d975e"
     },
     {
-      "id": "MEM-017",
-      "title": "Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation",
-      "owner": "Project Manager",
-      "status": "final_testing",
-      "priority": "high",
-      "requires_final_test": true,
-      "acceptance_criteria": [
-        "MIN-001: Rename Loudness to Volume and make the control apply actual audio gain in decibels; trace the existing audio path first, keep displayed and applied gain aligned, preserve behavior across song changes where appropriate, and prevent unwanted clipping or distortion.",
-        "MIN-002: Strictly isolate Library playback from Content/TikTok playback. Starting a song in either mode must not activate, navigate to, or take control of the other mode. Prevent duplicate audio and cross-mode event/control ownership while preserving Convert Page behavior.",
-        "MIN-003: In Content/TikTok only, Lyrics ON moves the vinyl toward the top and displays readable lyrics underneath; Lyrics OFF hides lyrics and restores the vinyl to its original middle position with no leftover gap. Keep transitions smooth and preserve lyric synchronization. Do not change Library or Convert layouts.",
-        "MIN-004: Only Convert Page/Mode can edit the filename; the Content Mode title automatically reflects the Convert filename and is read-only. Preserve audio, cover art, playback, conversion, and file identity.",
-        "All four changes remain limited to their requested scope, are reviewed independently where practical, and are tested for regressions on iPhone-sized layouts. Report browser-only versus real-iPhone checks honestly.",
-        "No task is marked Done without the required Final Testing PASS evidence. No merge or deployment occurs without explicit owner approval."
-      ],
-      "evidence": [
-        "reports/MEM-017-minor-bugs.md",
-        "https://github.com/johnthecool280/Mp3/issues/5",
-        "reports/MEM-017-minor-bugs-handoff.md",
-        "reports/MIN-004-final-test-pass.md",
-        "https://github.com/johnthecool280/Mp3/pull/10",
-        "reports/MIN-003-final-test-pass.md"
-      ],
-      "issue_number": 23,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
-      "work_note": "MIN-004 and MIN-003 passed owner-confirmed functional testing on 2026-12-23. MIN-004 was confirmed on the owner's iPhone; MIN-003 was confirmed working, but the device/browser was not specified. MIN-004 is documented in reports/MIN-004-final-test-pass.md and DUN PR #10; MIN-003 is documented in reports/MIN-003-final-test-pass.md. MIN-001 and MIN-002 still require verification, so the overall project stays in Final Testing.",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/10",
-      "github_pr_state": "merged",
-      "github_pr_updated_at": "2026-12-22T06:06:53Z",
-      "github_pr_merged_at": "2026-12-22T06:06:53Z",
-      "github_merge_commit": "fd837a6af2f485e412f758ef90950f564d3ba471"
-    },
-    {
       "id": "MEM-018",
       "title": "Bug fix: hide spectrum bars in Content mode when Lyrics are off",
       "owner": "Coding Specialist",
