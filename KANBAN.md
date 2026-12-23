@@ -5,7 +5,7 @@ This is the human-readable view. The machine-readable source is [tasks.json](tas
 Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming or updating work.
 
 ## Backlog
-- [ ] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · waits for MEM-011
+- [ ] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · dependency MEM-011 is now complete; awaiting owner activation
 
 ## To Do
 _No tasks currently in this stage._
@@ -14,18 +14,13 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-- [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
+_No tasks currently in this stage._
 
 ## Integration
 _No tasks currently in this stage._
 
 ## Final Testing
-- [ ] **MEM-008 — TikTok mode: centre and lower the vinyl, hide .mp3 in the title** — Coding Specialist · Medium · [Handoff report](reports/MEM-008-tiktok-vinyl-handoff.md) · [Mp3 pull request #1](https://github.com/johnthecool280/Mp3/pull/1)
-- [ ] **MEM-011 — TikTok mode: move the vinyl, name and title to the middle of the screen** — Coding Specialist · Medium · [Handoff report](reports/MEM-011-tiktok-middle-handoff.md) · [Mp3 pull request #2](https://github.com/johnthecool280/Mp3/pull/2)
-- [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
-- [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
-- [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
-- [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
+_No tasks currently in this stage._
 
 ## Failed — Return to Project Manager
 > **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.
@@ -34,9 +29,10 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Done
-**MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Done · MIN-001–004 all owner-confirmed PASS · [MIN-001 & MIN-002 report](reports/MIN-001-MIN-002-final-test-pass.md) · [MIN-003 report](reports/MIN-003-final-test-pass.md) · [MIN-004 report](reports/MIN-004-final-test-pass.md) · [DUN PR #10](https://github.com/johnthecool280/Mp3/pull/10)
+MEM-017 — Minor Bugs project — MIN-001–004 owner-confirmed PASS.
+MEM-007, MEM-008, MEM-011, MEM-014, MEM-015, MEM-016, MEM-018 — owner-confirmed complete on 2026-12-23; archived with evidence in [reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md](reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md).
 
-10 historical task(s) are retained in [archive/tasks-archive.json](archive/tasks-archive.json).
+Historical completed tasks are retained in [archive/tasks-archive.json](archive/tasks-archive.json).
 
 ## Working rules
 - Update tasks.json and this board together.
