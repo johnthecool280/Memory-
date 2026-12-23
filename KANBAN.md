@@ -8,7 +8,7 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 _No tasks currently in this stage._
 
 ## To Do
-_No tasks currently in this stage._
+- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
 
 ## In Progress
 _No tasks currently in this stage._
@@ -29,11 +29,10 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Done
-- [x] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · owner-confirmed closeout; prior DUN bug-fix work is recorded in [the closeout report](reports/MEM-012-owner-confirmed-closeout-2026-12-23.md).
 MEM-017 — Minor Bugs project — MIN-001–004 owner-confirmed PASS.
 MEM-007, MEM-008, MEM-011, MEM-014, MEM-015, MEM-016, MEM-018 — owner-confirmed complete on 2026-12-23; archived with evidence in [reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md](reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md).
-
 Historical completed tasks are retained in [archive/tasks-archive.json](archive/tasks-archive.json).
+- [x] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · owner-confirmed closeout; prior DUN bug-fix work is recorded in [the closeout report](reports/MEM-012-owner-confirmed-closeout-2026-12-23.md).
 
 ## Working rules
 - Update tasks.json and this board together.

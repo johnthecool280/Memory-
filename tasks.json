@@ -69,6 +69,31 @@
         "completed_at": "2026-12-23",
         "verification": "Owner-confirmed completion: all bugs were fixed in earlier DUN project work. Exact bug-to-PR mapping and fresh test methods were not supplied; no new regression or real-device test is claimed."
       }
+    },
+    {
+      "id": "MEM-019",
+      "title": "DUN homepage redesign (project)",
+      "owner": "Project Manager",
+      "status": "todo",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Phase 0: existing DUN code is inspected and an implementation plan is written before any edit.",
+        "HOME-00 to HOME-10 in docs/projects/MEM-019/SPEC.md are built in order, each tested before the next.",
+        "The new homepage is the default screen and matches the sketch at 414x896.",
+        "Recently played playlists (max 7 shown), Search and Convert transitions, recently played songs (max 9) and the Now Playing bar work, reusing existing systems.",
+        "Library, Content and Convert modes, playback and user data are preserved.",
+        "App changes go through a Mp3 pull request; nothing is merged or deployed without the owner's approval."
+      ],
+      "evidence": [
+        "docs/projects/MEM-019/SPEC.md",
+        "docs/projects/MEM-019/homepage-sketch.png",
+        "reports/MEM-019-homepage-redesign-handoff.md"
+      ],
+      "dependencies": [],
+      "work_note": "Not started. Spec and sketch saved in docs/projects/MEM-019/. Next: Phase 0 code inspection and plan. Open: Search Page screenshot not supplied; 4 visible songs vs the sketch's card width.",
+      "issue_number": 30,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/30"
     }
   ]
 }
