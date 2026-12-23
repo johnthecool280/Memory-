@@ -25,7 +25,6 @@ _No tasks currently in this stage._
 - [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
 - [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
 - [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
-- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · MIN-003 and MIN-004 PASS; MIN-001–002 still need testing · [MIN-003 test report](reports/MIN-003-final-test-pass.md) · [MIN-004 test report](reports/MIN-004-final-test-pass.md) · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5)
 - [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
 
 ## Failed — Return to Project Manager
@@ -35,7 +34,9 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Done
-_No completed tasks in the active board. 9 historical task(s) are retained in [archive/tasks-archive.json](archive/tasks-archive.json)._
+**MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Done · MIN-001–004 all owner-confirmed PASS · [MIN-001 & MIN-002 report](reports/MIN-001-MIN-002-final-test-pass.md) · [MIN-003 report](reports/MIN-003-final-test-pass.md) · [MIN-004 report](reports/MIN-004-final-test-pass.md) · [DUN PR #10](https://github.com/johnthecool280/Mp3/pull/10)
+
+10 historical task(s) are retained in [archive/tasks-archive.json](archive/tasks-archive.json).
 
 ## Working rules
 - Update tasks.json and this board together.
