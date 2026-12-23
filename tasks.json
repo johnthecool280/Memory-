@@ -86,6 +86,7 @@
         "App changes go through a Mp3 pull request; nothing is merged or deployed without the owner's approval."
       ],
       "evidence": [
+        "https://github.com/johnthecool280/Memory-/pull/31",
         "docs/projects/MEM-019/SPEC.md",
         "docs/projects/MEM-019/homepage-sketch.png",
         "reports/MEM-019-homepage-redesign-handoff.md"
