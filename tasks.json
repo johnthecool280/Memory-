@@ -256,7 +256,7 @@
       "id": "MEM-018",
       "title": "Bug fix: hide spectrum bars in Content mode when Lyrics are off",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "medium",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -272,9 +272,10 @@
       ],
       "work_note": "Owner reported the sound bar still showing behind the vinyl when Lyrics are off. One CSS rule shown the canvas only in the Lyrics-off state; it now stays hidden. Tested in headless Chromium at 4 phone sizes only; real iPhone NOT RUN. Not merged or deployed.",
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/7",
-      "github_pr_state": "open",
-      "github_pr_updated_at": "2026-12-22T14:48:41Z",
-      "github_merge_commit": "ed6b71b66e27d196b3dc628f13ef2cb7eec47679"
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-23T04:46:02Z",
+      "github_merge_commit": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+      "github_pr_merged_at": "2026-12-23T04:46:02Z"
     }
   ]
 }

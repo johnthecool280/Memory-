@@ -15,7 +15,6 @@ _No tasks currently in this stage._
 
 ## Review
 - [ ] **MEM-007 — 3D room intro for DUN content mode** — Coding Specialist · High · [Handoff report](reports/MEM-007-3d-intro-handoff.md)
-- [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
 
 ## Integration
 _No tasks currently in this stage._
@@ -27,6 +26,7 @@ _No tasks currently in this stage._
 - [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
 - [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
 - [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
+- [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
 
 ## Failed — Return to Project Manager
 > **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.

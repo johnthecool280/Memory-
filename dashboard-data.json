@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T03:32:58Z",
+  "generated_at": "2026-12-23T10:56:55Z",
   "stale_after_minutes": 30,
   "issues": [
     {
@@ -25,6 +25,40 @@
   "repositories": {
     "johnthecool280/Memory-": {
       "commits": [
+        {
+          "sha": "253f666e76b9557c857c827d17150de3138effcc",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/253f666e76b9557c857c827d17150de3138effcc",
+          "commit": {
+            "message": "chore: refresh generated board files",
+            "author": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-23T03:33:06Z"
+            },
+            "committer": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-23T03:33:06Z"
+            }
+          }
+        },
+        {
+          "sha": "61aedfede533015cfa3dabc3bb2212edbdac56aa",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/61aedfede533015cfa3dabc3bb2212edbdac56aa",
+          "commit": {
+            "message": "chore: sync dashboard with GitHub activity",
+            "author": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-23T03:33:04Z"
+            },
+            "committer": {
+              "name": "github-actions[bot]",
+              "email": "41898282+github-actions[bot]@users.noreply.github.com",
+              "date": "2026-12-23T03:33:04Z"
+            }
+          }
+        },
         {
           "sha": "176ba9e5722aae864e52bdb499f69dc329c5dcb5",
           "html_url": "https://github.com/johnthecool280/Memory-/commit/176ba9e5722aae864e52bdb499f69dc329c5dcb5",
@@ -58,40 +92,6 @@
               "date": "2026-12-22T23:27:13Z"
             }
           }
-        },
-        {
-          "sha": "fffaeb2b6c86a482be9e4e4a2a4594d12511faee",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/fffaeb2b6c86a482be9e4e4a2a4594d12511faee",
-          "commit": {
-            "message": "chore: refresh generated board files",
-            "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-22T18:18:39Z"
-            },
-            "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-22T18:18:39Z"
-            }
-          }
-        },
-        {
-          "sha": "4f71a9791efd50fed04df93f8edbada30c5dad3f",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/4f71a9791efd50fed04df93f8edbada30c5dad3f",
-          "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
-            "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-22T18:18:37Z"
-            },
-            "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-22T18:18:37Z"
-            }
-          }
         }
       ],
       "workflow_runs": [
@@ -101,8 +101,44 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
+          "created_at": "2026-12-23T10:56:43Z",
+          "updated_at": "2026-12-23T10:56:51Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51314929426",
+          "head_sha": "253f666e76b9557c857c827d17150de3138effcc",
+          "path": ".github/workflows/sync-github.yml"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-23T03:33:08Z",
+          "updated_at": "2026-12-23T03:33:55Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51238668025",
+          "head_sha": "253f666e76b9557c857c827d17150de3138effcc",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "created_at": "2026-12-23T03:33:06Z",
+          "updated_at": "2026-12-23T03:33:10Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51238663392",
+          "head_sha": "61aedfede533015cfa3dabc3bb2212edbdac56aa",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Sync MEMORY with GitHub",
+          "display_title": "Sync MEMORY with GitHub",
+          "event": "schedule",
+          "status": "completed",
+          "conclusion": "success",
           "created_at": "2026-12-23T03:32:47Z",
-          "updated_at": "2026-12-23T03:32:54Z",
+          "updated_at": "2026-12-23T03:33:10Z",
           "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51238612735",
           "head_sha": "176ba9e5722aae864e52bdb499f69dc329c5dcb5",
           "path": ".github/workflows/sync-github.yml"
@@ -118,47 +154,45 @@
           "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51197627072",
           "head_sha": "176ba9e5722aae864e52bdb499f69dc329c5dcb5",
           "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-22T23:27:15Z",
-          "updated_at": "2026-12-22T23:27:19Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51197622972",
-          "head_sha": "63c60591130a4e94a250b001d4a13a06ae897052",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "Sync MEMORY with GitHub",
-          "display_title": "Sync MEMORY with GitHub",
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T23:26:57Z",
-          "updated_at": "2026-12-22T23:27:18Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51197571724",
-          "head_sha": "fffaeb2b6c86a482be9e4e4a2a4594d12511faee",
-          "path": ".github/workflows/sync-github.yml"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T18:18:41Z",
-          "updated_at": "2026-12-22T18:19:32Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51134184814",
-          "head_sha": "4f71a9791efd50fed04df93f8edbada30c5dad3f",
-          "path": "dynamic/pages/pages-build-deployment"
         }
       ]
     },
     "johnthecool280/Mp3": {
       "commits": [
+        {
+          "sha": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+          "commit": {
+            "message": "Merge pull request #7 from johnthecool280/mem-018-hide-spectrum\n\nTikTok mode: hide spectrum bars when Lyrics are off",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-23T04:46:01Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-23T04:46:01Z"
+            }
+          }
+        },
+        {
+          "sha": "9c443144d472312056315deb8d9cd104353fb243",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/9c443144d472312056315deb8d9cd104353fb243",
+          "commit": {
+            "message": "TikTok mode: hide the spectrum bars when Lyrics are off\n\nThe spectrum canvas (#tkspec) was shown only in the Lyrics-off state. It is now\nkept hidden; the canvas and drawSpec() stay in place, and a comment says how to\nrestore it. Bumps the service worker cache to v69.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T06:23:38Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-22T06:23:38Z"
+            }
+          }
+        },
         {
           "sha": "fd837a6af2f485e412f758ef90950f564d3ba471",
           "html_url": "https://github.com/johnthecool280/Mp3/commit/fd837a6af2f485e412f758ef90950f564d3ba471",
@@ -192,43 +226,21 @@
               "date": "2026-12-22T01:14:32Z"
             }
           }
-        },
-        {
-          "sha": "631ed5a5cc5e3ac324afe292824366863320eb66",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/631ed5a5cc5e3ac324afe292824366863320eb66",
-          "commit": {
-            "message": "MIN-004: keep the Content display name separate from the Convert name\n\nOn current main the Convert rename (#rn) only changes the download name and MP3 title, and the Content title comes from the loaded file name, so no coupling reproduced. The Content title is now its own state (reset only when a different file loads) with a __setContentName hook, so a Content-side name can never change the Convert name, the file or its download, and a Convert rename can never change the Content title.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
-            "author": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:14:19Z"
-            },
-            "committer": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:14:19Z"
-            }
-          }
-        },
-        {
-          "sha": "60199a295a4b028e1ab7b1e6338153f166edce30",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/60199a295a4b028e1ab7b1e6338153f166edce30",
-          "commit": {
-            "message": "MIN-003: Lyrics switch moves the vinyl in Content/TikTok only\n\nLyrics ON: vinyl and title move toward the top (kept clear of the lyric block on short screens) and the lyrics show underneath. Lyrics OFF: lyrics fade out and the vinyl returns to the original middle position. The temporary rule that hid the lyrics permanently is removed. Transitions are smooth (disabled for reduced motion). Only .tk rules changed, so Library and Convert layouts are untouched, and the 3D room view keeps its own layout.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
-            "author": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:13:05Z"
-            },
-            "committer": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:13:05Z"
-            }
-          }
         }
       ],
       "workflow_runs": [
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-23T04:46:04Z",
+          "updated_at": "2026-12-23T04:47:10Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51249918484",
+          "head_sha": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
         {
           "name": "pages build and deployment",
           "display_title": "pages build and deployment",
@@ -275,18 +287,6 @@
           "updated_at": "2026-12-20T05:11:17Z",
           "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50584498544",
           "head_sha": "1b3b22e324d431de16dbb4b6911c6f81c68a5695",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-20T01:16:05Z",
-          "updated_at": "2026-12-20T01:16:55Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50563928612",
-          "head_sha": "af35b05a2ad4b7b3cda39a9d86f6617b62b684c6",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]
