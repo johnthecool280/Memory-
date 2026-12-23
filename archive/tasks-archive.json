@@ -235,7 +235,265 @@
       "github_merge_commit": "fd837a6af2f485e412f758ef90950f564d3ba471",
       "archived_at": "2026-12-23T00:00:00Z",
       "archive_reason": "All four MIN requirements received owner-confirmed PASS results; moved from active board to archive."
+    },
+    {
+      "id": "MEM-007",
+      "title": "3D room intro for DUN content mode",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Playing a song in content mode runs a 3D intro: walk to the table, search the shelf, take the record, place it on the turntable and drop the needle.",
+        "The song starts at the needle drop, then the camera zooms out to show the room with the turntable on one side and the lyrics on the other.",
+        "A Room intro switch in settings turns the intro off, and a tap skips it.",
+        "If the 3D scene cannot load, content mode falls back to the original vinyl screen.",
+        "The result is tested on a real iPhone, including audio start at the needle drop, frame rate, and lyric layout."
+      ],
+      "evidence": [
+        "reports/MEM-007-3d-intro-handoff.md",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "dependencies": [
+        "MEM-003"
+      ],
+      "work_note": "Intro built and passing headless Chromium checks (390x844). Not yet tested on a real iPhone, with real audio, or on a GPU. Needs Integration and Final Testing. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-008",
+      "title": "TikTok mode: centre and lower the vinyl, hide .mp3 in the title",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In TikTok mode the sleeve and record are centred on the screen, lower than before and slightly smaller.",
+        "The title under the vinyl no longer shows the file extension (.mp3 and similar).",
+        "The rest of the app still shows the full file name, and playback behaviour is unchanged.",
+        "Checked on a real iPhone, including long names and the safe-area notch."
+      ],
+      "evidence": [
+        "reports/MEM-008-tiktok-vinyl-handoff.md",
+        "https://github.com/johnthecool280/Mp3/pull/1",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "dependencies": [
+        "MEM-006"
+      ],
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/1",
+      "work_note": "Mp3 pull request #1 was merged by the owner. Checked in a headless phone-sized browser only; still needs a real iPhone check before Final Testing. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-20T05:10:14Z",
+      "github_pr_merged_at": "2026-12-20T05:10:13Z",
+      "github_merge_commit": "1b3b22e324d431de16dbb4b6911c6f81c68a5695",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-011",
+      "title": "TikTok mode: move the vinyl, name and title to the middle of the screen",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In TikTok mode the vinyl and its name/title sit in the middle of the screen and move together.",
+        "Nothing is added or removed; only positions change.",
+        "The lyric lines are hidden for now; all lyric code and elements are kept so they can be shown again.",
+        "Playback, lyrics and the 3D room view behave as before.",
+        "Checked on a real iPhone, including the notch and a short screen."
+      ],
+      "evidence": [
+        "reports/MEM-011-tiktok-middle-handoff.md",
+        "https://github.com/johnthecool280/Mp3/pull/2",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "dependencies": [
+        "MEM-006"
+      ],
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/2",
+      "work_note": "Mp3 pull request #2 is open and not merged. Includes hiding the lyric lines (code kept, one CSS rule), per the owner on 2026-12-20. Checked in a headless phone-sized browser at three screen sizes only; not tested on a real iPhone. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T00:16:47Z",
+      "github_pr_merged_at": "2026-12-21T00:16:47Z",
+      "github_merge_commit": "31bd829ed359e29778d626ee15aaad54467998d6",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-014",
+      "title": "Automate GitHub status sync and dashboard freshness",
+      "owner": "Project Manager",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "A scheduled GitHub Actions workflow reconciles linked pull-request states from MEMORY and DUN without treating a merge as a Final Testing PASS.",
+        "Tasks that satisfy their completion gate are removed from the active task board and preserved in an archive with their evidence and links.",
+        "Linked GitHub task issues are closed only when the corresponding task has satisfied its completion gate.",
+        "The dashboard shows the last successful sync run, latest commits, automated check results, deployment evidence, and stale or degraded sync states with timestamps.",
+        "GitHub API read failures fail closed and do not archive tasks or close issues.",
+        "Automated tests cover merged, closed-unmerged, final-test, idempotency, and API failure behavior.",
+        "The implementation is validated and documented; merge and deployment remain owner-controlled."
+      ],
+      "evidence": [
+        "scripts/sync_github.py",
+        "scripts/test_github_sync.py",
+        ".github/workflows/sync-github.yml",
+        "sync-status.json",
+        "reports/MEM-014-github-sync-automation.md",
+        "scripts/test_dashboard_js.py",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "issue_number": 18,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/18",
+      "work_note": "Implementation submitted in MEMORY PR #19. GitHub Actions run 50702260939 passed dashboard JavaScript syntax, sync safety/idempotency tests, validator self-tests, and task/Kanban validation on commit b0541b73e807e45d6275317e356098b4204dd9c6. Scheduled sync has not run because the PR is unmerged. Dashboard deployment remains manual and has not been run. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/19",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T00:46:24Z",
+      "github_pr_merged_at": "2026-12-21T00:46:24Z",
+      "github_merge_commit": "903fadf20e454f314665b90dce088e13d89d8557",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-015",
+      "title": "Replace dashboard live GitHub API polling with scheduled snapshot",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Normal dashboard read views no longer poll api.github.com directly.",
+        "The existing authenticated 15-minute sync generates a compact dashboard snapshot with a generation timestamp.",
+        "The dashboard displays stale or unavailable snapshot data clearly and does not present stale data as current.",
+        "Task, issue, pull-request, recent-activity, sync-health, and new-pull-request views remain available from the snapshot.",
+        "Manual pull-request merging remains protected by the owner's locally stored token and explicit confirmation.",
+        "Automated tests cover snapshot generation and dashboard JavaScript syntax.",
+        "The MEMORY task list and Kanban board remain consistent; DUN application files are unchanged."
+      ],
+      "evidence": [
+        "scripts/sync_github.py",
+        "scripts/test_github_sync.py",
+        "scripts/test_dashboard_js.py",
+        "dashboard-data.json",
+        "reports/MEM-015-dashboard-api-snapshot.md",
+        "https://github.com/johnthecool280/Memory-/pull/21",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "issue_number": 20,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/20",
+      "work_note": "Implementation submitted in MEMORY PR #21. Snapshot-backed dashboard read paths and authenticated snapshot generation are implemented. CI on the latest candidate commit is pending; real-iPhone testing is NOT RUN. Merge and deployment remain owner-controlled. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/21",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T01:31:34Z",
+      "github_pr_merged_at": "2026-12-21T01:31:34Z",
+      "github_merge_commit": "1e839bdd2a59299f4b6a1cb680f31874449859f1",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-016",
+      "title": "Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "The 3D room intro panel and dunscene.js are removed from the dashboard only; the DUN app is untouched.",
+        "KANBAN.md, CHANGELOG.md and START_HERE.md are generated by scripts/build_board.py; running it twice changes nothing.",
+        "Open pull requests show merge readiness, a stacked-on-another-branch warning, a suggested merge order and their task; tasks in review with a quiet Issue show a stale flag.",
+        "Tasks in review/integration/final_testing have an owner device checklist that can be posted to the task Issue; the merge token expires after 30 days.",
+        "A bug report form can copy a private report or create a public Issue after confirmation.",
+        "CI fails on stray CSS or code text in index.html; the validator, sync and generator tests pass.",
+        "PR previews for the DUN app are documented but not installed, because they change the Mp3 repository and a Pages setting."
+      ],
+      "evidence": [
+        "reports/MEM-016-dashboard-upgrade-handoff.md",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "dependencies": [],
+      "work_note": "Owner asked for all seven suggested improvements and for the dashboard 3D panel to be removed (not the DUN app intro). Tested in headless Chromium with mocked GitHub only; real phone, real GitHub API and a real Actions run are NOT RUN. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "pull_request_url": "https://github.com/johnthecool280/Memory-/pull/22",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-21T04:10:16Z",
+      "github_pr_merged_at": "2026-12-21T04:10:16Z",
+      "github_merge_commit": "d01ccaa58c22ebc53692160aff65c508a86d975e",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
+    },
+    {
+      "id": "MEM-018",
+      "title": "Bug fix: hide spectrum bars in Content mode when Lyrics are off",
+      "owner": "Coding Specialist",
+      "status": "done",
+      "priority": "medium",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "In Content/TikTok mode with Lyrics OFF, the spectrum (sound bar) background is not shown.",
+        "Lyrics ON, vinyl and title position, playback and the 3D room intro are unchanged.",
+        "The spectrum canvas and drawSpec code are kept, with a comment on how to restore it."
+      ],
+      "evidence": [
+        "reports/MEM-018-hide-spectrum-handoff.md",
+        "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md"
+      ],
+      "dependencies": [
+        "MEM-017"
+      ],
+      "work_note": "Owner reported the sound bar still showing behind the vinyl when Lyrics are off. One CSS rule shown the canvas only in the Lyrics-off state; it now stays hidden. Tested in headless Chromium at 4 phone sizes only; real iPhone NOT RUN. Not merged or deployed. Owner confirmed on 2026-12-23 that this task is working and complete. Detailed device/browser test method and exact tested commit were not specified; see reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/7",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-23T04:46:02Z",
+      "github_merge_commit": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+      "github_pr_merged_at": "2026-12-23T04:46:02Z",
+      "final_test": {
+        "result": "PASS",
+        "report": "reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md",
+        "completed_at": "2026-12-23",
+        "verification": "Owner-confirmed functional pass; detailed device/browser test method and exact tested commit not specified."
+      },
+      "archived_at": "2026-12-23T23:43:00Z",
+      "archive_reason": "Owner-confirmed complete on 2026-12-23; moved from active board to archive."
     }
   ],
-  "updated_at": "2026-12-23T00:00:00Z"
+  "updated_at": "2026-12-23T23:43:00Z"
 }
