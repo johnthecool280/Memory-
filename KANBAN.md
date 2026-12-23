@@ -25,7 +25,7 @@ _No tasks currently in this stage._
 - [ ] **MEM-014 — Automate GitHub status sync and dashboard freshness** — Project Manager · High · [Issue #18](https://github.com/johnthecool280/Memory-/issues/18) · [PR #19](https://github.com/johnthecool280/Memory-/pull/19)
 - [ ] **MEM-015 — Replace dashboard live GitHub API polling with scheduled snapshot** — Coding Specialist · High · [Issue #20](https://github.com/johnthecool280/Memory-/issues/20) · [PR #21](https://github.com/johnthecool280/Memory-/pull/21)
 - [ ] **MEM-016 — Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check** — Coding Specialist · High
-- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5) · [Project specification](reports/MEM-017-minor-bugs.md)
+- [ ] **MEM-017 — Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation** — Project Manager · High · MIN-004 PASS; MIN-001–003 still need testing · [MIN-004 test report](reports/MIN-004-final-test-pass.md) · [Issue #23](https://github.com/johnthecool280/Memory-/issues/23) · [DUN Issue #5](https://github.com/johnthecool280/Mp3/issues/5)
 - [ ] **MEM-018 — Bug fix: hide spectrum bars in Content mode when Lyrics are off** — Coding Specialist · Medium · [Pull request](https://github.com/johnthecool280/Mp3/pull/7) · [Handoff report](reports/MEM-018-hide-spectrum-handoff.md)
 
 ## Failed — Return to Project Manager
