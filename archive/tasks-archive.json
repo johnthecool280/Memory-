@@ -200,7 +200,42 @@
       "work_note": "Approved by the owner on 2026-12-20 after review of the iPhone screen recording. Dashboard panel, task cards, Kanban sections, recent activity, and 3D preview were visibly present without an obvious mobile layout break. MEMORY task validator and GitHub Pages deployment both passed on main commit 8fbfd3192a270fc644e69eace242fa04a76940da. Intermittent GitHub API 403 responses remain a known, non-blocking limitation affecting some GitHub extras; the task board remains visible. No 403 remediation was included in this task.",
       "archived_at": "2026-12-21T01:18:00Z",
       "archive_reason": "Completion gate satisfied; moved out of active dashboard by GitHub sync."
+    },
+    {
+      "id": "MEM-017",
+      "title": "Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation",
+      "owner": "Project Manager",
+      "status": "done",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "MIN-001: Rename Loudness to Volume and make the control apply actual audio gain in decibels; trace the existing audio path first, keep displayed and applied gain aligned, preserve behavior across song changes where appropriate, and prevent unwanted clipping or distortion.",
+        "MIN-002: Strictly isolate Library playback from Content/TikTok playback. Starting a song in either mode must not activate, navigate to, or take control of the other mode. Prevent duplicate audio and cross-mode event/control ownership while preserving Convert Page behavior.",
+        "MIN-003: In Content/TikTok only, Lyrics ON moves the vinyl toward the top and displays readable lyrics underneath; Lyrics OFF hides lyrics and restores the vinyl to its original middle position with no leftover gap. Keep transitions smooth and preserve lyric synchronization. Do not change Library or Convert layouts.",
+        "MIN-004: Only Convert Page/Mode can edit the filename; the Content Mode title automatically reflects the Convert filename and is read-only. Preserve audio, cover art, playback, conversion, and file identity.",
+        "All four changes remain limited to their requested scope, are reviewed independently where practical, and are tested for regressions on iPhone-sized layouts. Report browser-only versus real-iPhone checks honestly.",
+        "No task is marked Done without the required Final Testing PASS evidence. No merge or deployment occurs without explicit owner approval."
+      ],
+      "evidence": [
+        "reports/MEM-017-minor-bugs.md",
+        "https://github.com/johnthecool280/Mp3/issues/5",
+        "reports/MEM-017-minor-bugs-handoff.md",
+        "reports/MIN-004-final-test-pass.md",
+        "https://github.com/johnthecool280/Mp3/pull/10",
+        "reports/MIN-003-final-test-pass.md",
+        "reports/MIN-001-MIN-002-final-test-pass.md"
+      ],
+      "issue_number": 23,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/23",
+      "work_note": "All four Minor Bugs requirements passed owner-confirmed functional testing on 2026-12-23. MIN-003 and MIN-004 have individual pass reports; MIN-001 and MIN-002 are documented together in reports/MIN-001-MIN-002-final-test-pass.md. Device/browser details were not specified for MIN-001 to MIN-003; MIN-004 was confirmed on the owner's iPhone. DUN PR #10 contains the working filename-sync fix.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/10",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-22T06:06:53Z",
+      "github_pr_merged_at": "2026-12-22T06:06:53Z",
+      "github_merge_commit": "fd837a6af2f485e412f758ef90950f564d3ba471",
+      "archived_at": "2026-12-23T00:00:00Z",
+      "archive_reason": "All four MIN requirements received owner-confirmed PASS results; moved from active board to archive."
     }
   ],
-  "updated_at": "2026-12-21T01:18:00Z"
+  "updated_at": "2026-12-23T00:00:00Z"
 }
