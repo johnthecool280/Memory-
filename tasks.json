@@ -88,6 +88,28 @@
       ],
       "work_note": "From the owner's screen recording of 2026-12-23. Tested in headless Chromium at 414x896 with synthetic pointer events only; real iPhone NOT RUN. Could not tell from the recording which card caused the pop-up. Not merged or deployed.",
       "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/12"
+    },
+    {
+      "id": "MEM-021",
+      "title": "Bug fix: Content mode swipe from homepage, duplicated page on swipe right, hide idle pages",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Swiping left on the homepage opens Content mode again, and swiping right returns to the homepage.",
+        "Swiping right on the Library or homepage no longer shows a second copy of the page (iPhone edge back-swipe kept away).",
+        "Pages that are fully covered or off-screen (Library open, Content open) are hidden until needed; audio keeps playing.",
+        "Library, Convert and Content modes, playback isolation (MIN-002) and the Recently played row scrolling are unchanged."
+      ],
+      "evidence": [
+        "reports/MEM-021-swipe-pages-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-019"
+      ],
+      "work_note": "From the owner's report and two screenshots of 2026-12-23. Tested in headless Chromium at 414x896 only; the iPhone edge back-swipe fix cannot be reproduced there, so real iPhone NOT RUN. Content mode stays off while a Library song is the active playback (unchanged MIN-002 rule). Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/13"
     }
   ]
 }

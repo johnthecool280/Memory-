@@ -15,6 +15,7 @@ _No tasks currently in this stage._
 
 ## Review
 - [ ] **MEM-020 — Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/12) · [Handoff report](reports/MEM-020-home-glitches-handoff.md)
+- [ ] **MEM-021 — Bug fix: Content mode swipe from homepage, duplicated page on swipe right, hide idle pages** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/13) · [Handoff report](reports/MEM-021-swipe-pages-handoff.md)
 
 ## Integration
 _No tasks currently in this stage._
