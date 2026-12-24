@@ -69,6 +69,35 @@
         "completed_at": "2026-12-23",
         "verification": "Owner-confirmed completion: all bugs were fixed in earlier DUN project work. Exact bug-to-PR mapping and fresh test methods were not supplied; no new regression or real-device test is claimed."
       }
+    },
+    {
+      "id": "MEM-019",
+      "title": "DUN homepage redesign (project)",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Phase 0: existing DUN code is inspected and an implementation plan is written before any edit.",
+        "HOME-00 to HOME-10 in docs/projects/MEM-019/SPEC.md are built in order, each tested before the next.",
+        "The new homepage is the default screen and matches the sketch at 414x896.",
+        "Recently played playlists (max 7 shown), Search and Convert transitions, recently played songs (max 9) and the Now Playing bar work, reusing existing systems.",
+        "Library, Content and Convert modes, playback and user data are preserved.",
+        "App changes go through a Mp3 pull request; nothing is merged or deployed without the owner's approval."
+      ],
+      "evidence": [
+        "https://github.com/johnthecool280/Mp3/pull/11",
+        "https://github.com/johnthecool280/Memory-/pull/31",
+        "docs/projects/MEM-019/SPEC.md",
+        "docs/projects/MEM-019/homepage-sketch.png",
+        "reports/MEM-019-homepage-redesign-handoff.md",
+        "docs/projects/MEM-019/PLAN.md"
+      ],
+      "dependencies": [],
+      "work_note": "Built; app PR ready to try (not merged). Headless browser checks passed. Real iPhone, real audio, lock screen, lyrics and 3D intro NOT RUN.",
+      "issue_number": 30,
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/30",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/11"
     }
   ]
 }

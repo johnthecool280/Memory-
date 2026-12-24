@@ -1,0 +1,2 @@
+- Added project MEM-019 (DUN homepage redesign) to the board as To Do, with the owner's spec and sketch. No app code changed.
+- MEM-019: homepage built in DUN pull request https://github.com/johnthecool280/Mp3/pull/11 (not merged); moved to Review.
