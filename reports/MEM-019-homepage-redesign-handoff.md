@@ -17,7 +17,7 @@ Project recorded on the board. No DUN app code was inspected or changed.
 Task and board validator. No app, browser or device checks were run.
 
 ## Known issues or risks
-- The spec refers to a Search Page screenshot that was not supplied.
+- Owner decision (2026-12-23): the Search Page reference is the Search page already in DUN.
 - Owner decision (2026-12-23): follow the sketch's wide cards (about one and a half visible at 414 px), not the spec's four visible; swipe up to nine.
 - The sketch shows the song name on a separate strip and no Now Playing bar; the written spec asks for a faded-in name and a bottom bar.
 
