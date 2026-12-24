@@ -1,25 +1,25 @@
 # Specialist Handoff
 
 - **Task ID/title:** MEM-019 — DUN homepage redesign (project)
-- **Sending role:** Project Manager
-- **Receiving role:** Coding Specialist
-- **Status:** in_progress (Phase 0 done)
+- **Sending role:** Coding Specialist
+- **Receiving role:** Final Testing
+- **Status:** review
 - **Date:** 2026-12-23
 
 ## Work completed
-Project recorded on the board. Phase 0: DUN code read at 466310a; plan in docs/projects/MEM-019/PLAN.md. No app code changed.
+Homepage built (HOME-00 to HOME-10) on branch mem-019-homepage: https://github.com/johnthecool280/Mp3/pull/11
+Owner decisions: Search reference is DUN's existing Search page; wide recent-song cards, up to 9; Random plays any song.
+Left to Claude: a playlist counts as recently played only when played from inside it (and when created).
 
 ## Files and paths
-- docs/projects/MEM-019/SPEC.md (owner's specification, verbatim)
-- docs/projects/MEM-019/homepage-sketch.png (owner's sketch)
+index.html, sw.js (cache vtm-v70) in johnthecool280/Mp3.
 
 ## Checks performed
-Task and board validator. No app, browser or device checks were run.
+Headless Chromium, generated test audio, 414x896 (overflow also 375x667, 430x932): playlist grid, navigation and Back, playback, recent songs, Search, conversion, Content mode isolation, deletion, reload. All passed.
+NOT RUN: real iPhone, real audio, lock screen, lyrics lookup, 3D room intro, reduced motion, update from the old installed cache.
 
 ## Known issues or risks
-- Owner decision (2026-12-23): the Search Page reference is the Search page already in DUN.
-- Owner decision (2026-12-23): follow the sketch's wide cards (about one and a half visible at 414 px), not the spec's four visible; swipe up to nine.
-- The sketch shows the song name on a separate strip and no Now Playing bar; the written spec asks for a faded-in name and a bottom bar.
+Older playlists appear on Home only after being played. Added a Home settings button and a Convert Back button that the sketch does not show.
 
 ## Next action
-Owner answers the two questions in PLAN.md, then step 1 of the plan.
+Owner tries it on an iPhone, then decides whether to merge.

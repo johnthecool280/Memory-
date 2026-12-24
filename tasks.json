@@ -74,7 +74,7 @@
       "id": "MEM-019",
       "title": "DUN homepage redesign (project)",
       "owner": "Coding Specialist",
-      "status": "in_progress",
+      "status": "review",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -86,6 +86,7 @@
         "App changes go through a Mp3 pull request; nothing is merged or deployed without the owner's approval."
       ],
       "evidence": [
+        "https://github.com/johnthecool280/Mp3/pull/11",
         "https://github.com/johnthecool280/Memory-/pull/31",
         "docs/projects/MEM-019/SPEC.md",
         "docs/projects/MEM-019/homepage-sketch.png",
@@ -93,9 +94,10 @@
         "docs/projects/MEM-019/PLAN.md"
       ],
       "dependencies": [],
-      "work_note": "Phase 0 done: plan in docs/projects/MEM-019/PLAN.md. No app code changed. Waiting on two owner answers (Random; which playlist counts as recently played) before building.",
+      "work_note": "Built; app PR ready to try (not merged). Headless browser checks passed. Real iPhone, real audio, lock screen, lyrics and 3D intro NOT RUN.",
       "issue_number": 30,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/30"
+      "issue_url": "https://github.com/johnthecool280/Memory-/issues/30",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/11"
     }
   ]
 }

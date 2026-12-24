@@ -11,10 +11,10 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## In Progress
-- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
+_No tasks currently in this stage._
 
 ## Review
-_No tasks currently in this stage._
+- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
 
 ## Integration
 _No tasks currently in this stage._
