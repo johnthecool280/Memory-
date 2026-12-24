@@ -8,10 +8,10 @@ Follow [AI and Specialist Instructions](AGENT_INSTRUCTIONS.md) before claiming o
 _No tasks currently in this stage._
 
 ## To Do
-- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
+_No tasks currently in this stage._
 
 ## In Progress
-_No tasks currently in this stage._
+- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
 
 ## Review
 _No tasks currently in this stage._

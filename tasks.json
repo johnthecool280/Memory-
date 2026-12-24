@@ -73,8 +73,8 @@
     {
       "id": "MEM-019",
       "title": "DUN homepage redesign (project)",
-      "owner": "Project Manager",
-      "status": "todo",
+      "owner": "Coding Specialist",
+      "status": "in_progress",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -89,10 +89,11 @@
         "https://github.com/johnthecool280/Memory-/pull/31",
         "docs/projects/MEM-019/SPEC.md",
         "docs/projects/MEM-019/homepage-sketch.png",
-        "reports/MEM-019-homepage-redesign-handoff.md"
+        "reports/MEM-019-homepage-redesign-handoff.md",
+        "docs/projects/MEM-019/PLAN.md"
       ],
       "dependencies": [],
-      "work_note": "Not started. Owner decided: Search reference is DUN's existing Search page (no screenshot needed); recently played songs use the sketch's wide cards, swipe up to 9. Next: Phase 0 code inspection and plan.",
+      "work_note": "Phase 0 done: plan in docs/projects/MEM-019/PLAN.md. No app code changed. Waiting on two owner answers (Random; which playlist counts as recently played) before building.",
       "issue_number": 30,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/30"
     }
