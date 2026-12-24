@@ -14,7 +14,7 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-_No tasks currently in this stage._
+- [ ] **MEM-020 — Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/12) · [Handoff report](reports/MEM-020-home-glitches-handoff.md)
 
 ## Integration
 _No tasks currently in this stage._

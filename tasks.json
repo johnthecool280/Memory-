@@ -66,6 +66,28 @@
       "github_pr_updated_at": "2026-12-24T00:20:41Z",
       "github_pr_merged_at": "2026-12-24T00:20:41Z",
       "github_merge_commit": "638a27e4c730b163d43a85db36314e13ac729138"
+    },
+    {
+      "id": "MEM-020",
+      "title": "Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "A swipe or scroll that ends on a Recently played card or playlist tile does not start a song or open the player.",
+        "A real tap on a card still plays the song or opens the playlist.",
+        "Existing playlists whose songs have been played show on the homepage (max 7), alongside Add playlist and Random.",
+        "Library, Content and Convert modes and playback are unchanged."
+      ],
+      "evidence": [
+        "reports/MEM-020-home-glitches-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-019"
+      ],
+      "work_note": "From the owner's screen recording of 2026-12-23. Tested in headless Chromium at 414x896 with synthetic pointer events only; real iPhone NOT RUN. Could not tell from the recording which card caused the pop-up. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/12"
     }
   ]
 }

@@ -1,0 +1,1 @@
+- MEM-020: homepage fixes from the owner's recording: swipes ending on a card no longer open the player, and existing playlists show on the homepage (Mp3 pull request 12, not merged). Headless-browser tests only; real iPhone test not run.
