@@ -8,6 +8,8 @@
 - Recorded owner-confirmed PASS results, archived the tasks and synchronized the active board.
 - Detailed device/browser methods and exact tested commits were not specified; no additional testing or deployment is claimed.
 - MEM-012 remains in Backlog pending owner activation.
+- MEM-021: Content mode opens from the homepage again, the iPhone edge back-swipe no longer shows a second copy of the page, and pages that are covered or off-screen are hidden (Mp3 pull request 13, not merged). Headless-browser tests only; real iPhone test not run.
+- MEM-020: homepage fixes from the owner's recording: swipes ending on a card no longer open the player, and existing playlists show on the homepage (Mp3 pull request 12, not merged). Headless-browser tests only; real iPhone test not run.
 - Added project MEM-019 (DUN homepage redesign) to the board as To Do, with the owner's spec and sketch. No app code changed.
 - MEM-019: homepage built in DUN pull request https://github.com/johnthecool280/Mp3/pull/11 (not merged); moved to Review.
 - # 2026-12-23 — MEM-012 owner-confirmed closeout
