@@ -11,17 +11,9 @@ Read this first, then `AGENT_INSTRUCTIONS.md`. It is a snapshot of the active bo
 - Never mark a task Done without a recorded Final Testing PASS. Say plainly which checks were browser-only.
 - Edit `tasks.json` and add a file in `changelog/`; run `python scripts/build_board.py` to refresh `KANBAN.md`.
 
-## Active tasks (last GitHub sync: 2026-12-23T22:38:35Z)
+## Active tasks (last GitHub sync: 2026-12-24T02:55:50Z)
 
 | Task | Status | Owner | Waiting on | Links | Title |
 |---|---|---|---|---|---|
-| MEM-007 | review | Coding Specialist | MEM-003 | - | 3D room intro for DUN content mode |
-| MEM-008 | final testing | Coding Specialist | MEM-006 | [PR](https://github.com/johnthecool280/Mp3/pull/1) | TikTok mode: centre and lower the vinyl, hide .mp3 in the title |
-| MEM-011 | final testing | Coding Specialist | MEM-006 | [PR](https://github.com/johnthecool280/Mp3/pull/2) | TikTok mode: move the vinyl, name and title to the middle of the screen |
-| MEM-012 | backlog | Project Manager | MEM-011 | - | Bug Hunt (project): fix the bugs the owner finds on any DUN page |
-| MEM-014 | final testing | Project Manager | - | [PR](https://github.com/johnthecool280/Memory-/pull/19) [Issue](https://github.com/johnthecool280/Memory-/issues/18) | Automate GitHub status sync and dashboard freshness |
-| MEM-015 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Memory-/pull/21) [Issue](https://github.com/johnthecool280/Memory-/issues/20) | Replace dashboard live GitHub API polling with scheduled snapshot |
-| MEM-016 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Memory-/pull/22) | Dashboard and workflow upgrade: remove 3D panel, generated board files, merge badges, device checklist, bug form, CI page check |
-| MEM-017 | final testing | Project Manager | - | [PR](https://github.com/johnthecool280/Mp3/pull/6) [Issue](https://github.com/johnthecool280/Memory-/issues/23) | Minor Bugs project: volume gain, mode isolation, lyrics layout, and filename separation |
-| MEM-018 | final testing | Coding Specialist | MEM-017 | [PR](https://github.com/johnthecool280/Mp3/pull/7) | Bug fix: hide spectrum bars in Content mode when Lyrics are off |
+| MEM-019 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Mp3/pull/11) [Issue](https://github.com/johnthecool280/Memory-/issues/30) | DUN homepage redesign (project) |
 
