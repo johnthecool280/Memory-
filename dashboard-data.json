@@ -1,7 +1,19 @@
 {
-  "generated_at": "2026-12-23T22:38:35Z",
+  "generated_at": "2026-12-24T02:55:50Z",
   "stale_after_minutes": 30,
   "issues": [
+    {
+      "number": 30,
+      "title": "MEM-019 — DUN homepage redesign (project)",
+      "html_url": "https://github.com/johnthecool280/Memory-/issues/30",
+      "updated_at": "2026-12-24T00:13:00Z"
+    },
+    {
+      "number": 28,
+      "title": "MEM-012 — Bug Hunt for owner-reported DUN bugs",
+      "html_url": "https://github.com/johnthecool280/Memory-/issues/28",
+      "updated_at": "2026-12-23T23:50:26Z"
+    },
     {
       "number": 23,
       "title": "MEM-017 — Minor Bugs project: four DUN MP3 fixes",
@@ -26,70 +38,70 @@
     "johnthecool280/Memory-": {
       "commits": [
         {
-          "sha": "8bfb67235e7f1e577efdb070fa85371524e2cfd6",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/8bfb67235e7f1e577efdb070fa85371524e2cfd6",
+          "sha": "de434183380748514a96f781fcb519ede113c7fd",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/de434183380748514a96f781fcb519ede113c7fd",
           "commit": {
-            "message": "chore: refresh generated board files",
+            "message": "Merge pull request #31 from johnthecool280/mem-019-homepage-redesign\n\nMEM-019: add DUN homepage redesign project",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T17:48:38Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-24T00:14:13Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T17:48:38Z"
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-24T00:14:13Z"
             }
           }
         },
         {
-          "sha": "5e1f26f7b148302f97cfb9e58b2f6735b70d863e",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/5e1f26f7b148302f97cfb9e58b2f6735b70d863e",
+          "sha": "cb00f1b3e72c04691b57dadf500d2bddbc7f5a9d",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/cb00f1b3e72c04691b57dadf500d2bddbc7f5a9d",
           "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
+            "message": "MEM-019: homepage built, move to review\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYfwQrpV3KrG4W5HRYwe",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T17:48:37Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:12:57Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T17:48:37Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:12:57Z"
             }
           }
         },
         {
-          "sha": "90694091cc071e2b60b170d76deac09e9671f40b",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/90694091cc071e2b60b170d76deac09e9671f40b",
+          "sha": "30540950769b4873b0f72501fecd4fd8521d695d",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/30540950769b4873b0f72501fecd4fd8521d695d",
           "commit": {
-            "message": "chore: refresh generated board files",
+            "message": "MEM-019: Phase 0 findings and plan\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYfwQrpV3KrG4W5HRYwe",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T10:57:04Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:03:01Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T10:57:04Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:03:01Z"
             }
           }
         },
         {
-          "sha": "2b93b6ab0c82c446e157a065f9f1be37b9200be2",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/2b93b6ab0c82c446e157a065f9f1be37b9200be2",
+          "sha": "345b40102ab145860f1f18178a18227b9136d23e",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/345b40102ab145860f1f18178a18227b9136d23e",
           "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
+            "message": "MEM-019: use DUN's existing Search page as reference\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYfwQrpV3KrG4W5HRYwe",
             "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T10:57:02Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:01:43Z"
             },
             "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-23T10:57:02Z"
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-24T00:01:43Z"
             }
           }
         }
@@ -101,47 +113,23 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
-          "created_at": "2026-12-23T22:38:12Z",
-          "updated_at": "2026-12-23T22:38:28Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51455117403",
-          "head_sha": "8bfb67235e7f1e577efdb070fa85371524e2cfd6",
+          "created_at": "2026-12-24T02:55:39Z",
+          "updated_at": "2026-12-24T02:55:47Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51495774235",
+          "head_sha": "de434183380748514a96f781fcb519ede113c7fd",
           "path": ".github/workflows/sync-github.yml"
         },
         {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
+          "name": "Validate MEMORY",
+          "display_title": "Merge pull request #31 from johnthecool280/mem-019-homepage-redesign",
+          "event": "push",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-23T17:48:41Z",
-          "updated_at": "2026-12-23T17:49:29Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51398773851",
-          "head_sha": "8bfb67235e7f1e577efdb070fa85371524e2cfd6",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-23T17:48:39Z",
-          "updated_at": "2026-12-23T17:48:43Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51398769484",
-          "head_sha": "5e1f26f7b148302f97cfb9e58b2f6735b70d863e",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "Sync MEMORY with GitHub",
-          "display_title": "Sync MEMORY with GitHub",
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-23T17:48:08Z",
-          "updated_at": "2026-12-23T17:48:42Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51398661542",
-          "head_sha": "90694091cc071e2b60b170d76deac09e9671f40b",
-          "path": ".github/workflows/sync-github.yml"
+          "created_at": "2026-12-24T00:14:16Z",
+          "updated_at": "2026-12-24T00:14:53Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51471033445",
+          "head_sha": "de434183380748514a96f781fcb519ede113c7fd",
+          "path": ".github/workflows/validate-memory.yml"
         },
         {
           "name": "pages build and deployment",
@@ -149,81 +137,105 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-23T10:57:06Z",
-          "updated_at": "2026-12-23T10:57:58Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51314998825",
-          "head_sha": "90694091cc071e2b60b170d76deac09e9671f40b",
+          "created_at": "2026-12-24T00:14:16Z",
+          "updated_at": "2026-12-24T00:15:00Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51471032082",
+          "head_sha": "de434183380748514a96f781fcb519ede113c7fd",
           "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-019: add DUN homepage redesign project",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T00:13:04Z",
+          "updated_at": "2026-12-24T00:13:19Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51470844253",
+          "head_sha": "cb00f1b3e72c04691b57dadf500d2bddbc7f5a9d",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-019: homepage built, move to review",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-24T00:13:01Z",
+          "updated_at": "2026-12-24T00:13:19Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51470835174",
+          "head_sha": "cb00f1b3e72c04691b57dadf500d2bddbc7f5a9d",
+          "path": ".github/workflows/validate-memory.yml"
         }
       ]
     },
     "johnthecool280/Mp3": {
       "commits": [
         {
-          "sha": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/34c4af63b6508e03b481d7a170f6f930f8aaca8e",
+          "sha": "638a27e4c730b163d43a85db36314e13ac729138",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/638a27e4c730b163d43a85db36314e13ac729138",
           "commit": {
-            "message": "Merge pull request #7 from johnthecool280/mem-018-hide-spectrum\n\nTikTok mode: hide spectrum bars when Lyrics are off",
+            "message": "Merge pull request #11 from johnthecool280/mem-019-homepage\n\nMEM-019: DUN homepage redesign",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-23T04:46:01Z"
+              "date": "2026-12-24T00:20:40Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "date": "2026-12-23T04:46:01Z"
+              "date": "2026-12-24T00:20:40Z"
             }
           }
         },
         {
-          "sha": "9c443144d472312056315deb8d9cd104353fb243",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/9c443144d472312056315deb8d9cd104353fb243",
+          "sha": "7702d837c064cdb68bd82ca3e33f798047136362",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/7702d837c064cdb68bd82ca3e33f798047136362",
           "commit": {
-            "message": "TikTok mode: hide the spectrum bars when Lyrics are off\n\nThe spectrum canvas (#tkspec) was shown only in the Lyrics-off state. It is now\nkept hidden; the canvas and drawSpec() stay in place, and a comment says how to\nrestore it. Bumps the service worker cache to v69.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "MEM-019: new DUN homepage (HOME-00 to HOME-10)\n\nHome is the first screen: recently played playlists, Search, Convert mode,\nrecently played songs and a Now Playing bar. Reuses the Library player,\nplaylists and search. Adds Back handling. Build 60, cache vtm-v70.\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYfwQrpV3KrG4W5HRYwe",
             "author": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-22T06:23:38Z"
+              "date": "2026-12-24T00:12:42Z"
             },
             "committer": {
               "name": "Claude",
               "email": "noreply@anthropic.com",
-              "date": "2026-12-22T06:23:38Z"
+              "date": "2026-12-24T00:12:42Z"
             }
           }
         },
         {
-          "sha": "fd837a6af2f485e412f758ef90950f564d3ba471",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/fd837a6af2f485e412f758ef90950f564d3ba471",
+          "sha": "466310a1bb598cb1b41cc3da52d1dea346658e99",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/466310a1bb598cb1b41cc3da52d1dea346658e99",
           "commit": {
-            "message": "Merge MEM-017 Minor Bugs (MIN-001 to MIN-004) (#6)\n\nMEM-017 Minor Bugs: Volume, playback ownership, Lyrics layout, separate names",
+            "message": "Merge pull request #10 from johnthecool280/fix/min-004-live-input-sync\n\nFix MIN-004: sync Content Mode title on every filename edit",
             "author": {
               "name": "johnthecool280",
               "email": "oithey2007@gmail.com",
-              "date": "2026-12-22T06:06:52Z"
+              "date": "2026-12-23T23:34:25Z"
             },
             "committer": {
               "name": "GitHub",
               "email": "noreply@github.com",
-              "date": "2026-12-22T06:06:52Z"
+              "date": "2026-12-23T23:34:25Z"
             }
           }
         },
         {
-          "sha": "f081930a88fa06cbb42219659c1419e9327732ea",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/f081930a88fa06cbb42219659c1419e9327732ea",
+          "sha": "5b9787a933587b62a12cd2bc6190e53bb2401c98",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/5b9787a933587b62a12cd2bc6190e53bb2401c98",
           "commit": {
-            "message": "Bump service worker cache to v68 so phones pick up MEM-017 changes\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "message": "Fix MIN-004: sync Content Mode title directly from Convert input",
             "author": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:14:32Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-23T23:33:38Z"
             },
             "committer": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-22T01:14:32Z"
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-23T23:33:38Z"
             }
           }
         }
@@ -235,58 +247,58 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "success",
+          "created_at": "2026-12-24T00:20:42Z",
+          "updated_at": "2026-12-24T00:21:48Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51472060518",
+          "head_sha": "638a27e4c730b163d43a85db36314e13ac729138",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-23T23:34:27Z",
+          "updated_at": "2026-12-23T23:35:14Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51464653392",
+          "head_sha": "466310a1bb598cb1b41cc3da52d1dea346658e99",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-23T23:23:18Z",
+          "updated_at": "2026-12-23T23:24:16Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51462818763",
+          "head_sha": "91cd9452c6a7abb78ef65f2b5fdd81930f40e61d",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-23T23:01:58Z",
+          "updated_at": "2026-12-23T23:03:14Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51459203107",
+          "head_sha": "0b889d0f5ff742759a2971cc722bc1a8979d24c4",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
           "created_at": "2026-12-23T04:46:04Z",
           "updated_at": "2026-12-23T04:47:10Z",
           "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51249918484",
           "head_sha": "34c4af63b6508e03b481d7a170f6f930f8aaca8e",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-22T06:06:55Z",
-          "updated_at": "2026-12-22T06:07:59Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50987115526",
-          "head_sha": "fd837a6af2f485e412f758ef90950f564d3ba471",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-21T00:21:44Z",
-          "updated_at": "2026-12-21T00:22:34Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50700330405",
-          "head_sha": "466f480a0ec012246ce0cd914c79e19711e28917",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-21T00:16:49Z",
-          "updated_at": "2026-12-21T00:17:38Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50699775368",
-          "head_sha": "31bd829ed359e29778d626ee15aaad54467998d6",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-20T05:10:15Z",
-          "updated_at": "2026-12-20T05:11:17Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/50584498544",
-          "head_sha": "1b3b22e324d431de16dbb4b6911c6f81c68a5695",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]

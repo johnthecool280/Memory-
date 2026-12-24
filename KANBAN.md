@@ -14,13 +14,13 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
+_No tasks currently in this stage._
 
 ## Integration
 _No tasks currently in this stage._
 
 ## Final Testing
-_No tasks currently in this stage._
+- [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
 
 ## Failed — Return to Project Manager
 > **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.
@@ -32,7 +32,7 @@ _No tasks currently in this stage._
 MEM-017 — Minor Bugs project — MIN-001–004 owner-confirmed PASS.
 MEM-007, MEM-008, MEM-011, MEM-014, MEM-015, MEM-016, MEM-018 — owner-confirmed complete on 2026-12-23; archived with evidence in [reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md](reports/OWNER-CONFIRMED-COMPLETION-2026-12-23.md).
 Historical completed tasks are retained in [archive/tasks-archive.json](archive/tasks-archive.json).
-- [x] **MEM-012 — Bug Hunt (project): fix the bugs the owner finds on any DUN page** — Project Manager · Medium · owner-confirmed closeout; prior DUN bug-fix work is recorded in [the closeout report](reports/MEM-012-owner-confirmed-closeout-2026-12-23.md).
+_No completed tasks in the active board. 18 historical task(s) are retained in [archive/tasks-archive.json](archive/tasks-archive.json)._
 
 ## Working rules
 - Update tasks.json and this board together.

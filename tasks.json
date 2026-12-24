@@ -35,46 +35,10 @@
   },
   "tasks": [
     {
-      "id": "MEM-012",
-      "title": "Bug Hunt (project): fix the bugs the owner finds on any DUN page",
-      "owner": "Project Manager",
-      "status": "done",
-      "priority": "medium",
-      "requires_final_test": true,
-      "acceptance_criteria": [
-        "Waits until MEM-011 is Done; then the owner activates it.",
-        "Each bug the owner reports is investigated for its real cause before any fix, and fixed without removing features or redesigning unrelated parts of DUN.",
-        "Each fix is checked on iPhone-sized layouts and for regressions, and its report says plainly which checks were browser-only and which were on a real device.",
-        "Playback, lyrics, Simple Mode and Advanced Mode keep working after every fix."
-      ],
-      "evidence": [
-        "reports/MEM-012-owner-confirmed-closeout-2026-12-23.md",
-        "reports/MEM-017-minor-bugs.md",
-        "reports/MIN-001-MIN-002-final-test-pass.md",
-        "reports/MIN-003-final-test-pass.md",
-        "reports/MIN-004-final-test-pass.md",
-        "reports/MEM-018-hide-spectrum-handoff.md",
-        "https://github.com/johnthecool280/Mp3/pull/4",
-        "https://github.com/johnthecool280/Mp3/pull/10"
-      ],
-      "dependencies": [
-        "MEM-011"
-      ],
-      "work_note": "Owner confirmed on 2026-12-23 that all bugs covered by this Bug Hunt had already been fixed through earlier DUN project work. Existing related records include MEM-017 (MIN-001–004), MEM-018 and the Library/Content isolation work. This closes the coordination project without duplicating fixes. Exact one-to-one mapping of every bug to prior task/PR was not supplied; no new device/browser regression run is claimed. See reports/MEM-012-owner-confirmed-closeout-2026-12-23.md.",
-      "issue_number": 28,
-      "issue_url": "https://github.com/johnthecool280/Memory-/issues/28",
-      "final_test": {
-        "result": "PASS",
-        "report": "reports/MEM-012-owner-confirmed-closeout-2026-12-23.md",
-        "completed_at": "2026-12-23",
-        "verification": "Owner-confirmed completion: all bugs were fixed in earlier DUN project work. Exact bug-to-PR mapping and fresh test methods were not supplied; no new regression or real-device test is claimed."
-      }
-    },
-    {
       "id": "MEM-019",
       "title": "DUN homepage redesign (project)",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -97,7 +61,11 @@
       "work_note": "Built; app PR ready to try (not merged). Headless browser checks passed. Real iPhone, real audio, lock screen, lyrics and 3D intro NOT RUN.",
       "issue_number": 30,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/30",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/11"
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/11",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-24T00:20:41Z",
+      "github_pr_merged_at": "2026-12-24T00:20:41Z",
+      "github_merge_commit": "638a27e4c730b163d43a85db36314e13ac729138"
     }
   ]
 }
