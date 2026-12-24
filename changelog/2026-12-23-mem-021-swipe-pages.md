@@ -1,0 +1,1 @@
+- MEM-021: Content mode opens from the homepage again, the iPhone edge back-swipe no longer shows a second copy of the page, and pages that are covered or off-screen are hidden (Mp3 pull request 13, not merged). Headless-browser tests only; real iPhone test not run.
