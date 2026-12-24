@@ -92,7 +92,7 @@
         "reports/MEM-019-homepage-redesign-handoff.md"
       ],
       "dependencies": [],
-      "work_note": "Not started. Spec and sketch saved in docs/projects/MEM-019/. Next: Phase 0 code inspection and plan. Open: Search Page screenshot not supplied; 4 visible songs vs the sketch's card width.",
+      "work_note": "Not started. Owner decided: recently played songs follow the sketch's wide cards (about 1.5 visible), swipe up to 9. Still needed: Search Page screenshot. Next: Phase 0 code inspection and plan.",
       "issue_number": 30,
       "issue_url": "https://github.com/johnthecool280/Memory-/issues/30"
     }
