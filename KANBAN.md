@@ -14,14 +14,15 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-- [ ] **MEM-020 — Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/12) · [Handoff report](reports/MEM-020-home-glitches-handoff.md)
-- [ ] **MEM-021 — Bug fix: Content mode swipe from homepage, duplicated page on swipe right, hide idle pages** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/13) · [Handoff report](reports/MEM-021-swipe-pages-handoff.md)
+_No tasks currently in this stage._
 
 ## Integration
 _No tasks currently in this stage._
 
 ## Final Testing
 - [ ] **MEM-019 — DUN homepage redesign (project)** — Project Manager · High
+- [ ] **MEM-020 — Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/12) · [Handoff report](reports/MEM-020-home-glitches-handoff.md)
+- [ ] **MEM-021 — Bug fix: Content mode swipe from homepage, duplicated page on swipe right, hide idle pages** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/13) · [Handoff report](reports/MEM-021-swipe-pages-handoff.md)
 
 ## Failed — Return to Project Manager
 > **Mandatory failure loop:** Final Testing writes a failure report and returns the task to Project Manager first. The Project Manager diagnoses and reassigns it. The specialist fixes it, then review/integration and Final Testing repeat. A failed task cannot be marked Done or packaged as a DUN ZIP.
