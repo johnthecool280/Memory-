@@ -14,7 +14,7 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-_No tasks currently in this stage._
+- [ ] **MEM-022 — Bug fix: remove the edge touch guard that blocked taps near the screen edges** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/14) · [Handoff report](reports/MEM-022-remove-edge-guard-handoff.md)
 
 ## Integration
 _No tasks currently in this stage._
