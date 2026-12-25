@@ -1,0 +1,1 @@
+- MEM-022: removed the edge touch guard that stopped taps near the screen edges (Mp3 pull request 14, not merged). Headless-browser tests only; real iPhone test not run. The duplicated-page glitch is not fixed by this change.

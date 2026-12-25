@@ -118,6 +118,27 @@
       "github_pr_updated_at": "2026-12-24T05:34:05Z",
       "github_pr_merged_at": "2026-12-24T05:34:05Z",
       "github_merge_commit": "ce6ba35fc278ce46d16fe12cb541ed4e1e6f36c9"
+    },
+    {
+      "id": "MEM-022",
+      "title": "Bug fix: remove the edge touch guard that blocked taps near the screen edges",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Taps that start within 20 px of the left or right screen edge work again.",
+        "No other behaviour from MEM-021 changes (Content swipe from the homepage, hiding covered pages).",
+        "The duplicated-page glitch from the iPhone back swipe is tracked separately and not claimed fixed."
+      ],
+      "evidence": [
+        "reports/MEM-022-remove-edge-guard-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-021"
+      ],
+      "work_note": "Owner reported taps on the edges stopped working after MEM-021. Reproduced in headless Chromium on the live build (edge taps ignored) and confirmed fixed. Real iPhone NOT RUN. The duplicated-page glitch is not fixed by this task; a no-history-on-iPhone change is parked, not pushed. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/14"
     }
   ]
 }
