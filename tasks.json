@@ -123,7 +123,7 @@
       "id": "MEM-022",
       "title": "Bug fix: remove the edge touch guard that blocked taps near the screen edges",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -138,7 +138,11 @@
         "MEM-021"
       ],
       "work_note": "Owner reported taps on the edges stopped working after MEM-021. Reproduced in headless Chromium on the live build (edge taps ignored) and confirmed fixed. Real iPhone NOT RUN. The duplicated-page glitch is not fixed by this task; a no-history-on-iPhone change is parked, not pushed. Not merged or deployed.",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/14"
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/14",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-25T20:19:33Z",
+      "github_pr_merged_at": "2026-12-25T20:19:33Z",
+      "github_merge_commit": "d9b0a39a0b9a42b379a1a55e87c14c8eccadf70f"
     }
   ]
 }
