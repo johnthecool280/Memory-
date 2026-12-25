@@ -11,11 +11,12 @@ Read this first, then `AGENT_INSTRUCTIONS.md`. It is a snapshot of the active bo
 - Never mark a task Done without a recorded Final Testing PASS. Say plainly which checks were browser-only.
 - Edit `tasks.json` and add a file in `changelog/`; run `python scripts/build_board.py` to refresh `KANBAN.md`.
 
-## Active tasks (last GitHub sync: 2026-12-25T16:45:47Z)
+## Active tasks (last GitHub sync: 2026-12-25T21:50:50Z)
 
 | Task | Status | Owner | Waiting on | Links | Title |
 |---|---|---|---|---|---|
 | MEM-019 | final testing | Coding Specialist | - | [PR](https://github.com/johnthecool280/Mp3/pull/11) [Issue](https://github.com/johnthecool280/Memory-/issues/30) | DUN homepage redesign (project) |
 | MEM-020 | final testing | Coding Specialist | MEM-019 | [PR](https://github.com/johnthecool280/Mp3/pull/12) | Bug fix: homepage swipe glitch (player pops open) and existing playlists missing on homepage |
 | MEM-021 | final testing | Coding Specialist | MEM-019 | [PR](https://github.com/johnthecool280/Mp3/pull/13) | Bug fix: Content mode swipe from homepage, duplicated page on swipe right, hide idle pages |
+| MEM-022 | final testing | Coding Specialist | MEM-021 | [PR](https://github.com/johnthecool280/Mp3/pull/14) | Bug fix: remove the edge touch guard that blocked taps near the screen edges |
 
