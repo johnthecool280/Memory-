@@ -143,6 +143,27 @@
       "github_pr_updated_at": "2026-12-25T20:19:33Z",
       "github_pr_merged_at": "2026-12-25T20:19:33Z",
       "github_merge_commit": "d9b0a39a0b9a42b379a1a55e87c14c8eccadf70f"
+    },
+    {
+      "id": "MEM-023",
+      "title": "Background and wallpaper system: Theme row, Wallpapers panel (Normal / Flow), custom image",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Under the colour carousel there is a Theme row with an Image button and a Wallpapers button.",
+        "The Wallpapers panel shows exactly two cards, Normal (Blurred) and Flow (Black Ribbon), each with a thumbnail, a name and a selected indicator; choosing one applies it immediately.",
+        "Flow is one master ribbon tinted by the chosen colour at runtime; the 11 pre-coloured files are not used as choices.",
+        "Image opens the device picker, can be replaced, and the custom wallpaper and the chosen wallpaper persist after a reload.",
+        "The existing colour carousel and the other pages are unchanged."
+      ],
+      "evidence": [
+        "reports/MEM-023-backgrounds-handoff.md"
+      ],
+      "dependencies": [],
+      "work_note": "Built from the owner's sketch and handoff (sections 1 to 5; the pasted handoff was cut off at section 6, so later sections are not covered). Headless Chromium only at 414x896, 375x667 and 320x568: panel, Flow for all 11 colours checked against the supplied wallpapers, upload, replace, reload, bad file, and swipe/Library/Convert/homepage regressions all pass. Real iPhone NOT RUN. Master ribbon derived from the supplied White Bone file. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/15"
     }
   ]
 }
