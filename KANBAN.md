@@ -14,7 +14,7 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-_No tasks currently in this stage._
+- [ ] **MEM-023 — Background and wallpaper system: Theme row, Wallpapers panel (Normal / Flow), custom image** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/15) · Review. Headless tests only; real iPhone NOT RUN.
 
 ## Integration
 _No tasks currently in this stage._

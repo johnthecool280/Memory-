@@ -1,0 +1,1 @@
+- MEM-023: new background system with a Theme row (Image, Wallpapers), a two-card Wallpapers panel (Normal Blurred, Flow Black Ribbon tinted per colour) and custom image upload (Mp3 pull request 15, not merged). Headless-browser tests only; real iPhone test not run. The pasted spec was cut off after section 5.
