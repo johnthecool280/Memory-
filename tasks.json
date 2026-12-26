@@ -163,7 +163,10 @@
       ],
       "dependencies": [],
       "work_note": "Built from the owner's sketch and handoff (sections 1 to 5; the pasted handoff was cut off at section 6, so later sections are not covered). Headless Chromium only at 414x896, 375x667 and 320x568: panel, Flow for all 11 colours checked against the supplied wallpapers, upload, replace, reload, bad file, and swipe/Library/Convert/homepage regressions all pass. Real iPhone NOT RUN. Master ribbon derived from the supplied White Bone file. Not merged or deployed.",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/15"
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/15",
+      "github_pr_state": "open",
+      "github_pr_updated_at": "2026-12-26T14:13:58Z",
+      "github_merge_commit": "4dd904af5d0466a6db4c87a4d0ee6ea2a4c272c6"
     }
   ]
 }
