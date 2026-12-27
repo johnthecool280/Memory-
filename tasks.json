@@ -168,6 +168,28 @@
       "github_pr_updated_at": "2026-12-26T22:32:38Z",
       "github_merge_commit": "4a7b8dd6410e82b5dbfd8dae0cbe2b3153ccf1a6",
       "github_pr_merged_at": "2026-12-26T22:32:38Z"
+    },
+    {
+      "id": "MEM-024",
+      "title": "Bug fix: first Recently played card cannot be tapped near the left screen edge (iPhone)",
+      "owner": "Coding Specialist",
+      "status": "review",
+      "priority": "high",
+      "requires_final_test": true,
+      "acceptance_criteria": [
+        "Tapping the first Recently played card opens the player, including a tap that starts near the left screen edge.",
+        "The duplicated page from the iPhone back swipe does not appear.",
+        "Library, Content mode, Convert and sub pages still open and close by the app's own swipes and buttons.",
+        "Non-iPhone devices keep their current history behaviour."
+      ],
+      "evidence": [
+        "reports/MEM-024-first-card-handoff.md"
+      ],
+      "dependencies": [
+        "MEM-022"
+      ],
+      "work_note": "Owner recording shows every failed tap within about 15 px of the left edge. App code proven not to block those taps (headless taps at 8 to 120 px all open the player). Cause inferred: iOS Safari edge back swipe, turned on by the app's history entries. Fix keeps no history on iPhone/iPad. The iOS cause cannot be reproduced here, so real iPhone NOT RUN is the deciding test. Not merged or deployed.",
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/16"
     }
   ]
 }
