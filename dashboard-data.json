@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T02:34:56Z",
+  "generated_at": "2026-12-27T09:28:05Z",
   "stale_after_minutes": 30,
   "issues": [
     {
@@ -32,70 +32,70 @@
     "johnthecool280/Memory-": {
       "commits": [
         {
-          "sha": "45529b9575d6dadec8fb4c63434d13724e463050",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/45529b9575d6dadec8fb4c63434d13724e463050",
+          "sha": "c91e244bf9a988a1d7bb32efb8352758c9df835b",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/c91e244bf9a988a1d7bb32efb8352758c9df835b",
+          "commit": {
+            "message": "Merge pull request #37 from johnthecool280/mem-024-log\n\nMEM-024: log first-card tap fix (Mp3 PR 16)",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-27T04:03:52Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-27T04:03:52Z"
+            }
+          }
+        },
+        {
+          "sha": "6f4afc75067fd90b807bb8ebd33e040a74f169de",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/6f4afc75067fd90b807bb8ebd33e040a74f169de",
+          "commit": {
+            "message": "MEM-024: log the first-card tap fix (Mp3 PR 16) in Review\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-27T03:54:42Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-27T03:54:42Z"
+            }
+          }
+        },
+        {
+          "sha": "5a0328ca3ae51d80e8211718c4b49e3ba938faee",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/5a0328ca3ae51d80e8211718c4b49e3ba938faee",
           "commit": {
             "message": "chore: refresh generated board files",
             "author": {
               "name": "github-actions[bot]",
               "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T23:01:53Z"
+              "date": "2026-12-27T02:35:01Z"
             },
             "committer": {
               "name": "github-actions[bot]",
               "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T23:01:53Z"
+              "date": "2026-12-27T02:35:01Z"
             }
           }
         },
         {
-          "sha": "a256f3370949a18c0a5a7d1ffa25f579bd1f7b97",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/a256f3370949a18c0a5a7d1ffa25f579bd1f7b97",
+          "sha": "1624351c2f9bec6bcdba1433f76faef9e156b7d0",
+          "html_url": "https://github.com/johnthecool280/Memory-/commit/1624351c2f9bec6bcdba1433f76faef9e156b7d0",
           "commit": {
             "message": "chore: sync dashboard with GitHub activity",
             "author": {
               "name": "github-actions[bot]",
               "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T23:01:51Z"
+              "date": "2026-12-27T02:35:00Z"
             },
             "committer": {
               "name": "github-actions[bot]",
               "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T23:01:51Z"
-            }
-          }
-        },
-        {
-          "sha": "44f94c60bb197ee671c20e1e419651c40e01e0d8",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/44f94c60bb197ee671c20e1e419651c40e01e0d8",
-          "commit": {
-            "message": "chore: refresh generated board files",
-            "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T19:34:36Z"
-            },
-            "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T19:34:36Z"
-            }
-          }
-        },
-        {
-          "sha": "3708f8785519547bff7f78485e196cc21a48cc4e",
-          "html_url": "https://github.com/johnthecool280/Memory-/commit/3708f8785519547bff7f78485e196cc21a48cc4e",
-          "commit": {
-            "message": "chore: sync dashboard with GitHub activity",
-            "author": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T19:34:35Z"
-            },
-            "committer": {
-              "name": "github-actions[bot]",
-              "email": "41898282+github-actions[bot]@users.noreply.github.com",
-              "date": "2026-12-26T19:34:35Z"
+              "date": "2026-12-27T02:35:00Z"
             }
           }
         }
@@ -107,47 +107,23 @@
           "event": "schedule",
           "status": "in_progress",
           "conclusion": null,
-          "created_at": "2026-12-27T02:34:43Z",
-          "updated_at": "2026-12-27T02:34:52Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52045136886",
-          "head_sha": "45529b9575d6dadec8fb4c63434d13724e463050",
+          "created_at": "2026-12-27T09:27:55Z",
+          "updated_at": "2026-12-27T09:28:02Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52088112983",
+          "head_sha": "c91e244bf9a988a1d7bb32efb8352758c9df835b",
           "path": ".github/workflows/sync-github.yml"
         },
         {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
+          "name": "Validate MEMORY",
+          "display_title": "Merge pull request #37 from johnthecool280/mem-024-log",
+          "event": "push",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-26T23:01:55Z",
-          "updated_at": "2026-12-26T23:02:43Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52021954767",
-          "head_sha": "45529b9575d6dadec8fb4c63434d13724e463050",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "cancelled",
-          "created_at": "2026-12-26T23:01:53Z",
-          "updated_at": "2026-12-26T23:01:57Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52021952180",
-          "head_sha": "a256f3370949a18c0a5a7d1ffa25f579bd1f7b97",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "Sync MEMORY with GitHub",
-          "display_title": "Sync MEMORY with GitHub",
-          "event": "schedule",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-26T23:01:37Z",
-          "updated_at": "2026-12-26T23:01:58Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52021920836",
-          "head_sha": "44f94c60bb197ee671c20e1e419651c40e01e0d8",
-          "path": ".github/workflows/sync-github.yml"
+          "created_at": "2026-12-27T04:03:55Z",
+          "updated_at": "2026-12-27T04:04:07Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52054301663",
+          "head_sha": "c91e244bf9a988a1d7bb32efb8352758c9df835b",
+          "path": ".github/workflows/validate-memory.yml"
         },
         {
           "name": "pages build and deployment",
@@ -155,16 +131,74 @@
           "event": "dynamic",
           "status": "completed",
           "conclusion": "success",
-          "created_at": "2026-12-26T19:34:38Z",
-          "updated_at": "2026-12-26T19:35:42Z",
-          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/51997886329",
-          "head_sha": "44f94c60bb197ee671c20e1e419651c40e01e0d8",
+          "created_at": "2026-12-27T04:03:54Z",
+          "updated_at": "2026-12-27T04:04:37Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52054300249",
+          "head_sha": "c91e244bf9a988a1d7bb32efb8352758c9df835b",
           "path": "dynamic/pages/pages-build-deployment"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-024: log first-card tap fix (Mp3 PR 16)",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-27T03:54:47Z",
+          "updated_at": "2026-12-27T03:55:00Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52053383195",
+          "head_sha": "6f4afc75067fd90b807bb8ebd33e040a74f169de",
+          "path": ".github/workflows/validate-memory.yml"
+        },
+        {
+          "name": "Validate MEMORY",
+          "display_title": "MEM-024: log the first-card tap fix (Mp3 PR 16) in Review",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-27T03:54:45Z",
+          "updated_at": "2026-12-27T03:55:11Z",
+          "html_url": "https://github.com/johnthecool280/Memory-/actions/runs/52053380142",
+          "head_sha": "6f4afc75067fd90b807bb8ebd33e040a74f169de",
+          "path": ".github/workflows/validate-memory.yml"
         }
       ]
     },
     "johnthecool280/Mp3": {
       "commits": [
+        {
+          "sha": "2d15017a5d42e13182c51245e2f5243faf6825df",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/2d15017a5d42e13182c51245e2f5243faf6825df",
+          "commit": {
+            "message": "Merge pull request #16 from johnthecool280/mem-024-first-card\n\niPhone: keep no browser history so the edge swipe cannot swallow taps (MEM-024)",
+            "author": {
+              "name": "johnthecool280",
+              "email": "oithey2007@gmail.com",
+              "date": "2026-12-27T04:05:12Z"
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "date": "2026-12-27T04:05:12Z"
+            }
+          }
+        },
+        {
+          "sha": "46d9d8bf6c29e148f0f7a7e94693559ea9e07712",
+          "html_url": "https://github.com/johnthecool280/Mp3/commit/46d9d8bf6c29e148f0f7a7e94693559ea9e07712",
+          "commit": {
+            "message": "iPhone and iPad: keep no browser history so the system edge swipe cannot swallow taps\n\nOn iPhone and iPad any history entry turns on Safari's edge back/forward swipe,\nwhich also swallows taps that start within about 20 px of the screen edge (the\nfirst Recently played card) and shows a duplicate page. Keep no history there.\nOther devices are unchanged. Cache v75.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
+            "author": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-27T03:54:19Z"
+            },
+            "committer": {
+              "name": "Claude",
+              "email": "noreply@anthropic.com",
+              "date": "2026-12-27T03:54:19Z"
+            }
+          }
+        },
         {
           "sha": "4a7b8dd6410e82b5dbfd8dae0cbe2b3153ccf1a6",
           "html_url": "https://github.com/johnthecool280/Mp3/commit/4a7b8dd6410e82b5dbfd8dae0cbe2b3153ccf1a6",
@@ -198,43 +232,21 @@
               "date": "2026-12-26T01:24:50Z"
             }
           }
-        },
-        {
-          "sha": "d9b0a39a0b9a42b379a1a55e87c14c8eccadf70f",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/d9b0a39a0b9a42b379a1a55e87c14c8eccadf70f",
-          "commit": {
-            "message": "Merge pull request #14 from johnthecool280/mem-022-remove-edge-guard\n\nRemove the edge touch guard that blocked taps on screen edges (MEM-022)",
-            "author": {
-              "name": "johnthecool280",
-              "email": "oithey2007@gmail.com",
-              "date": "2026-12-25T20:19:33Z"
-            },
-            "committer": {
-              "name": "GitHub",
-              "email": "noreply@github.com",
-              "date": "2026-12-25T20:19:33Z"
-            }
-          }
-        },
-        {
-          "sha": "57c1c03a02dcaf49b7f8c50ff6f0e235cf86acc1",
-          "html_url": "https://github.com/johnthecool280/Mp3/commit/57c1c03a02dcaf49b7f8c50ff6f0e235cf86acc1",
-          "commit": {
-            "message": "Remove the edge touch guard: it blocked taps near the screen edges (MEM-022)\n\nThe guard added in MEM-021 cancelled every touch starting within 20px of an edge.\nThat swallowed taps there and did not stop iOS's own back swipe anyway.\nBumps the service worker cache to v73.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01UZJYftgnT37R7HJJaKAkSE",
-            "author": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-25T20:05:51Z"
-            },
-            "committer": {
-              "name": "Claude",
-              "email": "noreply@anthropic.com",
-              "date": "2026-12-25T20:05:51Z"
-            }
-          }
         }
       ],
       "workflow_runs": [
+        {
+          "name": "pages build and deployment",
+          "display_title": "pages build and deployment",
+          "event": "dynamic",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-27T04:05:14Z",
+          "updated_at": "2026-12-27T04:06:07Z",
+          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/52054444363",
+          "head_sha": "2d15017a5d42e13182c51245e2f5243faf6825df",
+          "path": "dynamic/pages/pages-build-deployment"
+        },
         {
           "name": "pages build and deployment",
           "display_title": "pages build and deployment",
@@ -281,18 +293,6 @@
           "updated_at": "2026-12-24T05:20:46Z",
           "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51516721563",
           "head_sha": "d16f6ef554b3c59e464eb72f53b6c811a26207e6",
-          "path": "dynamic/pages/pages-build-deployment"
-        },
-        {
-          "name": "pages build and deployment",
-          "display_title": "pages build and deployment",
-          "event": "dynamic",
-          "status": "completed",
-          "conclusion": "success",
-          "created_at": "2026-12-24T00:20:42Z",
-          "updated_at": "2026-12-24T00:21:48Z",
-          "html_url": "https://github.com/johnthecool280/Mp3/actions/runs/51472060518",
-          "head_sha": "638a27e4c730b163d43a85db36314e13ac729138",
           "path": "dynamic/pages/pages-build-deployment"
         }
       ]

@@ -173,7 +173,7 @@
       "id": "MEM-024",
       "title": "Bug fix: first Recently played card cannot be tapped near the left screen edge (iPhone)",
       "owner": "Coding Specialist",
-      "status": "review",
+      "status": "final_testing",
       "priority": "high",
       "requires_final_test": true,
       "acceptance_criteria": [
@@ -189,7 +189,11 @@
         "MEM-022"
       ],
       "work_note": "Owner recording shows every failed tap within about 15 px of the left edge. App code proven not to block those taps (headless taps at 8 to 120 px all open the player). Cause inferred: iOS Safari edge back swipe, turned on by the app's history entries. Fix keeps no history on iPhone/iPad. The iOS cause cannot be reproduced here, so real iPhone NOT RUN is the deciding test. Not merged or deployed.",
-      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/16"
+      "pull_request_url": "https://github.com/johnthecool280/Mp3/pull/16",
+      "github_pr_state": "merged",
+      "github_pr_updated_at": "2026-12-27T04:05:12Z",
+      "github_pr_merged_at": "2026-12-27T04:05:12Z",
+      "github_merge_commit": "2d15017a5d42e13182c51245e2f5243faf6825df"
     }
   ]
 }
