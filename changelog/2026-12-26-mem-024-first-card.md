@@ -1,0 +1,1 @@
+- MEM-024: first Recently played card could not be tapped near the left screen edge; the app now keeps no browser history on iPhone and iPad so the system edge swipe cannot swallow the tap (Mp3 pull request 16, not merged). The app's own code was shown not to block the tap; the iPhone cause is inferred and the real iPhone test is not run.

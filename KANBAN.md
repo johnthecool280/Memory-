@@ -14,7 +14,7 @@ _No tasks currently in this stage._
 _No tasks currently in this stage._
 
 ## Review
-_No tasks currently in this stage._
+- [ ] **MEM-024 — Bug fix: first Recently played card cannot be tapped near the left screen edge (iPhone)** — Coding Specialist · High · [Pull request](https://github.com/johnthecool280/Mp3/pull/16) · Review. Cause inferred (iOS edge swipe); real iPhone NOT RUN.
 
 ## Integration
 _No tasks currently in this stage._
