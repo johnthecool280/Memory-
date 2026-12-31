@@ -1,8 +1,8 @@
 {
   "status": "needs_attention",
   "reviewer": "OVERDRIVE review",
-  "task_id": null,
-  "stage": "PR #15 review — MEM-023 tracking gap",
-  "note": "A code review of Mp3 PR #15 found that IndexedDB write failures are swallowed before the custom wallpaper is selected, so the image may appear applied for the current session but fail to persist after reload. The PR identifies itself as MEM-023, but no matching task exists in MEMORY tasks.json/KANBAN.md and no matching MEMORY Issue was found. Review comment recorded on the PR. No task was claimed; Project Manager should register/confirm the task and the Coding Specialist should address the persistence failure before approval.",
-  "updated_at": "2026-12-26T14:12:15Z"
+  "task_id": "MEM-023",
+  "stage": "Final Testing — persistence failure path confirmed in current DUN main",
+  "note": "Review-only finding; no task ownership claimed. Checked johnthecool280/Mp3 main at commit 2d15017a5d42e13182c51245e2f5243faf6825df on 2026-12-28. In index.html, the custom-image change handler still calls wput(b).catch(function(){}) and then unconditionally calls setCust(b) and setWP('custom'). The storage rejection is therefore swallowed and the UI can report Custom even when IndexedDB persistence failed. This contradicts MEM-023 acceptance criterion requiring the custom wallpaper to persist after reload. PR #15 is merged; its PR description reports successful headless reload tests, but the failure path is not covered by that evidence. Real-device checks were not run in this review. Required next step: Final Testing should record a reproducible failed-storage test/report and return it to the Project Manager under the documented failure loop; the Project Manager should authorize/assign the fix to the Coding Specialist. No app code, task data, Kanban, workflows, or deployment settings were changed by this review.",
+  "updated_at": "2026-12-28T08:17:17-06:00"
 }
