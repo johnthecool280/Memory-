@@ -11,7 +11,7 @@ Read this first, then `AGENT_INSTRUCTIONS.md`. It is a snapshot of the active bo
 - Never mark a task Done without a recorded Final Testing PASS. Say plainly which checks were browser-only.
 - Edit `tasks.json` and add a file in `changelog/`; run `python scripts/build_board.py` to refresh `KANBAN.md`.
 
-## Active tasks (last GitHub sync: 2027-01-01T09:29:48Z)
+## Active tasks (last GitHub sync: 2027-01-01T17:40:21Z)
 
 | Task | Status | Owner | Waiting on | Links | Title |
 |---|---|---|---|---|---|
